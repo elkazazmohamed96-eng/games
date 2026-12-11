@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Backpack Quest | Don't have / Doesn't have</title>
+<style>
+:root{--cream:#fbf6e9;--paper:#fffdf7;--ink:#143c38;--muted:#475f5a;--teal:#146057;--line:#d5e4d9;--mint:#e7f2e9;--yellow:#f6cc70;--red:#8e382a;--pink:#ffede6;--shadow:0 9px 0 #e8e1d1}*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.45 system-ui,sans-serif}button{font:inherit;color:inherit;cursor:pointer;min-height:44px;touch-action:manipulation}[tabindex="-1"]:focus{outline:none}button:disabled{cursor:default;opacity:.59}button:focus-visible,summary:focus-visible{outline:3px solid #a8560c;outline-offset:3px}[hidden]{display:none!important}h1,h2,p{margin:0}h1,h2{line-height:1.13;letter-spacing:-.035em}h1{font-size:clamp(2rem,7vw,3.55rem)}h2{font-size:clamp(1.53rem,4vw,2.1rem)}main,.top,.foot{width:min(990px,calc(100% - 32px));margin-inline:auto}.top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;padding-block:13px}.brand{font-size:.9rem;font-weight:800;display:flex;gap:8px;align-items:center}.brand b{border-radius:10px;padding:5px 8px;background:var(--teal);color:white;letter-spacing:.02em}.tools,.actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.btn,.choice,.tile,.bucket,.answer{border:1.5px solid var(--line);background:var(--paper);border-radius:12px;padding:8px 12px;font-weight:750}.btn[aria-pressed=true]{background:var(--mint);border-color:#9ec5ae}.primary{background:var(--teal);color:white;border-color:var(--teal)}.btn:not(:disabled):hover,.choice:not(:disabled):hover,.tile:not(:disabled):hover,.bucket:not(:disabled):hover,.answer:not(:disabled):hover{box-shadow:inset 0 0 0 2px #5c9a85}.primary:not(:disabled):hover{background:#0f514a}.panel{border:1.5px solid #e7e2d3;background:var(--paper);border-radius:24px;padding:clamp(14px,3vw,28px);box-shadow:var(--shadow)}.hero{display:grid;grid-template-columns:1fr 230px;gap:20px;align-items:center;background:var(--mint);border-color:var(--line);box-shadow:0 9px 0 #dce6d8}.hero p{margin-top:8px;color:var(--muted)}.tag,.kicker{font-size:.75rem;letter-spacing:.11em;text-transform:uppercase;font-weight:850}.tag{display:inline-block;background:var(--yellow);border-radius:7px;padding:3px 8px;margin-bottom:9px;color:#513a14}.hero .actions{margin-top:13px}.hero svg{width:100%;height:auto;max-height:194px}.modules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;margin-top:17px}.card{text-align:start;display:grid;gap:4px;align-content:start;padding:12px 11px;min-height:105px}.card .icon{width:29px;height:29px;display:grid;place-items:center;border-radius:8px;background:var(--mint)}.icon svg,.scene-icon svg{width:21px;height:21px}.scene-icon svg{width:28px;height:28px}.card strong{line-height:1.2;font-size:1.02rem}.card small{font-weight:500;color:var(--muted)}details{margin-top:18px;color:var(--muted)}summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:750}.rules{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:10px}.rules p{background:#f0ebdc;border-radius:10px;padding:8px 12px}.rules b{color:var(--ink)}.foot{padding-block:13px 25px;margin-top:8px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:.83rem}kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:1.6em;text-align:center;line-height:1.55;border:1px solid #aac2b4;border-radius:5px;padding-inline:.22em;background:#fffdf7;color:var(--ink);vertical-align:.08em}.bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}.score,.meterlabel{font-weight:750;color:var(--ink)}.score{display:flex;gap:6px;flex-wrap:wrap}.chip{display:inline-block;padding:3px 10px;background:#f1ede0;border-radius:999px;font-size:.89rem}.chip.turn{background:var(--yellow);color:#513a14;box-shadow:0 0 0 1px #92651d}.trail{background:#e7e9dd;border-radius:99px;height:8px;overflow:hidden;margin-bottom:15px}.trail div{height:100%;background:var(--teal);transition:width .2s ease}.quiz .hint{margin:5px 0 12px;color:var(--muted)}.scene{display:flex;align-items:center;gap:13px;min-height:73px;border-radius:16px;background:var(--mint);padding:10px 13px;margin-bottom:11px}.scene-icon{display:grid;place-items:center;flex:0 0 56px;min-height:54px;background:#fcf8ed;border-radius:12px;font-size:1.85rem}.scene p{font-size:clamp(1.15rem,3.6vw,1.75rem);line-height:1.27;font-weight:850;letter-spacing:-.015em}.scene p #promptSub{display:block;font-size:.65em;line-height:1.5;color:var(--muted);font-weight:650}.clock{font-size:.89rem;font-weight:800;min-width:60px;text-align:right}.clock.low{color:var(--red)}.choices,.buckets{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.answer,.bucket{text-align:start;display:flex;align-items:center;gap:8px;min-width:0;min-height:50px}.bucket{min-height:68px;background:#e7f2e9;border-color:#abcfbb}.bucket:nth-child(2){background:#fdf1d8;border-color:#dfc28c}.bucket span:last-child{display:grid;line-height:1.3}.bucket small{font-weight:550;color:var(--muted);margin-bottom:2px}.rack,.assembly{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.assembly{min-height:57px;padding:5px 7px;background:#f7f3e9;border:1.5px dashed #9fb4a7;border-radius:11px;margin-bottom:8px}.placeholder{color:var(--muted);padding-inline:4px}.tile{padding:5px 8px;font-size:.99rem}.assembly .tile{background:var(--mint);border-color:#9dc2ae}.builder-actions{margin-top:9px}.feedback{margin-top:11px;background:var(--mint);border-radius:13px;border:1px solid #aaccb7;padding:8px 11px}.feedback.miss{background:var(--pink);border-color:#e0b4a4}.feedback strong{display:block;line-height:1.25}.feedback p{margin-top:3px;line-height:1.5;font:600 1rem/1.5 Tahoma,Arial,sans-serif;text-align:right}.feedback bdi{font-weight:800}.next{margin-top:10px}.result{text-align:center}.result .actions{justify-content:center;margin-top:14px}.result .points{margin-top:8px;font-weight:750}.stars{font:2.45rem/1.1 system-ui,sans-serif;color:#a86008;letter-spacing:.15em;margin-block:10px 5px}.roundresults{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;text-align:start;max-width:570px;margin:12px auto 0}.roundresults div{display:flex;justify-content:space-between;gap:8px;background:var(--mint);padding:8px 10px;border-radius:8px}
+@media(max-width:700px){.hero{grid-template-columns:1fr 130px;gap:10px}.modules{grid-template-columns:repeat(2,minmax(0,1fr))}.card{min-height:87px}}
+@media(max-width:440px){.hero{grid-template-columns:1fr}.hero svg{display:none}.top{padding-block:9px}.tools{gap:5px}.tools .btn{padding-inline:8px;font-size:.84rem}.scene{gap:8px}.scene-icon{flex-basis:42px;min-height:44px;font-size:1.5rem}.choices:not(.two){grid-template-columns:1fr}.rules,.roundresults{grid-template-columns:1fr}.module .kicker{font-size:.7rem}.bucket,.answer{padding-inline:7px;gap:5px}.bucket{font-size:.89rem}.brand{font-size:.84rem}.foot{margin-top:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
+.best{display:block;margin-top:6px;font-size:.78rem;font-weight:800;letter-spacing:.08em;color:#8a5a12}.best:empty{display:none}.bestline{margin:12px 0 0;font-weight:700;font-size:.92rem;color:#475f5a}
+</style>
+</head>
+<body>
+<header class="top"><div class="brand"><b>MQ</b> Mr Mohamed Elkzaz</div><div class="tools"><button class="btn" id="homeBtn" hidden>Menu</button><button class="btn" id="timerBtn" aria-pressed="true">Timer on</button><button class="btn" id="soundBtn" aria-pressed="false">Sound off</button></div></header>
+<main>
+<section id="home">
+  <div class="panel hero">
+   <div><span class="tag">English game room</span><h1>Backpack Quest</h1><p><strong>Don't have / Doesn't have</strong> · Four mini-games, one grammar quest.</p><div class="actions"><button class="btn primary" id="all">Play all · 16 rounds</button><button class="btn" id="teams">Team challenge</button></div></div>
+   <svg viewBox="0 0 230 184" aria-hidden="true"><path d="M16 160c30-13 59 13 95-1s73-4 103-13" fill="none" stroke="#adcbbb" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/><circle cx="114" cy="91" r="76" fill="#d1e7d7"/><path d="M34 64h14m-7-7v14m151 21h16m-8-8v16" stroke="#588f7e" stroke-width="3" stroke-linecap="round"/><path d="M180 28l3 8 8 3-8 3-3 8-3-8-8-3 8-3zM48 130l2 5 6 2-6 2-2 6-2-6-6-2 6-2z" fill="#a76313"/><g transform="rotate(-9 113 96)" stroke="#163f38" stroke-width="3.1"><path d="M99 46V35c0-9 25-9 25 0v11" fill="none" stroke-linecap="round"/><rect x="66" y="50" width="103" height="101" rx="22" fill="#277567"/><path d="M65 116H55v16c0 7 4 11 10 11h9m94-27h8v16c0 7-4 11-10 11h-9" fill="#4d9b87"/><rect x="68" y="44" width="86" height="101" rx="20" fill="#65aa93"/><path d="M72 62c23 7 52 6 78 0" fill="none"/><rect x="82" y="95" width="57" height="34" rx="10" fill="#f6cc70"/><path d="M91 105h39m-18-35v15" fill="none" stroke-linecap="round"/></g></svg>
+  </div>
+  <div class="modules" id="modules" aria-label="Pick a mini-game"></div>
+  <details><summary>Quick grammar map</summary><div class="rules"><p><b>I / you / we / they</b> + don't have</p><p><b>He / she / it</b> + doesn't have</p><p><b>Keep have:</b> She doesn't have a pen. Never “doesn't has”.</p><p><b>Short answers:</b> No, I don't. / No, she doesn't.</p></div></details>
+</section>
+<section class="panel quiz" id="quiz" aria-labelledby="gameTitle" hidden>
+ <div class="bar"><div id="round" class="meterlabel"></div><div id="score" class="score" aria-live="polite"></div><div class="clock" id="clock"></div></div>
+ <div class="trail" role="progressbar" aria-label="Rounds answered" aria-valuemin="0" aria-valuemax="16" aria-valuenow="0"><div></div></div>
+ <p class="kicker" id="gameLabel"></p><h2 id="gameTitle" tabindex="-1"></h2><p id="hint" class="hint"></p>
+ <div class="scene"><span id="emoji" class="scene-icon" aria-hidden="true"></span><p><span id="promptText" tabindex="-1"></span><small id="promptSub"></small></p></div>
+ <div class="choices" id="choices" hidden></div>
+ <div class="buckets" id="buckets" hidden></div>
+ <div id="builder" hidden><div class="assembly" id="assembly" aria-label="Sentence you built"></div><div class="rack" id="rack" aria-label="Word tiles"></div><div class="actions builder-actions"><button class="btn" id="undo">Undo word</button><button class="btn primary" id="check">Check sentence</button></div></div>
+ <div id="feedback" class="feedback" role="status" aria-atomic="true" hidden><strong id="verdict"></strong><p id="explain" lang="ar-EG" dir="rtl"></p></div>
+ <div class="actions next"><button class="btn primary" id="next" hidden>Next round</button></div>
+</section>
+<section class="panel result" id="result" hidden>
+ <p class="kicker">Quest complete</p><h2 id="resultTitle" tabindex="-1"></h2><div id="stars" class="stars" role="img"></div><p id="resultLine" class="points"></p><div id="roundResults" class="roundresults"></div><div class="actions"><button class="btn primary" id="replay">Play again</button><button class="btn" id="menuAgain">Game menu</button></div>
+</section>
+</main>
+<footer class="foot"><span>Backpack Quest · English with Mr Mohamed Elkzaz</span><span><kbd>1</kbd>–<kbd>4</kbd> pick · <kbd>Enter</kbd> check / next · <kbd>Backspace</kbd> undo</span></footer>
+<script>
+'use strict';
+const games=[
+ {id:'choose',icon:'🎒',name:'Fill the Gap',desc:'Pick the missing words',hint:'Choose the words that complete the sentence.',rounds:[
+  {q:'I ___ a pencil.',e:'✏️',o:["doesn't have","don't have"],a:1,ar:'مع [I] بنستخدم [don’t]، وبعدها [have] زي ما هي.'},
+  {q:'She ___ a ruler.',e:'📏',o:["don't have","doesn't has","doesn't have"],a:2,ar:'مع [she] بنستخدم [doesn’t]، وبعدها [have] مش [has].'},
+  {q:'They ___ any crayons.',e:'🖍️',o:["don't have","doesn't have"],a:0,ar:'مع [they] بنستخدم [don’t have]، عشان بنتكلم عن أكتر من واحد.'},
+  {q:'The cat ___ a toy.',e:'🐈',o:["don't have","doesn't have","doesn't has"],a:1,ar:'بنتكلم عن قطة واحدة. ينفع نقول [it] بدل القطة، ومع [it] بنستخدم [doesn’t have].'}
+ ]},
+ {id:'build',icon:'🧩',name:'Build It',desc:'Tap words in order',hint:'Tap the tiles in the right order. Then check your sentence.',rounds:[
+  {q:'Build a sentence about us.',e:'⚽',sub:'Hint: we • a ball',tiles:['a ball.','have','We',"don't"],a:[2,3,1,0],ar:'بنبدأ بـ [We]، وبعدها [don’t have]، وفي الآخر الحاجة اللي مش معانا.'},
+  {q:'Build a sentence about him.',e:'🚲',sub:'Hint: he • a bike',tiles:['have','a bike.',"doesn't",'He'],a:[3,2,0,1],ar:'بنبدأ بـ [He]، وبعدها [doesn’t]، وبنخلي [have] زي ما هي.'},
+  {q:'Build a sentence about your friend.',e:'📘',sub:'Hint: you • a book',tiles:["don't",'a book.','You','have'],a:[2,0,3,1],ar:'بنكلم صاحبنا بـ [You]، فبنستخدم [don’t have].'},
+  {q:'Build a sentence about Mia.',e:'🖊️',sub:'Hint: Mia • a pen',tiles:['a pen.','Mia','have',"doesn't"],a:[1,3,2,0],ar:'ميا بنت واحدة، يعني [she]. بنستخدم [doesn’t have]، مش [doesn’t has].'}
+ ]},
+ {id:'sort',icon:'🧺',name:'Sort the Subjects',desc:'Send each card to a bin',hint:'Read the subject on the card and send it to the right bin.',rounds:[
+  {q:'You and I',e:'🍎',sub:'___ any apples.',a:0,line:"You and I don't have any apples.",ar:'إنت وأنا يعني [we]، فنختار السلة المكتوب عليها [don’t have].'},
+  {q:'It',e:'🪁',sub:'___ a tail. (The kite)',a:1,line:"It doesn't have a tail.",ar:'هنا [it] راجعة على طيارة ورق واحدة، فبنستخدم [doesn’t have].'},
+  {q:'Mona and Ali',e:'🎨',sub:'___ any paint.',a:0,line:"Mona and Ali don't have any paint.",ar:'منى وعلي اتنين، يعني [they]، فبنستخدم [don’t have].'},
+  {q:'My brother',e:'🧢',sub:'___ a cap.',a:1,line:"My brother doesn't have a cap.",ar:'أخويا شخص واحد، يعني [he]، فبنستخدم [doesn’t have].'}
+ ]},
+ {id:'detect',icon:'🔎',name:'Grammar Detective',desc:'Spot the sneaky mistake',hint:'Is the whole line correct? Check the sentence or the short reply.',rounds:[
+  {q:"He doesn't has a ball.",e:'⚽',a:1,line:"He doesn't have a ball.",ar:'بعد [doesn’t] بنستخدم [have] مش [has]، حتى لو بنتكلم عن ولد واحد.'},
+  {q:'Does she have a cat?',e:'🐱',sub:"Reply: No, she doesn't.",a:0,line:"No, she doesn't.",ar:'في الرد المختصر بنقول [No, she doesn’t.] من غير ما نكرر [have].'},
+  {q:'Do you have a ruler?',e:'📏',sub:"Reply: No, I doesn't.",a:1,line:"No, I don't.",ar:'السؤال ليك، فبترد عن نفسك بـ [I]. الصح [No, I don’t.] مش [No, I doesn’t.]'},
+  {q:"We don't have any markers.",e:'🖍️',a:0,line:"We don't have any markers.",ar:'مع [we] بنستخدم [don’t]، وبعدها [have] من غير تغيير.'}
+ ]}
+];
+const drawings={
+ '🎒':'M8 7V5a4 4 0 0 1 8 0v2 M5 11a4 4 0 0 1 4-4h6a4 4 0 0 1 4 4v10H5Z M8 16h8v3H8Z',
+ '🧩':'M4 4h6a2 2 0 1 1 4 0h6v6a2 2 0 1 0 0 4v6h-6a2 2 0 1 0-4 0H4v-6a2 2 0 1 0 0-4Z',
+ '🧺':'M3 10h18l-2 10H5Z M7 10l4-6m6 6-4-6M9 14v2m6-2v2',
+ '🔎':'M21 21l-5-5M18 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Z M8 10a3 3 0 0 1 3-3',
+ '✏️':'M4 16 16 4l4 4L8 20l-5 1Z M13 7l4 4M4 16l4 4',
+ '📏':'M3 16 16 3l5 5L8 21Z M8 11l2 2m1-5 2 2m1-5 2 2',
+ '🖍️':'M4 17 15 6l5-2-2 5L7 20H4Z M12 9l3 3M8 13l3 3',
+ '🐈':'M4 11V4l5 3h6l5-3v7a8 8 0 0 1-16 0Z M8 12h.1m7.9 0h.1M11 15h2',
+ '🐱':'M4 11V4l5 3h6l5-3v7a8 8 0 0 1-16 0Z M8 12h.1m7.9 0h.1M11 15h2',
+ '⚽':'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z M12 8l4 3-2 4h-4l-2-4Z M12 3v5m9 1-5 2m1 7-3-3m-7 3 3-3m-7-6 5 2',
+ '🚲':'M10 16a4 4 0 1 1-8 0 4 4 0 0 1 8 0Zm12 0a4 4 0 1 1-8 0 4 4 0 0 1 8 0ZM6 16l4-7 3 7H6m4-7h5l3 7m-5 0 3-10h3m-11 3h4',
+ '📘':'M5 4h14v16H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Zm-2 14a2 2 0 0 1 2-2h14M7 7h8m-8 3h5',
+ '🖊️':'M4 15 16 3l5 5L9 20l-5 1Z M13 6l5 5M4 15l5 5',
+ '🍎':'M12 8c-7-4-12 3-7 10 2 3 4 3 7 1 3 2 5 2 7-1 5-7 0-14-7-10Zm0 0c0-3 2-5 5-5',
+ '🪁':'M12 3 20 10l-8 8-8-8Z M12 3v15m-8-8h16m-8 8c0 2 2 3 5 3',
+ '🎨':'M21 13c1-6-5-10-11-9-6 1-9 7-6 12 2 4 8 6 10 2 1-2 0-3 2-3h2c2 0 3-1 3-2ZM8 10h.1m3.9-2h.1m3.9 1h.1m-9.1 5h.1',
+ '🧢':'M3 14a7 7 0 0 1 14 0v2H3Zm14 2h4l-2 3H9l-3-3m4-9v7'
+};
+function drawing(symbol){const ns='http://www.w3.org/2000/svg', svg=document.createElementNS(ns,'svg'), path=document.createElementNS(ns,'path');svg.setAttribute('viewBox','0 0 24 24');path.setAttribute('d',drawings[symbol]);path.setAttribute('fill','none');path.setAttribute('stroke','currentColor');path.setAttribute('stroke-width','1.55');path.setAttribute('stroke-linecap','round');path.setAttribute('stroke-linejoin','round');svg.append(path);return svg;}
+const bins=["don't have","doesn't have"], checks=['Correct','Needs a fix'];
+const $=id=>document.getElementById(id);
+const ui=Object.fromEntries(['home','quiz','result','homeBtn','timerBtn','soundBtn','modules','all','teams','round','score','clock','gameLabel','gameTitle','hint','emoji','promptText','promptSub','choices','buckets','builder','assembly','rack','undo','check','feedback','verdict','explain','next','resultTitle','resultLine','stars','roundResults','replay','menuAgain'].map(id=>[id,$(id)]));
+let view='home', timer=true, sound=false, audio, timerJob, end=0, order=[], pos=0, active=[], locked=false, teams=false, scores=[], perGame={}, mode='all', lastSource;
+const teamNames=['Team Blue','Team Red'];
+const elem=(tag,cls,text)=>{const el=document.createElement(tag);if(cls)el.className=cls;if(text!=null)el.textContent=text;return el;};
+const key=n=>elem('kbd','',n);
+const btn=(cls,text,run)=>{const el=elem('button',cls,text);el.type='button';el.addEventListener('click',run);return el;};
+const focus=el=>el.focus({preventScroll:true});
+const jump=()=>window.scrollTo(0,0);
+const round=()=>order[pos];
+const LS_KEY='mq_backpack_v1';
+const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const loadBest=()=>{try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch{return {}}};
+const bestStars=scope=>Math.min(3,Math.max(0,Number(loadBest()[scope])||0));
+function saveStars(scope,st){try{const all=loadBest();if(!(Number(all[scope])>=st)){all[scope]=st;localStorage.setItem(LS_KEY,JSON.stringify(all));}}catch{}paintBest();}
+function paintBest(){document.querySelectorAll('[data-best]').forEach(el=>{const n=bestStars(el.dataset.best);el.textContent=n?starText(n):'';});const line=document.getElementById('bestLine');if(line){const n=bestStars('all');line.textContent=n?'Best full run: '+starText(n):'Stars and progress are saved on this device.';}}
+
+for(const g of games){const entry=btn('choice card',null,()=>start(g.id,entry));const icon=elem('span','icon');icon.append(drawing(g.icon));icon.setAttribute('aria-hidden','true');entry.append(icon,elem('strong','',g.name),elem('small','',g.desc));entry.dataset.game=g.id;const badge=elem('small','best','');badge.dataset.best=g.id;badge.setAttribute('aria-label','Best stars');entry.append(badge);ui.modules.append(entry);}const bestLine=elem('p','bestline');bestLine.id='bestLine';bestLine.setAttribute('aria-live','polite');ui.modules.before(bestLine);paintBest();
+function show(to){view=to;for(const page of ['home','quiz','result'])ui[page].hidden=page!==to;ui.homeBtn.hidden=to==='home';}
+function toMenu(){clearInterval(timerJob);show('home');jump();focus(lastSource?.isConnected?lastSource:ui.all);}
+function start(which,source){mode=which;if(source)lastSource=source;teams=which==='teams';scores=teams?[0,0]:[0];perGame={};pos=0;order=games.filter(g=>which==='all'||teams||g.id===which).flatMap(g=>g.rounds.map((q,n)=>({g,q,n})));show('quiz');draw(true);}
+function renderScore(){ui.score.replaceChildren(...scores.map((s,i)=>elem('span','chip'+(teams&&pos%2===i&&!locked?' turn':''),teams?`${teamNames[i]}: ${s} pts`:`★ ${s} pts`)));}
+function progress(){const p=document.querySelector('.trail'), n=pos+(locked?1:0);p.setAttribute('aria-valuemax',order.length);p.setAttribute('aria-valuenow',n);p.firstElementChild.style.width=`${100*n/order.length}%`;}
+function stopClock(){clearInterval(timerJob);}
+function setClock(){stopClock();ui.clock.classList.remove('low');if(!timer){ui.clock.textContent='Untimed';return;}end=performance.now()+25000;ui.clock.textContent='Time: 25 s';timerJob=setInterval(()=>{const left=Math.max(0,Math.ceil((end-performance.now())/1000));ui.clock.textContent=`Time: ${left} s`;ui.clock.classList.toggle('low',left<=5);if(!left){stopClock();judge(null,true);}},125);}
+function draw(first){const {g,q,n}=round();locked=false;active=[];ui.feedback.hidden=true;ui.next.hidden=true;ui.round.textContent=`Round ${pos+1} / ${order.length}`+(teams?` · ${teamNames[pos%2]}'s turn`:'');renderScore();progress();ui.gameLabel.textContent=`GAME ${games.indexOf(g)+1} · ${n+1} OF ${g.rounds.length}`;ui.gameTitle.textContent=g.name;ui.hint.textContent=g.hint;ui.emoji.replaceChildren(drawing(q.e));ui.promptText.textContent=q.q;ui.promptSub.textContent=q.sub||'';ui.promptSub.hidden=!q.sub;
+ ui.choices.hidden=g.id==='build'||g.id==='sort';ui.buckets.hidden=g.id!=='sort';ui.builder.hidden=g.id!=='build';
+ if(g.id==='build')drawTiles();else{const opts=g.id==='sort'?bins:g.id==='detect'?checks:q.o,box=g.id==='sort'?ui.buckets:ui.choices;box.classList.toggle('two',opts.length===2);box.replaceChildren(...opts.map((label,i)=>{const b=btn(g.id==='sort'?'bucket':'answer',null,()=>judge(i));const l=elem('span','');if(g.id==='sort')l.append(elem('small','',`Bin ${i+1}`));l.append(document.createTextNode(label));b.append(key(i+1),l);return b;}));}
+ setClock();jump();focus(first?ui.gameTitle:ui.promptText);
+}
+function drawTiles(){const {q}=round();ui.assembly.replaceChildren();if(!active.length)ui.assembly.append(elem('span','placeholder','Your sentence goes here'));else active.forEach(i=>{const b=btn('tile',q.tiles[i],()=>{active=active.filter(x=>x!==i);drawTiles();focus(ui.rack.children[i]);});b.disabled=locked;ui.assembly.append(b);});
+ ui.rack.replaceChildren(...q.tiles.map((word,i)=>{const b=btn('tile',null,()=>tile(i));b.append(key(i+1),document.createTextNode(' '+word));b.disabled=locked||active.includes(i);return b;}));ui.undo.disabled=locked||!active.length;ui.check.disabled=locked||active.length!==q.tiles.length;
+}
+function tile(i){if(locked||active.includes(i)||i>=round().q.tiles.length)return;active.push(i);drawTiles();const first=Array.from(ui.rack.children).find(b=>!b.disabled);focus(first||ui.check);}
+function undo(){if(locked||!active.length)return;const i=active.pop();drawTiles();focus(ui.rack.children[i]);}
+function check(){if(!ui.check.disabled)judge([...active]);}
+function answerLine(g,q){if(q.line)return q.line;if(g.id==='build')return q.a.map(n=>q.tiles[n]).join(' ');return q.q.replace('___',q.o[q.a]);}
+function judge(value,timed=false){if(locked)return;const {g,q}=round();locked=true;stopClock();const correct=!timed&&(Array.isArray(q.a)?Array.isArray(value)&&q.a.join()===value.join():q.a===value);if(correct)scores[teams?pos%2:0]+=10;const stats=perGame[g.name]??={right:0,total:0};stats.total++;if(correct)stats.right++;renderScore();progress();
+ for(const el of [ui.choices,ui.buckets])if(!el.hidden)Array.from(el.children).forEach(b=>b.disabled=true);if(g.id==='build')drawTiles();
+ let line=answerLine(g,q);if(g.id==='detect'&&q.a===0)line='Correct: '+line;if(g.id==='detect'&&q.a===1)line='Fix: '+line;
+ ui.verdict.textContent=(timed?'Time is up! ':correct?'Nice work! +10 pts. ':'Not this time. ')+line;ui.explain.replaceChildren(...q.ar.split(/(\[[^\]]+\])/).map(s=>{if(!s.startsWith('['))return document.createTextNode(s);const word=elem('bdi','',s.slice(1,-1));word.dir='ltr';word.lang='en';return word;}));ui.feedback.classList.toggle('miss',!correct);ui.feedback.hidden=false;ui.next.textContent=pos+1===order.length?'See results':'Next round';ui.next.hidden=false;if(sound)chime(correct);focus(ui.next);}
+function next(){if(!locked)return;if(pos+1<order.length){pos++;draw(false);return;}show('result');const pts=scores.reduce((a,b)=>a+b,0),correct=pts/10,st=correct===order.length?3:correct>=Math.ceil(order.length/2)?2:correct>0?1:0;ui.stars.textContent='★'.repeat(st)+'☆'.repeat(3-st);ui.stars.setAttribute('aria-label',`${st} of 3 stars`);ui.resultTitle.textContent=teams?scores[0]===scores[1]?'It’s a tie!':`${teamNames[scores[0]>scores[1]?0:1]} wins!`:st===3?'Perfect score!':'Backpack packed!';ui.resultLine.textContent=teams?`${teamNames[0]}: ${scores[0]} pts · ${teamNames[1]}: ${scores[1]} pts`:`${pts} points · ${correct} / ${order.length} correct`;const scope=(teams||mode==='all')?'all':mode;saveStars(scope,st);for(const g2 of games){const s=perGame[g2.name];if(s){const gs=s.right===s.total?3:s.right>=Math.ceil(s.total/2)?2:s.right>0?1:0;saveStars(g2.id,gs);}}ui.resultLine.textContent+=' · Best: '+starText(bestStars(scope));ui.roundResults.replaceChildren(...Object.entries(perGame).map(([name,s])=>{const d=elem('div');d.append(elem('span','',name),elem('b','',`${s.right}/${s.total}`));return d;}));jump();focus(ui.resultTitle);}
+function chime(ok){try{audio??=new (window.AudioContext||window.webkitAudioContext)();if(audio.state==='suspended')audio.resume().catch(()=>{});const frequencies=ok?[523.25,659.25,783.99]:[329.63,261.63];frequencies.forEach((hz,i)=>{const osc=audio.createOscillator(),amp=audio.createGain(),time=audio.currentTime+i*.085;osc.frequency.value=hz;amp.gain.setValueAtTime(.07,time);amp.gain.exponentialRampToValueAtTime(.001,time+.15);osc.connect(amp).connect(audio.destination);osc.start(time);osc.stop(time+.16);});}catch{}}
+ui.all.onclick=()=>start('all',ui.all);ui.teams.onclick=()=>start('teams',ui.teams);ui.timerBtn.onclick=()=>{timer=!timer;ui.timerBtn.setAttribute('aria-pressed',timer);ui.timerBtn.textContent=timer?'Timer on':'Timer off';if(view==='quiz'&&!locked)setClock();};ui.soundBtn.onclick=()=>{sound=!sound;ui.soundBtn.setAttribute('aria-pressed',sound);ui.soundBtn.textContent=sound?'Sound on':'Sound off';if(sound)chime(true);};ui.homeBtn.onclick=ui.menuAgain.onclick=toMenu;ui.undo.onclick=undo;ui.check.onclick=check;ui.next.onclick=next;ui.replay.onclick=()=>start(mode);
+document.addEventListener('keydown',evt=>{if(view!=='quiz'||evt.altKey||evt.ctrlKey||evt.metaKey||evt.isComposing)return;const k=evt.key;if(k==='Enter'){if(evt.target instanceof HTMLButtonElement&&!(locked&&evt.target===ui.next)&&evt.target!==ui.check)return;if(evt.repeat){evt.preventDefault();return;}evt.preventDefault();if(locked)next();else if(round().g.id==='build')check();return;}if(locked||evt.repeat)return;const {g,q}=round();if(k==='Backspace'&&g.id==='build'){evt.preventDefault();undo();return;}if(/^[1-4١-٤]$/.test(k)){evt.preventDefault();const i='١٢٣٤'.includes(k)?'١٢٣٤'.indexOf(k):Number(k)-1;if(g.id==='build')tile(i);else if(i<(q.o?.length||2))judge(i);}});
+</script>
+</body>
+</html>
