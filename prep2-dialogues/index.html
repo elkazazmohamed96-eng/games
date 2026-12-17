@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>بنك المحادثات — الصف الثاني الإعدادي | مستر محمد القزاز</title>
+<style>
+:root{
+  --cream:#FAF3E3;--cream2:#FFFCF4;--ink:#1F2A2E;--ink2:#5B6B70;
+  --teal:#0E7C7B;--teal-d:#0A5C5B;--teal-l:#E2F1EE;--gold:#F2B705;
+  --green:#1E7D4F;--green-l:#E4F6EA;--red:#B23A2B;--red-l:#FDEDE9;
+  --line:#EADFC8;--shadow:0 10px 26px rgba(31,42,46,.10),0 2px 6px rgba(31,42,46,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  color:var(--ink);background:var(--cream);
+  background-image:radial-gradient(rgba(14,124,123,.07) 1px,transparent 1px);
+  background-size:22px 22px;line-height:1.55;min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer;min-height:46px;touch-action:manipulation}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px 12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem;line-height:1.25}
+.brand .nm{display:flex;flex-direction:column}
+.brand .nm small{font-weight:700;font-size:.68rem;color:var(--ink2);letter-spacing:.02em}
+.brand b{background:var(--teal);color:#fff;border-radius:10px;padding:5px 8px;letter-spacing:.02em;font-size:.86rem}
+.top .home{border:1.5px solid var(--line);background:var(--cream2);border-radius:12px;padding:8px 14px;font-weight:750;font-size:.9rem}
+
+.hero{background:linear-gradient(135deg,#0E7C7B 0%,#12A594 60%,#0A5C5B 100%);color:#fff;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -90px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.hero h1{font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.3;margin-top:10px}
+.hero p{margin-top:8px;font-size:.95rem;opacity:.95}
+.hero .nums{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.hero .nums span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:750}
+
+.panel{background:var(--cream2);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.panel h2{font-size:1.06rem;margin-bottom:8px}
+.panel p{font-size:.94rem;color:var(--ink2)}
+.how{margin:0;padding-inline-start:20px;font-size:.92rem;color:var(--ink2)}
+.how li{margin-block:5px}
+.how b{color:var(--ink)}
+.startBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;background:var(--teal);color:#fff;border:none;border-radius:15px;padding:15px 18px;font-size:1.05rem;font-weight:850;box-shadow:0 8px 18px rgba(14,124,123,.28)}
+.startBtn:active{transform:scale(.99)}
+.startBtn.ghost{background:var(--cream2);color:var(--teal-d);border:1.5px solid var(--line);box-shadow:none;font-size:.96rem;padding:12px}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.chip{position:relative;border:1.5px solid var(--line);background:var(--cream2);border-radius:13px;padding:9px 2px 8px;font-weight:850;font-size:1rem;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.chip small{font-size:.62rem;font-weight:700;color:var(--ink2);line-height:1}
+.chip.done{border-color:#9ED3B4;background:var(--green-l)}
+.chip .star{position:absolute;top:-7px;inset-inline-end:-5px;font-size:.9rem}
+
+/* ---------- play screen ---------- */
+.card{background:var(--cream2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+.cardTop{background:var(--teal-l);padding:12px 15px;border-bottom:1px solid #CFE6E2}
+.cardTop .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cardTop .num{font-size:.76rem;font-weight:850;color:var(--teal-d);letter-spacing:.03em}
+.cardTop h2{font-size:1.02rem;line-height:1.3;margin-top:2px}
+.cardTop .ar{font-size:.8rem;color:var(--ink2);font-weight:650;margin-top:2px}
+.pill{background:#fff;border:1px solid #CFE6E2;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:800;color:var(--teal-d);white-space:nowrap}
+.bar{height:8px;background:#E7E1D2;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .25s ease}
+
+.dia{padding:12px 13px 6px;direction:ltr;text-align:left}
+.intro{font-size:.86rem;color:var(--ink2);font-style:italic;margin-bottom:10px;line-height:1.45}
+.line{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 9px;align-items:start;margin-bottom:9px}
+.who{font-weight:850;font-size:.88rem;color:var(--teal-d);padding-top:11px;white-space:nowrap}
+.said{font-size:.98rem;line-height:1.5;padding-top:10px;overflow-wrap:break-word}
+.cell .said+.gap{margin-top:6px}
+.cell .said{margin:0}
+.cell{min-width:0}
+.gap{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.box{display:flex;align-items:center;gap:4px;flex:1 1 130px;min-width:0}
+.gap .inp{flex:1 1 auto;min-width:0;font-size:16px;font-family:inherit;padding:12px 11px;border:2px solid #D9CFB8;border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:left;min-height:48px}
+.gap .inp:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,123,.15)}
+.gap .punct{font-weight:850;font-size:1.05rem;color:var(--ink)}
+.gap .chk{flex:0 0 auto;background:var(--teal-l);color:var(--teal-d);border:1.5px solid #B7D9D4;border-radius:11px;padding:0 12px;font-weight:850;font-size:.86rem;min-height:46px;white-space:nowrap}
+.gap .chk .ico{display:none}
+.gap .chk:disabled{opacity:.5}
+.gap.ok .inp{border-color:#57B381;background:var(--green-l);color:var(--green);font-weight:750}
+.inp.solved{display:flex;align-items:center;direction:ltr;text-align:left;word-break:break-word;line-height:1.3;padding:9px 11px}
+.gap.bad .inp{border-color:#E19C90;background:var(--red-l)}
+.gap .mark{font-size:1.1rem;font-weight:900;flex:0 0 auto;line-height:1;min-width:13px;text-align:center}
+.gap.ok .mark{color:var(--green)}
+.gap.bad .mark{color:var(--red)}
+.fb{font-size:.88rem;line-height:1.6;border-radius:11px;padding:8px 11px;margin-top:2px}
+.fb.good{background:var(--green-l);color:var(--green);font-weight:750}
+.fb b{display:block;font-size:.95rem}
+.fb .ans{display:block;direction:ltr;text-align:left;color:var(--ink);font-weight:850;margin-top:4px;font-size:.95rem}
+.fb .hintx{display:block;margin-top:3px;opacity:.92}
+.fb.bad{background:var(--red-l);color:var(--red)}
+.fb bdi{font-weight:850;color:var(--ink);direction:ltr;display:inline-block}
+.cardFoot{padding:4px 13px 15px;border-top:1px solid var(--line);margin-top:6px}
+.cardFoot .scoreRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px}
+.cardFoot .scoreRow .pts{font-weight:850;font-size:.92rem;color:var(--teal-d)}
+.nextBtn{width:100%;margin-top:10px;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:14px;font-size:1rem;font-weight:850}
+.nextBtn:disabled{background:#C9C2B2;color:#fff;opacity:1}
+.tip{font-size:.82rem;color:var(--ink2);text-align:center;margin-top:8px}
+
+/* ---------- finish ---------- */
+.finish{text-align:center}
+.finish h2{font-size:1.3rem}
+.bigStars{font-size:1.7rem;letter-spacing:.12em;color:#C8890B;margin-block:8px 4px;line-height:1.3}
+.finish .score{font-size:1.05rem;font-weight:850;color:var(--teal-d);margin-top:6px}
+.finish .msg{font-size:.95rem;color:var(--ink2);margin-top:8px;line-height:1.6}
+.review{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}
+.review div{border-radius:11px;padding:7px 2px;font-size:.8rem;font-weight:800;border:1px solid var(--line);background:#fff}
+.review div.s{background:var(--green-l);border-color:#9ED3B4;color:var(--green)}
+.review div.m{background:#FDF1D8;border-color:#E3C489;color:#8A5A12}
+.review div.z{background:var(--red-l);border-color:#E6B4A9;color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1 1 140px;border-radius:14px;padding:13px;font-weight:850;font-size:.95rem;border:1.5px solid var(--line);background:var(--cream2);color:var(--teal-d)}
+.actions button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.foot{margin-top:20px;text-align:center;font-size:.78rem;color:var(--ink2);line-height:1.8}
+.foot b{color:var(--teal-d)}
+.foot .src{display:block;margin-top:3px;opacity:.9}
+@media(max-width:420px){
+  .wrap{padding:10px 11px 30px}
+  .grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .chip{font-size:.94rem;min-height:50px}
+  .who{max-width:78px;font-size:.84rem}
+  .said{font-size:.94rem}
+  .box{flex:1 1 auto}
+  .gap .chk{padding:0 10px}
+  .who{font-size:.82rem}
+  .gap .inp{padding:11px 9px}
+}
+@media(max-width:360px){.gap .chk .lbl{display:none}.gap .chk .ico{display:inline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>MQ</b><span class="nm">مستر محمد القزاز<small>Mr Mohamed Elkazaz</small></span></div>
+    <button class="home" id="homeBtn" hidden>الرئيسية</button>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="hero">
+      <span class="kicker">Prep 2 · 2027</span>
+      <h1>لعبة بنك المحادثات — الصف الثاني الإعدادي</h1>
+      <p>20 محادثة، كل واحدة فيها 3 فراغات: سؤالين وجملة. الطالب يكتب الإجابة، واللعبة تصحح فوراً وتوريه الإجابة الصح لو غلط.</p>
+      <div class="nums"><span>20 محادثة</span><span>60 فراغ</span><span>نقاط ونجوم</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>إزاي نلعب؟</h2>
+      <ul class="how">
+        <li>اقرأ المحادثة، وبص على الفراغات <b>(1) و(2) و(3)</b>.</li>
+        <li>اكتب إجابتك في الفراغ واضغط <b>تحقق</b>. لو صح من أول مرة هتاخد <b>10 نقط</b>.</li>
+        <li>لو غلط، اللعبة بتوريك <b>الإجابة الصح</b> على طول — اكتبها وكمّل عشان تتعلمها.</li>
+        <li>محادثة كاملة من أول مرة = <b>نجمة ⭐</b> في شبكة المحادثات.</li>
+      </ul>
+      <button class="startBtn" id="startBtn">يلا نبدأ ▶</button>
+      <button class="startBtn ghost" id="resumeBtn" hidden>كمّل من عندك</button>
+      <div class="grid" id="grid" aria-label="اختار محادثة"></div>
+    </div>
+
+    <div class="foot">
+      إعداد: <b>مستر محمد القزاز / Mr Mohamed Elkazaz</b>
+      <span class="src">بنك المحادثات: MR Ashraf Farahat — 20 Easy Prep 2 Dialogues (New Specifications) · Prep 2 · Full Term (2027)</span>
+      <span class="src">النقاط والنجوم بيتحفظوا على نفس الموبايل.</span>
+    </div>
+  </section>
+
+  <!-- ================= PLAY ================= -->
+  <section id="play" hidden>
+    <div class="card">
+      <div class="cardTop">
+        <div class="row">
+          <span class="num" id="cardNum">محادثة 1 من 20</span>
+          <span class="pill" id="cardPts">0 نقطة</span>
+        </div>
+        <h2 id="cardTitle">—</h2>
+        <div class="ar" id="cardAr"></div>
+        <div class="bar"><i id="cardBar"></i></div>
+      </div>
+      <div class="dia" id="dia"></div>
+      <div class="cardFoot">
+        <div class="scoreRow">
+          <span class="pts" id="cardGaps">0 من 3 فراغات</span>
+          <span class="pts" id="cardStars"></span>
+        </div>
+        <button class="nextBtn" id="nextBtn" disabled>المحادثة اللي بعدها ▶</button>
+        <div class="tip">اكتب الإجابة بالإنجليزي من غير علامات الترقيم.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINISH ================= -->
+  <section id="done" hidden>
+    <div class="panel finish">
+      <h2 id="doneTitle">خلصت المحادثات كلها!</h2>
+      <div class="bigStars" id="doneStars"></div>
+      <div class="score" id="doneScore"></div>
+      <p class="msg" id="doneMsg"></p>
+      <div class="review" id="review" aria-label="نتيجة كل محادثة"></div>
+      <div class="actions">
+        <button class="primary" id="againBtn">العب تاني ↻</button>
+        <button id="pickBtn">اختار محادثة</button>
+      </div>
+    </div>
+    <div class="foot">
+      إعداد: <b>مستر محمد القزاز / Mr Mohamed Elkazaz</b>
+      <span class="src">بنك المحادثات: MR Ashraf Farahat — 20 Easy Prep 2 Dialogues (New Specifications) · Prep 2 · Full Term (2027)</span>
+    </div>
+  </section>
+</div>
+<script>
+const DATA = [
+{"n":1,"title":"Meeting a Tourist in Egypt","ar":"مقابلة سائح في مصر","intro":"Omar meets a foreign tourist visiting Egypt in the street.","lines":[["Omar","Hello! Welcome to Egypt. Can I ask you some questions?"],["Tourist",1,"."],["Omar",2,"?"],["Tourist","I come from England."],["Omar",3,"?"],["Tourist","I will stay in Egypt for two weeks."],["Omar","What places are you going to visit during your stay?"],["Tourist","I'm going to visit the Pyramids and Luxor temples. Have a nice day!"]],"k":["WWVzLCBvZiBjb3Vyc2UgeW91IGNhbg==","V2hlcmUgZG8geW91IGNvbWUgZnJvbQ==","SG93IGxvbmcgd2lsbCB5b3Ugc3RheSBpbiBFZ3lwdA=="]},
+{"n":2,"title":"Staying Safe Online","ar":"الأمان على الإنترنت","intro":"Ziad is asking his father for advice on staying safe online.","lines":[["Ziad","Dad, can I ask for your advice about using the internet safely?"],["Father","Of course, Ziad.",1,"?"],["Ziad","I want to know how to keep my online accounts safe."],["Father","You should always use strong passwords with letters and numbers."],["Ziad",2,"."],["Father",3,"?"],["Ziad","Yes, I will change my weak passwords right now!"],["Father","Good job! Staying safe online protects your personal information."]],"k":["V2hhdCB3b3VsZCB5b3UgbGlrZSB0byBrbm93","VGhhdCBpcyBhIHZlcnkgdXNlZnVsIHRpcCwgZGFk","QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciBwYXNzd29yZHM="]},
+{"n":3,"title":"Shopping for Clothes","ar":"شراء هدوم","intro":"Sarah wants to buy a new dress at a clothes shop.","lines":[["Assistant","Hello! How can I help you today?"],["Sarah",1,"."],["Assistant",2,"?"],["Sarah","Medium size, please."],["Assistant","What color would you like to buy?"],["Sarah","I'd like a nice red dress."],["Assistant","What do you think of this red dress?"],["Sarah",3,"?"],["Assistant","It is 200 Egyptian pounds."],["Sarah","That's a great price! I will buy it."]],"k":["SSdkIGxpa2UgdG8gYnV5IGEgbmV3IGRyZXNz","V2hhdCBzaXplIHdvdWxkIHlvdSBsaWtl","SG93IG11Y2ggaXMgaXQ="]},
+{"n":4,"title":"Visiting an Art Museum","ar":"زيارة متحف فني","intro":"Kareem is telling Mostafa about his weekend visit to a museum.","lines":[["Mostafa","Hello Kareem! How was your weekend?"],["Kareem",1,"."],["Mostafa",2,"?"],["Kareem","I visited the Egyptian Museum of Modern Art last Friday."],["Mostafa",3,"?"],["Kareem","I saw beautiful statues, oil paintings, and stone sculptures."],["Mostafa","Did you take any photos there?"],["Kareem","Yes, I took lots of nice photos of the ancient statues."]],"k":["SXQgd2FzIHdvbmRlcmZ1bC4gSSB2aXNpdGVkIGEgbXVzZXVt","V2hpY2ggbXVzZXVtIGRpZCB5b3UgdmlzaXQ=","V2hhdCBkaWQgeW91IHNlZSB0aGVyZQ=="]},
+{"n":5,"title":"Going to the School Library","ar":"الذهاب لمكتبة المدرسة","intro":"Nour meets Habiba in the school corridor.","lines":[["Nour","Hi Habiba! Where are you going right now?"],["Habiba",1,"."],["Nour",2,"?"],["Habiba","I'm going there to do some research for my science project."],["Nour","What is your project about?"],["Habiba",3,"."],["Nour","That sounds interesting! Good luck with your research."]],"k":["SSdtIGdvaW5nIHRvIHRoZSBzY2hvb2wgbGlicmFyeQ==","V2h5IGFyZSB5b3UgZ29pbmcgdG8gdGhlIGxpYnJhcnk=","SXQgaXMgYWJvdXQgbW9kZXJuIHRlY2hub2xvZ3k="]},
+{"n":6,"title":"Community Project Initiative","ar":"مبادرة لمشروع مجتمعي","intro":"Belal is discussing a community initiative with Sherif.","lines":[["Sherif","What are you doing on your computer, Belal?"],["Belal",1,"."],["Sherif","An initiative?",2,"?"],["Belal","It aims to clean our street and plant more green trees."],["Sherif",3,"?"],["Belal","It will provide young people with clean places and fresh air."],["Sherif","That's a wonderful goal! Can I join your team?"],["Belal","Sure, we welcome everyone who wants to help."]],"k":["SSdtIHdyaXRpbmcgYWJvdXQgYSBuZXcgY29tbXVuaXR5IGluaXRpYXRpdmU=","V2hhdCBkb2VzIGl0IGFpbSB0byBkbw==","V2hhdCB3aWxsIGl0IHN1cHBseSB5b3VuZyBwZW9wbGUgd2l0aA=="]},
+{"n":7,"title":"Weekend Hobbies & Gaming","ar":"هوايات الويك إند والألعاب","intro":"Malak is telling Farida what she did last weekend.","lines":[["Farida","What did you do last weekend, Malak?"],["Malak",1,"."],["Farida","Video games!",2,"?"],["Malak","I played with my younger brother at home."],["Farida","Is your brother good at playing video games?"],["Malak","Yes, he won most of the matches."],["Farida",3,"?"],["Malak","Sure, you can come and play with us next Friday."]],"k":["SSBwbGF5ZWQgdmlkZW8gZ2FtZXMgYXQgaG9tZQ==","V2hvIGRpZCB5b3UgcGxheSB3aXRo","Q2FuIEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IHRpbWU="]},
+{"n":8,"title":"Favorite Reading Hobbies","ar":"هواية القراءة المفضلة","intro":"Salma is asking Reem about her favorite free time activity.","lines":[["Salma","What's your favorite hobby, Reem?"],["Reem",1,"."],["Salma",2,"?"],["Reem","I usually enjoy reading books in the quiet library."],["Salma","What kinds of books do you like reading?"],["Reem",3,"."],["Salma","History books are very useful!"],["Reem","Yes, they teach us a lot about Egypt's past."]],"k":["TXkgZmF2b3JpdGUgaG9iYnkgaXMgcmVhZGluZw==","V2hlcmUgZG8geW91IGxpa2UgdG8gcmVhZA==","SSBsaWtlIHJlYWRpbmcgaGlzdG9yeSBib29rcw=="]},
+{"n":9,"title":"Improving & Planting Trees in Streets","ar":"تحسين الشارع وزراعة الشجر","intro":"Mahmoud and Tarek are talking about improving their street.","lines":[["Tarek","Our street looks old and needs some work."],["Mahmoud",1,"."],["Tarek","That's a great idea!",2,"?"],["Mahmoud","We should plant green trees and clean the pavements."],["Tarek",3,"?"],["Mahmoud","We can meet our neighbors next Saturday afternoon."]],"k":["V2Ugc2hvdWxkIGRvIHNvbWV0aGluZyB0byBpbXByb3ZlIG91ciBzdHJlZXQ=","V2hhdCBzaG91bGQgd2UgZG8gdG8gaW1wcm92ZSBpdA==","V2hlbiBjYW4gd2UgbWVldCBvdXIgbmVpZ2hib3Jz"]},
+{"n":10,"title":"Trip to the Grand Egyptian Museum","ar":"رحلة المتحف المصري الكبير","intro":"Jana is asking Mariam about her recent trip to the museum.","lines":[["Jana","Hello Mariam! I heard you went to the Egyptian Museum."],["Mariam","Yes, it was an amazing day out!"],["Jana",1,"?"],["Mariam","I went there last Friday morning."],["Jana",2,"?"],["Mariam","I went with my family by car."],["Jana","What did you see inside the museum?"],["Mariam",3,"."],["Jana","Wow! That sounds like an unforgettable visit."]],"k":["V2hlbiBkaWQgeW91IGdvIHRoZXJl","V2hvIGRpZCB5b3UgZ28gd2l0aA==","SSBzYXcgYW5jaWVudCBzdGF0dWVzIGFuZCBnb2xkIHRyZWFzdXJlcw=="]},
+{"n":11,"title":"Writing a Biography","ar":"كتابة سيرة ذاتية","intro":"Eyad and Hamza are talking about writing a school assignment.","lines":[["Eyad","What are you doing on your desk, Hamza?"],["Hamza","I'm writing a biography for my English class."],["Eyad",1,"?"],["Hamza","It's about my grandfather. He was a brave teacher."],["Eyad",2,"?"],["Hamza","He was born in 1955 in Tanta."],["Eyad",3,"."],["Hamza","Thank you! He is a true role model for me."]],"k":["V2hvIGlzIHRoZSBiaW9ncmFwaHkgYWJvdXQ=","V2hlbiB3YXMgaGUgYm9ybg==","VGhhdCBpcyBhIGdyZWF0IHN0b3J5IGFib3V0IHlvdXIgZ3JhbmRmYXRoZXI="]},
+{"n":12,"title":"Giving Directions to a Nearby Bank","ar":"إرشادات لبنك قريب","intro":"A tourist asks Yasin for directions in the city center.","lines":[["Tourist","Excuse me! Can I ask you a question, young boy?"],["Yasin",1,"."],["Tourist","Is there a nearby bank around here?"],["Yasin","Yes, there is one on Main Street."],["Tourist",2,"?"],["Yasin","No, you don't need a taxi. It's just a short walk."],["Tourist",3,"?"],["Yasin","Go straight on, then turn right. It's next to the supermarket."],["Tourist","Thank you so much for your kind help!"]],"k":["WWVzLCBvZiBjb3Vyc2UuIEdvIGFoZWFk","RG8gSSBuZWVkIHRvIHRha2UgYSB0YXhp","SG93IGNhbiBJIGdldCB0byB0aGUgYmFuaw=="]},
+{"n":13,"title":"Interview with a Female Engineer","ar":"مقابلة مع مهندسة","intro":"An interviewer is talking to Maya, a successful engineer.","lines":[["Interviewer","Welcome Maya. Can you tell us about your job?"],["Maya",1,"."],["Interviewer",2,"?"],["Maya","I decided to become an engineer when I was in prep school."],["Interviewer",3,"?"],["Maya","I studied engineering at Cairo University."],["Interviewer","That's very inspiring for all young girls!"]],"k":["SSB3b3JrIGFzIGEgY2l2aWwgZW5naW5lZXI=","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2hlcmUgZGlkIHlvdSBzdHVkeSBlbmdpbmVlcmluZw=="]},
+{"n":14,"title":"School Magazine Teacher Interview","ar":"مقابلة مع مدرس لمجلة المدرسة","intro":"Hany interviews Mr. Hassan for the school magazine.","lines":[["Hany","Hello Mr. Hassan. Can I ask you a few questions?"],["Mr. Hassan",1,"."],["Hany","Why did you choose to become a teacher?"],["Mr. Hassan",2,"."],["Hany",3,"?"],["Mr. Hassan","I have been teaching English for twelve years now."],["Hany","Do you enjoy teaching students at our school?"],["Mr. Hassan","Yes, I feel very proud when my students succeed."]],"k":["U3VyZSEgR28gYWhlYWQgYW5kIGFzayBtZQ==","QmVjYXVzZSBJIGxpa2UgaGVscGluZyBzdHVkZW50cyBpbXByb3ZlIHNraWxscw==","SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZw=="]},
+{"n":15,"title":"Free Time Activities & Sports","ar":"وقت الفراغ والرياضة","intro":"Seif and Mazen are talking about their daily activities.","lines":[["Seif","How are you doing today, Mazen?"],["Mazen","Fine, thanks! What do you do in your free time?"],["Seif",1,"."],["Mazen","Reading storybooks is very useful! What about sports?"],["Seif",2,"."],["Mazen",3,"?"],["Seif","I practice football twice a week at the club."]],"k":["SSB1c3VhbGx5IHJlYWQgc3Rvcnlib29rcw==","SSBhbHNvIHBsYXkgZm9vdGJhbGwgYXQgdGhlIGNsdWI=","SG93IG9mdGVuIGRvIHlvdSBwcmFjdGljZSBmb290YmFsbA=="]},
+{"n":16,"title":"Reading Books about Egyptian Cities","ar":"كتب عن مدن مصرية","intro":"Marwan meets Tamer at the public library.","lines":[["Marwan","What book are you reading today, Tamer?"],["Tamer",1,"."],["Marwan","Siwa Oasis!",2,"?"],["Tamer","Siwa is located in the Western Desert of Egypt."],["Marwan","What do you think about visiting Siwa together?"],["Tamer","That's a great idea!"],["Marwan",3,"?"],["Tamer","We can travel there by bus next mid-year holiday."]],"k":["SSdtIHJlYWRpbmcgYSBib29rIGFib3V0IFNpd2EgT2FzaXM=","V2hlcmUgaXMgU2l3YSBsb2NhdGVk","SG93IGNhbiB3ZSBnbyB0byBTaXdh"]},
+{"n":17,"title":"Favorite School Subjects & Future Dreams","ar":"المواد المفضلة وأحلام المستقبل","intro":"Hana and Menna are talking about school subjects.","lines":[["Hana","What's your favorite school subject, Menna?"],["Menna",1,"."],["Hana",2,"?"],["Menna","I like Math because it helps me think logically."],["Hana","What job do you want to do in the future?"],["Menna",3,"."],["Hana","I hope you achieve your dream and become a great engineer!"]],"k":["TXkgZmF2b3JpdGUgc3ViamVjdCBpcyBNYXRo","V2h5IGRvIHlvdSBsaWtlIE1hdGg=","SSB3YW50IHRvIGJlIGFuIGVuZ2luZWVy"]},
+{"n":18,"title":"Father's Profession as an Engineer","ar":"مهنة الأب كمهندس","intro":"Judy is asking her father some questions about his work.","lines":[["Judy","Dad,",1,"?"],["Father","I have worked as an engineer at this company for fifteen years."],["Judy","Fifteen years!",2,"?"],["Father","I decided to become an engineer when I was a prep school student."],["Judy","Did you travel abroad for work before?"],["Father","Yes, I traveled to the USA last year."],["Judy",3,"?"],["Father","I traveled on an important business trip for my company."]],"k":["SG93IGxvbmcgaGF2ZSB5b3Ugd29ya2VkIGF0IHRoaXMgY29tcGFueQ==","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2h5IGRpZCB5b3UgdHJhdmVsIHRvIHRoZSBVU0E="]},
+{"n":19,"title":"Preparing for a Birthday Party","ar":"التحضير لحفلة عيد ميلاد","intro":"Dalia and Noha are talking about planning a party.","lines":[["Dalia","What are you preparing for, Noha?"],["Noha",1,"."],["Dalia","A birthday party!",2,"?"],["Noha","It is my younger sister's birthday party."],["Dalia",3,"?"],["Noha","It will be next Thursday evening at our house."]],"k":["SSdtIHByZXBhcmluZyBmb3IgYSBiaXJ0aGRheSBwYXJ0eQ==","V2hvc2UgYmlydGhkYXkgcGFydHkgaXMgaXQ=","V2hlbiB3aWxsIHRoZSBwYXJ0eSB0YWtlIHBsYWNl"]},
+{"n":20,"title":"Healthy Meals & Breakfast","ar":"الأكل الصحي والفطار","intro":"Amr and Karim are talking about healthy eating habits.","lines":[["Amr","What do you usually eat for breakfast, Karim?"],["Karim",1,"."],["Amr",2,"?"],["Karim","Yes, eating eggs and milk gives me lots of energy for school."],["Amr",3,"?"],["Karim","I eat breakfast at 7:00 AM before going to school."],["Amr","Skipping breakfast is very bad for students."],["Karim","You're right! A healthy breakfast keeps us active all day."]],"k":["SSB1c3VhbGx5IGVhdCBlZ2dzLCBjaGVlc2UsIGFuZCBicmVhZA==","SXMgYnJlYWtmYXN0IGltcG9ydGFudCBmb3IgeW91ciBoZWFsdGg=","V2hhdCB0aW1lIGRvIHlvdSBlYXQgYnJlYWtmYXN0"]}
+];
+'use strict';
+/* بنك المحادثات — الصف الثاني الإعدادي · مستر محمد القزاز */
+const LS_KEY = 'mq_prep2_dialogues_v1';
+const AR_D = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n);
+const CONTR = {
+  "i'm":"i am","i'd":"i would","i'll":"i will","i've":"i have",
+  "you're":"you are","you'd":"you would","you'll":"you will","you've":"you have",
+  "he's":"he is","she's":"she is","it's":"it is","that's":"that is","what's":"what is",
+  "where's":"where is","who's":"who is","how's":"how is","there's":"there is",
+  "we're":"we are","we'd":"we would","we'll":"we will","we've":"we have",
+  "they're":"they are","they'd":"they would","they'll":"they will","they've":"they have",
+  "don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not",
+  "won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not",
+  "haven't":"have not","hasn't":"has not","hadn't":"had not","let's":"let us"
+};
+function norm(s){
+  s = String(s||'').toLowerCase()
+    .replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'")
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  if(!s) return '';
+  s = s.split(' ').map(w => CONTR[w] || w).join(' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function b64(s){ try { return atob(s); } catch(e){ return ''; } }
+
+const D = DATA.map(d => ({
+  n: d.n, title: d.title, ar: d.ar, intro: d.intro,
+  lines: d.lines, keys: d.k.map(b64)
+}));
+const TOTAL = D.length;
+
+/* ---------- saved progress ---------- */
+let save = { stars:{}, done:{}, best:0, last:0 };
+try { save = Object.assign(save, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch(e){}
+function persist(){ try { localStorage.setItem(LS_KEY, JSON.stringify(save)); } catch(e){} }
+
+/* ---------- elements ---------- */
+const $ = id => document.getElementById(id);
+const home = $('home'), play = $('play'), done = $('done');
+const grid = $('grid'), dia = $('dia');
+const cardNum = $('cardNum'), cardTitle = $('cardTitle'), cardAr = $('cardAr');
+const cardBar = $('cardBar'), cardPts = $('cardPts'), cardGaps = $('cardGaps'), cardStars = $('cardStars');
+const nextBtn = $('nextBtn'), homeBtn = $('homeBtn');
+const review = $('review');
+
+let run = null;
+
+/* ---------- home ---------- */
+function renderGrid(){
+  grid.textContent = '';
+  D.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (save.done[d.n] ? ' done' : '');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'محادثة ' + d.n + ' — ' + d.title);
+    const num = document.createElement('span');
+    num.textContent = ar(d.n);
+    b.appendChild(num);
+    const sub = document.createElement('small');
+    sub.textContent = save.done[d.n] ? (save.stars[d.n] ? 'نجمة' : 'خلصت') : 'لسه';
+    b.appendChild(sub);
+    if(save.stars[d.n]){
+      const st = document.createElement('span');
+      st.className = 'star';
+      st.textContent = '★';
+      b.appendChild(st);
+    }
+    b.onclick = () => startAt(i);
+    grid.appendChild(b);
+  });
+  const rb = $('resumeBtn');
+  if(save.last > 0 && save.last < TOTAL - 1){
+    rb.hidden = false;
+    rb.textContent = 'كمّل من المحادثة ' + ar(save.last + 1) + ' ▶';
+  } else {
+    rb.hidden = true;
+  }
+}
+
+/* ---------- run ---------- */
+function startAt(i){
+  run = { i: Math.max(0, Math.min(TOTAL - 1, i)), score: 0, played: 0, stars: 0, results: [], gaps: [] };
+  showScreen('play');
+  renderCard();
+}
+
+function showScreen(name){
+  home.hidden = name !== 'home';
+  play.hidden = name !== 'play';
+  done.hidden = name !== 'done';
+  homeBtn.hidden = name === 'home';
+  window.scrollTo(0, 0);
+}
+
+function renderCard(){
+  const d = D[run.i];
+  run.gaps = [0,1,2].map(() => ({ done:false, tries:0, got:0 }));
+  cardNum.textContent = 'محادثة ' + ar(d.n) + ' من ' + ar(TOTAL);
+  cardTitle.textContent = d.title;
+  cardAr.textContent = d.ar;
+  cardBar.style.width = '0%';
+  cardPts.textContent = ar(run.score) + ' نقطة';
+  cardGaps.textContent = '0 من 3 فراغات';
+  cardStars.textContent = '';
+  nextBtn.disabled = true;
+  nextBtn.textContent = (run.i === TOTAL - 1) ? 'شوف النتيجة ▶' : 'المحادثة اللي بعدها ▶';
+
+  dia.textContent = '';
+  const intro = document.createElement('p');
+  intro.className = 'intro';
+  intro.textContent = d.intro;
+  dia.appendChild(intro);
+
+  d.lines.forEach(line => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    const who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = line[0];
+    row.appendChild(who);
+
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    row.appendChild(cell);
+
+    if(typeof line[1] === 'string'){
+      const said = document.createElement('p');
+      said.className = 'said';
+      said.textContent = line[1];
+      cell.appendChild(said);
+    }
+
+    let gapIdx = -1, punctText = '';
+    if(typeof line[1] === 'number'){ gapIdx = line[1]; punctText = line[2] || ''; }
+    else if(typeof line[2] === 'number'){ gapIdx = line[2]; punctText = line[3] || ''; }
+
+    if(gapIdx > -1){
+      const g = gapIdx - 1;
+      const wrap = document.createElement('div');
+      wrap.className = 'gap';
+      wrap.dataset.g = g;
+      const box = document.createElement('div');
+      box.className = 'box';
+
+      const inp = document.createElement('input');
+      inp.className = 'inp';
+      inp.type = 'text';
+      inp.inputMode = 'text';
+      inp.autocomplete = 'off';
+      inp.autocorrect = 'off';
+      inp.autocapitalize = 'off';
+      inp.spellcheck = false;
+      inp.setAttribute('enterkeyhint', 'done');
+      inp.setAttribute('aria-label', 'الفراغ رقم ' + (g + 1));
+      inp.placeholder = '(' + (g + 1) + ') اكتب الإجابة';
+
+      const punct = document.createElement('span');
+      punct.className = 'punct';
+      punct.textContent = punctText;
+
+      const btn = document.createElement('button');
+      btn.className = 'chk';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'تحقق من الفراغ رقم ' + (g + 1));
+      const lbl = document.createElement('span');
+      lbl.className = 'lbl';
+      lbl.textContent = 'تحقق';
+      const ico = document.createElement('span');
+      ico.className = 'ico';
+      ico.textContent = '✓';
+      btn.append(lbl, ico);
+
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+
+      box.append(inp, punct);
+      wrap.append(box, btn, mark);
+      cell.appendChild(wrap);
+
+      const fb = document.createElement('div');
+      fb.className = 'fb';
+      fb.hidden = true;
+      fb.setAttribute('role', 'status');
+      cell.appendChild(fb);
+
+      const doCheck = () => checkGap(g, wrap, inp, btn, mark, fb, d);
+      btn.onclick = doCheck;
+      inp.addEventListener('keydown', ev => {
+        if(ev.key === 'Enter'){ ev.preventDefault(); doCheck(); }
+      });
+      inp.addEventListener('input', () => {
+        if(!run.gaps[g].done){ wrap.classList.remove('bad'); }
+      });
+    }
+    dia.appendChild(row);
+  });
+  const first = dia.querySelector('.inp');
+  if(first && window.innerWidth > 700) first.focus();
+}
+
+function checkGap(g, wrap, inp, btn, mark, fb, d){
+  const st = run.gaps[g];
+  if(st.done) return;
+  const val = inp.value.trim();
+  if(!val){
+    fb.hidden = false;
+    fb.className = 'fb bad';
+    fb.textContent = 'اكتب إجابتك الأول في الفراغ.';
+    inp.focus();
+    return;
+  }
+  if(norm(val) === norm(d.keys[g])){
+    st.done = true;
+    st.got = st.tries === 0 ? 10 : 5;
+    run.score += st.got;
+    wrap.classList.remove('bad');
+    wrap.classList.add('ok');
+    inp.disabled = true;
+    btn.disabled = true;
+    btn.hidden = true;
+    mark.textContent = '✓';
+    const shown = document.createElement('div');
+    shown.className = 'inp solved';
+    shown.textContent = d.keys[g];
+    inp.replaceWith(shown);
+    fb.hidden = false;
+    fb.textContent = '';
+    fb.className = 'fb good';
+    const gb = document.createElement('b');
+    gb.textContent = st.tries === 0 ? 'صح! برافو' : 'صح! كده تمام';
+    const gp = document.createElement('span');
+    gp.textContent = '+' + ar(st.got) + ' نقاط';
+    fb.append(gb, gp);
+    afterGap(d);
+  } else {
+    st.tries++;
+    wrap.classList.add('bad');
+    wrap.classList.remove('ok');
+    mark.textContent = '✗';
+    fb.hidden = false;
+    fb.className = 'fb bad';
+    fb.textContent = '';
+    const t = document.createElement('b');
+    t.textContent = 'مش صح';
+    const ans = document.createElement('span');
+    ans.className = 'ans';
+    ans.textContent = 'الإجابة الصح: ';
+    const bd = document.createElement('bdi');
+    bd.textContent = d.keys[g];
+    ans.appendChild(bd);
+    const t2 = document.createElement('span');
+    t2.className = 'hintx';
+    t2.textContent = 'اكتبها هنا وكمّل.';
+    fb.append(t, ans, t2);
+    inp.select();
+  }
+}
+
+function afterGap(d){
+  const doneCount = run.gaps.filter(x => x.done).length;
+  cardPts.textContent = ar(run.score) + ' نقطة';
+  cardGaps.textContent = ar(doneCount) + ' من ٣ فراغات';
+  cardBar.style.width = Math.round(doneCount / 3 * 100) + '%';
+  const allFirst = run.gaps.every(x => x.done && x.got === 10);
+  cardStars.textContent = allFirst ? '★ محادثة كاملة' : '';
+  if(doneCount === 3){
+    nextBtn.disabled = false;
+    nextBtn.focus({ preventScroll: true });
+    const firstTry = run.gaps.filter(x => x.got === 10).length;
+    run.results.push({ n: d.n, title: d.title, firstTry, pts: run.gaps.reduce((a, x) => a + x.got, 0) });
+    run.played++;
+    if(allFirst){
+      run.stars++;
+      save.stars[d.n] = true;
+    }
+    save.done[d.n] = true;
+    save.last = Math.min(run.i + 1, TOTAL - 1);
+    persist();
+  }
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const max = run.played * 30;
+  const pct = max ? Math.round(run.score / max * 100) : 0;
+  const prevBest = save.best || 0;
+  if(run.score > prevBest){ save.best = run.score; }
+  save.last = TOTAL - 1;
+  persist();
+
+  $('doneStars').textContent = '★ ' + ar(run.stars) + ' من ' + ar(run.played) + ' محادثة';
+  $('doneScore').textContent = ar(run.score) + ' من ' + ar(max) + ' نقطة · ' + ar(pct) + '%';
+  let msg;
+  if(pct >= 90) msg = 'ممتاز! إنت جاهز لامتحان المحادثات.';
+  else if(pct >= 75) msg = 'شغل حلو جداً — راجع المحادثات اللي خسرت فيها نجمة وارجع تاني.';
+  else if(pct >= 50) msg = 'كويس، بس لسه محتاج تدريب. جرّب تاني وخلي هدفك 10 من 10 في كل فراغ.';
+  else msg = 'متزعلش — اقرأ المحادثة الأول، بعدين اكتب الإجابة. كل محاولة بتعلمك.';
+  if(run.score > prevBest) msg += ' ده أحسن نتيجة ليك لحد دلوقتي!';
+  $('doneMsg').textContent = msg;
+
+  review.textContent = '';
+  run.results.forEach(r => {
+    const c = document.createElement('div');
+    c.className = r.firstTry === 3 ? 's' : (r.firstTry === 0 ? 'z' : 'm');
+    c.textContent = ar(r.n) + (r.firstTry === 3 ? ' ★' : '');
+    c.title = r.title + ' — ' + ar(r.pts) + ' نقطة';
+    review.appendChild(c);
+  });
+  showScreen('done');
+}
+
+/* ---------- wiring ---------- */
+$('startBtn').onclick = () => startAt(0);
+$('resumeBtn').onclick = () => startAt(save.last || 0);
+$('againBtn').onclick = () => startAt(0);
+$('pickBtn').onclick = () => { renderGrid(); showScreen('home'); };
+homeBtn.onclick = () => { renderGrid(); showScreen('home'); };
+nextBtn.onclick = () => {
+  if(run.i >= TOTAL - 1) finish();
+  else { run.i++; renderCard(); window.scrollTo(0, 0); }
+};
+
+renderGrid();
+</script>
+</body>
+</html>
