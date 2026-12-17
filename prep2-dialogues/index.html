@@ -282,6 +282,8 @@ function words(s){
   return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
 }
 
+const VERB = /^(i|i'm|you|he|she|it|we|they|am|is|are|was|were|have|has|had|do|does|did|like|love|enjoy|want|need|play|plays|played|go|goes|went|eat|eats|ate|read|reads|write|writes|study|studied|work|works|worked|prefer|think|know|hope|will|would|can|could|should|see|saw|visit|visited|prepare|preparing|start|started|live|lives|help|helped)$/;
+
 function plausible(raw, punct){
   const t = raw.trim();
   if(!/^[A-Za-z][A-Za-z0-9'\u2019\-\s.,!?]*$/.test(t)) return false;
@@ -293,8 +295,8 @@ function plausible(raw, punct){
   const isQ = /\?\s*$/.test(t);
   const startsQ = WH.test(w[0]) || AUX.test(w[0]);
   if(punct === '?') return isQ || startsQ;
-  if(isQ) return false;
-  return STMT.test(w[0]);
+  if(isQ || startsQ) return false;
+  return STMT.test(w[0]) || w.some(x => VERB.test(x));
 }
 
 const D = DATA.map(d => ({
