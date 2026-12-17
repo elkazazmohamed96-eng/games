@@ -89,6 +89,10 @@ h1,h2,h3,p{margin:0}
 .gap .chk:disabled{opacity:.5}
 .gap.ok .inp{border-color:#57B381;background:var(--green-l);color:var(--green);font-weight:750}
 .inp.solved{display:flex;align-items:center;direction:ltr;text-align:left;word-break:break-word;line-height:1.3;padding:9px 11px}
+.gap.near .inp,.inp.solved.near{border-color:#E0B24A;background:#FDF4DC;color:#8A5A12;font-weight:750}
+.gap.near .mark{color:#B88318}
+.fb.near{background:#FDF4DC;color:#8A5A12}
+.fb.near bdi{color:var(--ink)}
 .gap.bad .inp{border-color:#E19C90;background:var(--red-l)}
 .gap .mark{font-size:1.1rem;font-weight:900;flex:0 0 auto;line-height:1;min-width:13px;text-align:center}
 .gap.ok .mark{color:var(--green)}
@@ -161,6 +165,7 @@ h1,h2,h3,p{margin:0}
       <ul class="how">
         <li>اقرأ المحادثة، وبص على الفراغات <b>(1) و(2) و(3)</b>.</li>
         <li>اكتب إجابتك في الفراغ واضغط <b>تحقق</b>. لو صح من أول مرة هتاخد <b>10 نقط</b>.</li>
+        <li>لو إجابتك شكلها صح بس مش من إجابات البنك، هتتحسب <b>قريبة</b> بنقط أقل، وهنوريك الإجابة الموديل.</li>
         <li>لو غلط، اللعبة بتوريك <b>الإجابة الصح</b> على طول — اكتبها وكمّل عشان تتعلمها.</li>
         <li>محادثة كاملة من أول مرة = <b>نجمة ⭐</b> في شبكة المحادثات.</li>
       </ul>
@@ -221,26 +226,26 @@ h1,h2,h3,p{margin:0}
 </div>
 <script>
 const DATA = [
-{"n":1,"title":"Meeting a Tourist in Egypt","ar":"مقابلة سائح في مصر","intro":"Omar meets a foreign tourist visiting Egypt in the street.","lines":[["Omar","Hello! Welcome to Egypt. Can I ask you some questions?"],["Tourist",1,"."],["Omar",2,"?"],["Tourist","I come from England."],["Omar",3,"?"],["Tourist","I will stay in Egypt for two weeks."],["Omar","What places are you going to visit during your stay?"],["Tourist","I'm going to visit the Pyramids and Luxor temples. Have a nice day!"]],"k":["WWVzLCBvZiBjb3Vyc2UgeW91IGNhbg==","V2hlcmUgZG8geW91IGNvbWUgZnJvbQ==","SG93IGxvbmcgd2lsbCB5b3Ugc3RheSBpbiBFZ3lwdA=="]},
-{"n":2,"title":"Staying Safe Online","ar":"الأمان على الإنترنت","intro":"Ziad is asking his father for advice on staying safe online.","lines":[["Ziad","Dad, can I ask for your advice about using the internet safely?"],["Father","Of course, Ziad.",1,"?"],["Ziad","I want to know how to keep my online accounts safe."],["Father","You should always use strong passwords with letters and numbers."],["Ziad",2,"."],["Father",3,"?"],["Ziad","Yes, I will change my weak passwords right now!"],["Father","Good job! Staying safe online protects your personal information."]],"k":["V2hhdCB3b3VsZCB5b3UgbGlrZSB0byBrbm93","VGhhdCBpcyBhIHZlcnkgdXNlZnVsIHRpcCwgZGFk","QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciBwYXNzd29yZHM="]},
-{"n":3,"title":"Shopping for Clothes","ar":"شراء هدوم","intro":"Sarah wants to buy a new dress at a clothes shop.","lines":[["Assistant","Hello! How can I help you today?"],["Sarah",1,"."],["Assistant",2,"?"],["Sarah","Medium size, please."],["Assistant","What color would you like to buy?"],["Sarah","I'd like a nice red dress."],["Assistant","What do you think of this red dress?"],["Sarah",3,"?"],["Assistant","It is 200 Egyptian pounds."],["Sarah","That's a great price! I will buy it."]],"k":["SSdkIGxpa2UgdG8gYnV5IGEgbmV3IGRyZXNz","V2hhdCBzaXplIHdvdWxkIHlvdSBsaWtl","SG93IG11Y2ggaXMgaXQ="]},
-{"n":4,"title":"Visiting an Art Museum","ar":"زيارة متحف فني","intro":"Kareem is telling Mostafa about his weekend visit to a museum.","lines":[["Mostafa","Hello Kareem! How was your weekend?"],["Kareem",1,"."],["Mostafa",2,"?"],["Kareem","I visited the Egyptian Museum of Modern Art last Friday."],["Mostafa",3,"?"],["Kareem","I saw beautiful statues, oil paintings, and stone sculptures."],["Mostafa","Did you take any photos there?"],["Kareem","Yes, I took lots of nice photos of the ancient statues."]],"k":["SXQgd2FzIHdvbmRlcmZ1bC4gSSB2aXNpdGVkIGEgbXVzZXVt","V2hpY2ggbXVzZXVtIGRpZCB5b3UgdmlzaXQ=","V2hhdCBkaWQgeW91IHNlZSB0aGVyZQ=="]},
-{"n":5,"title":"Going to the School Library","ar":"الذهاب لمكتبة المدرسة","intro":"Nour meets Habiba in the school corridor.","lines":[["Nour","Hi Habiba! Where are you going right now?"],["Habiba",1,"."],["Nour",2,"?"],["Habiba","I'm going there to do some research for my science project."],["Nour","What is your project about?"],["Habiba",3,"."],["Nour","That sounds interesting! Good luck with your research."]],"k":["SSdtIGdvaW5nIHRvIHRoZSBzY2hvb2wgbGlicmFyeQ==","V2h5IGFyZSB5b3UgZ29pbmcgdG8gdGhlIGxpYnJhcnk=","SXQgaXMgYWJvdXQgbW9kZXJuIHRlY2hub2xvZ3k="]},
-{"n":6,"title":"Community Project Initiative","ar":"مبادرة لمشروع مجتمعي","intro":"Belal is discussing a community initiative with Sherif.","lines":[["Sherif","What are you doing on your computer, Belal?"],["Belal",1,"."],["Sherif","An initiative?",2,"?"],["Belal","It aims to clean our street and plant more green trees."],["Sherif",3,"?"],["Belal","It will provide young people with clean places and fresh air."],["Sherif","That's a wonderful goal! Can I join your team?"],["Belal","Sure, we welcome everyone who wants to help."]],"k":["SSdtIHdyaXRpbmcgYWJvdXQgYSBuZXcgY29tbXVuaXR5IGluaXRpYXRpdmU=","V2hhdCBkb2VzIGl0IGFpbSB0byBkbw==","V2hhdCB3aWxsIGl0IHN1cHBseSB5b3VuZyBwZW9wbGUgd2l0aA=="]},
-{"n":7,"title":"Weekend Hobbies & Gaming","ar":"هوايات الويك إند والألعاب","intro":"Malak is telling Farida what she did last weekend.","lines":[["Farida","What did you do last weekend, Malak?"],["Malak",1,"."],["Farida","Video games!",2,"?"],["Malak","I played with my younger brother at home."],["Farida","Is your brother good at playing video games?"],["Malak","Yes, he won most of the matches."],["Farida",3,"?"],["Malak","Sure, you can come and play with us next Friday."]],"k":["SSBwbGF5ZWQgdmlkZW8gZ2FtZXMgYXQgaG9tZQ==","V2hvIGRpZCB5b3UgcGxheSB3aXRo","Q2FuIEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IHRpbWU="]},
-{"n":8,"title":"Favorite Reading Hobbies","ar":"هواية القراءة المفضلة","intro":"Salma is asking Reem about her favorite free time activity.","lines":[["Salma","What's your favorite hobby, Reem?"],["Reem",1,"."],["Salma",2,"?"],["Reem","I usually enjoy reading books in the quiet library."],["Salma","What kinds of books do you like reading?"],["Reem",3,"."],["Salma","History books are very useful!"],["Reem","Yes, they teach us a lot about Egypt's past."]],"k":["TXkgZmF2b3JpdGUgaG9iYnkgaXMgcmVhZGluZw==","V2hlcmUgZG8geW91IGxpa2UgdG8gcmVhZA==","SSBsaWtlIHJlYWRpbmcgaGlzdG9yeSBib29rcw=="]},
-{"n":9,"title":"Improving & Planting Trees in Streets","ar":"تحسين الشارع وزراعة الشجر","intro":"Mahmoud and Tarek are talking about improving their street.","lines":[["Tarek","Our street looks old and needs some work."],["Mahmoud",1,"."],["Tarek","That's a great idea!",2,"?"],["Mahmoud","We should plant green trees and clean the pavements."],["Tarek",3,"?"],["Mahmoud","We can meet our neighbors next Saturday afternoon."]],"k":["V2Ugc2hvdWxkIGRvIHNvbWV0aGluZyB0byBpbXByb3ZlIG91ciBzdHJlZXQ=","V2hhdCBzaG91bGQgd2UgZG8gdG8gaW1wcm92ZSBpdA==","V2hlbiBjYW4gd2UgbWVldCBvdXIgbmVpZ2hib3Jz"]},
-{"n":10,"title":"Trip to the Grand Egyptian Museum","ar":"رحلة المتحف المصري الكبير","intro":"Jana is asking Mariam about her recent trip to the museum.","lines":[["Jana","Hello Mariam! I heard you went to the Egyptian Museum."],["Mariam","Yes, it was an amazing day out!"],["Jana",1,"?"],["Mariam","I went there last Friday morning."],["Jana",2,"?"],["Mariam","I went with my family by car."],["Jana","What did you see inside the museum?"],["Mariam",3,"."],["Jana","Wow! That sounds like an unforgettable visit."]],"k":["V2hlbiBkaWQgeW91IGdvIHRoZXJl","V2hvIGRpZCB5b3UgZ28gd2l0aA==","SSBzYXcgYW5jaWVudCBzdGF0dWVzIGFuZCBnb2xkIHRyZWFzdXJlcw=="]},
-{"n":11,"title":"Writing a Biography","ar":"كتابة سيرة ذاتية","intro":"Eyad and Hamza are talking about writing a school assignment.","lines":[["Eyad","What are you doing on your desk, Hamza?"],["Hamza","I'm writing a biography for my English class."],["Eyad",1,"?"],["Hamza","It's about my grandfather. He was a brave teacher."],["Eyad",2,"?"],["Hamza","He was born in 1955 in Tanta."],["Eyad",3,"."],["Hamza","Thank you! He is a true role model for me."]],"k":["V2hvIGlzIHRoZSBiaW9ncmFwaHkgYWJvdXQ=","V2hlbiB3YXMgaGUgYm9ybg==","VGhhdCBpcyBhIGdyZWF0IHN0b3J5IGFib3V0IHlvdXIgZ3JhbmRmYXRoZXI="]},
-{"n":12,"title":"Giving Directions to a Nearby Bank","ar":"إرشادات لبنك قريب","intro":"A tourist asks Yasin for directions in the city center.","lines":[["Tourist","Excuse me! Can I ask you a question, young boy?"],["Yasin",1,"."],["Tourist","Is there a nearby bank around here?"],["Yasin","Yes, there is one on Main Street."],["Tourist",2,"?"],["Yasin","No, you don't need a taxi. It's just a short walk."],["Tourist",3,"?"],["Yasin","Go straight on, then turn right. It's next to the supermarket."],["Tourist","Thank you so much for your kind help!"]],"k":["WWVzLCBvZiBjb3Vyc2UuIEdvIGFoZWFk","RG8gSSBuZWVkIHRvIHRha2UgYSB0YXhp","SG93IGNhbiBJIGdldCB0byB0aGUgYmFuaw=="]},
-{"n":13,"title":"Interview with a Female Engineer","ar":"مقابلة مع مهندسة","intro":"An interviewer is talking to Maya, a successful engineer.","lines":[["Interviewer","Welcome Maya. Can you tell us about your job?"],["Maya",1,"."],["Interviewer",2,"?"],["Maya","I decided to become an engineer when I was in prep school."],["Interviewer",3,"?"],["Maya","I studied engineering at Cairo University."],["Interviewer","That's very inspiring for all young girls!"]],"k":["SSB3b3JrIGFzIGEgY2l2aWwgZW5naW5lZXI=","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2hlcmUgZGlkIHlvdSBzdHVkeSBlbmdpbmVlcmluZw=="]},
-{"n":14,"title":"School Magazine Teacher Interview","ar":"مقابلة مع مدرس لمجلة المدرسة","intro":"Hany interviews Mr. Hassan for the school magazine.","lines":[["Hany","Hello Mr. Hassan. Can I ask you a few questions?"],["Mr. Hassan",1,"."],["Hany","Why did you choose to become a teacher?"],["Mr. Hassan",2,"."],["Hany",3,"?"],["Mr. Hassan","I have been teaching English for twelve years now."],["Hany","Do you enjoy teaching students at our school?"],["Mr. Hassan","Yes, I feel very proud when my students succeed."]],"k":["U3VyZSEgR28gYWhlYWQgYW5kIGFzayBtZQ==","QmVjYXVzZSBJIGxpa2UgaGVscGluZyBzdHVkZW50cyBpbXByb3ZlIHNraWxscw==","SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZw=="]},
-{"n":15,"title":"Free Time Activities & Sports","ar":"وقت الفراغ والرياضة","intro":"Seif and Mazen are talking about their daily activities.","lines":[["Seif","How are you doing today, Mazen?"],["Mazen","Fine, thanks! What do you do in your free time?"],["Seif",1,"."],["Mazen","Reading storybooks is very useful! What about sports?"],["Seif",2,"."],["Mazen",3,"?"],["Seif","I practice football twice a week at the club."]],"k":["SSB1c3VhbGx5IHJlYWQgc3Rvcnlib29rcw==","SSBhbHNvIHBsYXkgZm9vdGJhbGwgYXQgdGhlIGNsdWI=","SG93IG9mdGVuIGRvIHlvdSBwcmFjdGljZSBmb290YmFsbA=="]},
-{"n":16,"title":"Reading Books about Egyptian Cities","ar":"كتب عن مدن مصرية","intro":"Marwan meets Tamer at the public library.","lines":[["Marwan","What book are you reading today, Tamer?"],["Tamer",1,"."],["Marwan","Siwa Oasis!",2,"?"],["Tamer","Siwa is located in the Western Desert of Egypt."],["Marwan","What do you think about visiting Siwa together?"],["Tamer","That's a great idea!"],["Marwan",3,"?"],["Tamer","We can travel there by bus next mid-year holiday."]],"k":["SSdtIHJlYWRpbmcgYSBib29rIGFib3V0IFNpd2EgT2FzaXM=","V2hlcmUgaXMgU2l3YSBsb2NhdGVk","SG93IGNhbiB3ZSBnbyB0byBTaXdh"]},
-{"n":17,"title":"Favorite School Subjects & Future Dreams","ar":"المواد المفضلة وأحلام المستقبل","intro":"Hana and Menna are talking about school subjects.","lines":[["Hana","What's your favorite school subject, Menna?"],["Menna",1,"."],["Hana",2,"?"],["Menna","I like Math because it helps me think logically."],["Hana","What job do you want to do in the future?"],["Menna",3,"."],["Hana","I hope you achieve your dream and become a great engineer!"]],"k":["TXkgZmF2b3JpdGUgc3ViamVjdCBpcyBNYXRo","V2h5IGRvIHlvdSBsaWtlIE1hdGg=","SSB3YW50IHRvIGJlIGFuIGVuZ2luZWVy"]},
-{"n":18,"title":"Father's Profession as an Engineer","ar":"مهنة الأب كمهندس","intro":"Judy is asking her father some questions about his work.","lines":[["Judy","Dad,",1,"?"],["Father","I have worked as an engineer at this company for fifteen years."],["Judy","Fifteen years!",2,"?"],["Father","I decided to become an engineer when I was a prep school student."],["Judy","Did you travel abroad for work before?"],["Father","Yes, I traveled to the USA last year."],["Judy",3,"?"],["Father","I traveled on an important business trip for my company."]],"k":["SG93IGxvbmcgaGF2ZSB5b3Ugd29ya2VkIGF0IHRoaXMgY29tcGFueQ==","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2h5IGRpZCB5b3UgdHJhdmVsIHRvIHRoZSBVU0E="]},
-{"n":19,"title":"Preparing for a Birthday Party","ar":"التحضير لحفلة عيد ميلاد","intro":"Dalia and Noha are talking about planning a party.","lines":[["Dalia","What are you preparing for, Noha?"],["Noha",1,"."],["Dalia","A birthday party!",2,"?"],["Noha","It is my younger sister's birthday party."],["Dalia",3,"?"],["Noha","It will be next Thursday evening at our house."]],"k":["SSdtIHByZXBhcmluZyBmb3IgYSBiaXJ0aGRheSBwYXJ0eQ==","V2hvc2UgYmlydGhkYXkgcGFydHkgaXMgaXQ=","V2hlbiB3aWxsIHRoZSBwYXJ0eSB0YWtlIHBsYWNl"]},
-{"n":20,"title":"Healthy Meals & Breakfast","ar":"الأكل الصحي والفطار","intro":"Amr and Karim are talking about healthy eating habits.","lines":[["Amr","What do you usually eat for breakfast, Karim?"],["Karim",1,"."],["Amr",2,"?"],["Karim","Yes, eating eggs and milk gives me lots of energy for school."],["Amr",3,"?"],["Karim","I eat breakfast at 7:00 AM before going to school."],["Amr","Skipping breakfast is very bad for students."],["Karim","You're right! A healthy breakfast keeps us active all day."]],"k":["SSB1c3VhbGx5IGVhdCBlZ2dzLCBjaGVlc2UsIGFuZCBicmVhZA==","SXMgYnJlYWtmYXN0IGltcG9ydGFudCBmb3IgeW91ciBoZWFsdGg=","V2hhdCB0aW1lIGRvIHlvdSBlYXQgYnJlYWtmYXN0"]}
+{"n":1,"title":"Meeting a Tourist in Egypt","ar":"مقابلة سائح في مصر","intro":"Omar meets a foreign tourist visiting Egypt in the street.","lines":[["Omar","Hello! Welcome to Egypt. Can I ask you some questions?"],["Tourist",1,"."],["Omar",2,"?"],["Tourist","I come from England."],["Omar",3,"?"],["Tourist","I will stay in Egypt for two weeks."],["Omar","What places are you going to visit during your stay?"],["Tourist","I'm going to visit the Pyramids and Luxor temples. Have a nice day!"]],"k":["WWVzLCBvZiBjb3Vyc2UgeW91IGNhbg==","V2hlcmUgZG8geW91IGNvbWUgZnJvbQ==","SG93IGxvbmcgd2lsbCB5b3Ugc3RheSBpbiBFZ3lwdA=="],"a":[["WWVzLCBvZiBjb3Vyc2UgeW91IGNhbg==","WWVzLCBvZiBjb3Vyc2U=","U3VyZSwgZ28gYWhlYWQ=","WWVzLCB5b3UgY2FuIGFzayBtZQ=="],["V2hlcmUgZG8geW91IGNvbWUgZnJvbQ==","V2hlcmUgYXJlIHlvdSBmcm9t","V2hpY2ggY291bnRyeSBkbyB5b3UgY29tZSBmcm9t","V2hpY2ggY291bnRyeSBhcmUgeW91IGZyb20="],["SG93IGxvbmcgd2lsbCB5b3Ugc3RheSBpbiBFZ3lwdA==","SG93IGxvbmcgYXJlIHlvdSBnb2luZyB0byBzdGF5IGluIEVneXB0","SG93IGxvbmcgd2lsbCB5b3Ugc3RheSBoZXJl","SG93IGxvbmcgYXJlIHlvdSBzdGF5aW5nIGluIEVneXB0"]]},
+{"n":2,"title":"Staying Safe Online","ar":"الأمان على الإنترنت","intro":"Ziad is asking his father for advice on staying safe online.","lines":[["Ziad","Dad, can I ask for your advice about using the internet safely?"],["Father","Of course, Ziad.",1,"?"],["Ziad","I want to know how to keep my online accounts safe."],["Father","You should always use strong passwords with letters and numbers."],["Ziad",2,"."],["Father",3,"?"],["Ziad","Yes, I will change my weak passwords right now!"],["Father","Good job! Staying safe online protects your personal information."]],"k":["V2hhdCB3b3VsZCB5b3UgbGlrZSB0byBrbm93","VGhhdCBpcyBhIHZlcnkgdXNlZnVsIHRpcCwgZGFk","QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciBwYXNzd29yZHM="],"a":[["V2hhdCB3b3VsZCB5b3UgbGlrZSB0byBrbm93","V2hhdCBkbyB5b3Ugd2FudCB0byBrbm93","V2hhdCB3b3VsZCB5b3UgbGlrZSB0byBhc2s=","V2hhdCBkbyB5b3Ugd2FudCB0byBhc2sgbWU="],["VGhhdCBpcyBhIHZlcnkgdXNlZnVsIHRpcCwgZGFk","VGhhdCBpcyBhIGdyZWF0IHRpcCwgZGFk","VGhhbmtzIGZvciB0aGUgdXNlZnVsIHRpcCwgZGFk","VGhhdCBpcyB2ZXJ5IHVzZWZ1bCBhZHZpY2UsIGRhZA=="],["QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciBwYXNzd29yZHM=","QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciB3ZWFrIHBhc3N3b3Jkcw==","V2lsbCB5b3UgY2hhbmdlIHlvdXIgcGFzc3dvcmRz","QXJlIHlvdSBnb2luZyB0byBjaGFuZ2UgeW91ciBwYXNzd29yZHMgbm93"]]},
+{"n":3,"title":"Shopping for Clothes","ar":"شراء هدوم","intro":"Sarah wants to buy a new dress at a clothes shop.","lines":[["Assistant","Hello! How can I help you today?"],["Sarah",1,"."],["Assistant",2,"?"],["Sarah","Medium size, please."],["Assistant","What color would you like to buy?"],["Sarah","I'd like a nice red dress."],["Assistant","What do you think of this red dress?"],["Sarah",3,"?"],["Assistant","It is 200 Egyptian pounds."],["Sarah","That's a great price! I will buy it."]],"k":["SSdkIGxpa2UgdG8gYnV5IGEgbmV3IGRyZXNz","V2hhdCBzaXplIHdvdWxkIHlvdSBsaWtl","SG93IG11Y2ggaXMgaXQ="],"a":[["SSdkIGxpa2UgdG8gYnV5IGEgbmV3IGRyZXNz","SSB3YW50IHRvIGJ1eSBhIG5ldyBkcmVzcw==","SSB3b3VsZCBsaWtlIHRvIGJ1eSBhIGRyZXNz","SSBhbSBsb29raW5nIGZvciBhIG5ldyBkcmVzcw=="],["V2hhdCBzaXplIHdvdWxkIHlvdSBsaWtl","V2hhdCBzaXplIGRvIHlvdSB3YW50","V2hpY2ggc2l6ZSB3b3VsZCB5b3UgbGlrZQ==","V2hhdCBzaXplIGRvIHlvdSBuZWVk"],["SG93IG11Y2ggaXMgaXQ=","SG93IG11Y2ggZG9lcyBpdCBjb3N0","SG93IG11Y2ggaXMgdGhpcyBkcmVzcw==","SG93IG11Y2ggZG9lcyB0aGlzIGRyZXNzIGNvc3Q="]]},
+{"n":4,"title":"Visiting an Art Museum","ar":"زيارة متحف فني","intro":"Kareem is telling Mostafa about his weekend visit to a museum.","lines":[["Mostafa","Hello Kareem! How was your weekend?"],["Kareem",1,"."],["Mostafa",2,"?"],["Kareem","I visited the Egyptian Museum of Modern Art last Friday."],["Mostafa",3,"?"],["Kareem","I saw beautiful statues, oil paintings, and stone sculptures."],["Mostafa","Did you take any photos there?"],["Kareem","Yes, I took lots of nice photos of the ancient statues."]],"k":["SXQgd2FzIHdvbmRlcmZ1bC4gSSB2aXNpdGVkIGEgbXVzZXVt","V2hpY2ggbXVzZXVtIGRpZCB5b3UgdmlzaXQ=","V2hhdCBkaWQgeW91IHNlZSB0aGVyZQ=="],"a":[["SXQgd2FzIHdvbmRlcmZ1bC4gSSB2aXNpdGVkIGEgbXVzZXVt","SXQgd2FzIGdyZWF0LiBJIHZpc2l0ZWQgYSBtdXNldW0=","SXQgd2FzIGFtYXppbmcuIEkgd2VudCB0byBhIG11c2V1bQ==","SXQgd2FzIHdvbmRlcmZ1bC4gSSB3ZW50IHRvIGEgbXVzZXVt"],["V2hpY2ggbXVzZXVtIGRpZCB5b3UgdmlzaXQ=","V2hhdCBtdXNldW0gZGlkIHlvdSB2aXNpdA==","V2hpY2ggbXVzZXVtIGRpZCB5b3UgZ28gdG8=","V2hlcmUgZGlkIHlvdSBnbyBsYXN0IEZyaWRheQ=="],["V2hhdCBkaWQgeW91IHNlZSB0aGVyZQ==","V2hhdCBkaWQgeW91IHNlZSBpbiB0aGUgbXVzZXVt","V2hhdCBkaWQgeW91IHNlZQ==","V2hhdCB0aGluZ3MgZGlkIHlvdSBzZWUgdGhlcmU="]]},
+{"n":5,"title":"Going to the School Library","ar":"الذهاب لمكتبة المدرسة","intro":"Nour meets Habiba in the school corridor.","lines":[["Nour","Hi Habiba! Where are you going right now?"],["Habiba",1,"."],["Nour",2,"?"],["Habiba","I'm going there to do some research for my science project."],["Nour","What is your project about?"],["Habiba",3,"."],["Nour","That sounds interesting! Good luck with your research."]],"k":["SSdtIGdvaW5nIHRvIHRoZSBzY2hvb2wgbGlicmFyeQ==","V2h5IGFyZSB5b3UgZ29pbmcgdG8gdGhlIGxpYnJhcnk=","SXQgaXMgYWJvdXQgbW9kZXJuIHRlY2hub2xvZ3k="],"a":[["SSdtIGdvaW5nIHRvIHRoZSBzY2hvb2wgbGlicmFyeQ==","SSBhbSBnb2luZyB0byB0aGUgc2Nob29sIGxpYnJhcnk=","SSdtIGdvaW5nIHRvIHRoZSBsaWJyYXJ5","VG8gdGhlIHNjaG9vbCBsaWJyYXJ5"],["V2h5IGFyZSB5b3UgZ29pbmcgdG8gdGhlIGxpYnJhcnk=","V2h5IGFyZSB5b3UgZ29pbmcgdGhlcmU=","V2hhdCBhcmUgeW91IGdvaW5nIHRvIHRoZSBsaWJyYXJ5IGZvcg==","V2h5IGRvIHlvdSB3YW50IHRvIGdvIHRvIHRoZSBsaWJyYXJ5"],["SXQgaXMgYWJvdXQgbW9kZXJuIHRlY2hub2xvZ3k=","SXQncyBhYm91dCBtb2Rlcm4gdGVjaG5vbG9neQ==","TXkgcHJvamVjdCBpcyBhYm91dCBtb2Rlcm4gdGVjaG5vbG9neQ==","SXQgaXMgYWJvdXQgdGVjaG5vbG9neQ=="]]},
+{"n":6,"title":"Community Project Initiative","ar":"مبادرة لمشروع مجتمعي","intro":"Belal is discussing a community initiative with Sherif.","lines":[["Sherif","What are you doing on your computer, Belal?"],["Belal",1,"."],["Sherif","An initiative?",2,"?"],["Belal","It aims to clean our street and plant more green trees."],["Sherif",3,"?"],["Belal","It will provide young people with clean places and fresh air."],["Sherif","That's a wonderful goal! Can I join your team?"],["Belal","Sure, we welcome everyone who wants to help."]],"k":["SSdtIHdyaXRpbmcgYWJvdXQgYSBuZXcgY29tbXVuaXR5IGluaXRpYXRpdmU=","V2hhdCBkb2VzIGl0IGFpbSB0byBkbw==","V2hhdCB3aWxsIGl0IHN1cHBseSB5b3VuZyBwZW9wbGUgd2l0aA=="],"a":[["SSdtIHdyaXRpbmcgYWJvdXQgYSBuZXcgY29tbXVuaXR5IGluaXRpYXRpdmU=","SSBhbSB3cml0aW5nIGFib3V0IGEgbmV3IGNvbW11bml0eSBpbml0aWF0aXZl","SSdtIHdyaXRpbmcgYWJvdXQgYSBjb21tdW5pdHkgaW5pdGlhdGl2ZQ==","SSdtIHdvcmtpbmcgb24gYSBuZXcgY29tbXVuaXR5IGluaXRpYXRpdmU="],["V2hhdCBkb2VzIGl0IGFpbSB0byBkbw==","V2hhdCBpcyBpdHMgYWlt","V2hhdCBhcmUgaXRzIGFpbXM=","V2hhdCBkb2VzIHRoaXMgaW5pdGlhdGl2ZSBhaW0gdG8gZG8="],["V2hhdCB3aWxsIGl0IHN1cHBseSB5b3VuZyBwZW9wbGUgd2l0aA==","V2hhdCB3aWxsIGl0IHByb3ZpZGUgeW91bmcgcGVvcGxlIHdpdGg=","V2hhdCB3aWxsIGl0IGdpdmUgeW91bmcgcGVvcGxl","V2hhdCB3aWxsIHlvdW5nIHBlb3BsZSBnZXQgZnJvbSBpdA=="]]},
+{"n":7,"title":"Weekend Hobbies & Gaming","ar":"هوايات الويك إند والألعاب","intro":"Malak is telling Farida what she did last weekend.","lines":[["Farida","What did you do last weekend, Malak?"],["Malak",1,"."],["Farida","Video games!",2,"?"],["Malak","I played with my younger brother at home."],["Farida","Is your brother good at playing video games?"],["Malak","Yes, he won most of the matches."],["Farida",3,"?"],["Malak","Sure, you can come and play with us next Friday."]],"k":["SSBwbGF5ZWQgdmlkZW8gZ2FtZXMgYXQgaG9tZQ==","V2hvIGRpZCB5b3UgcGxheSB3aXRo","Q2FuIEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IHRpbWU="],"a":[["SSBwbGF5ZWQgdmlkZW8gZ2FtZXMgYXQgaG9tZQ==","SSBwbGF5ZWQgdmlkZW8gZ2FtZXM=","SSBwbGF5ZWQgdmlkZW8gZ2FtZXMgYXQgaG9tZSB3aXRoIG15IGJyb3RoZXI=","SSBwbGF5ZWQgZ2FtZXMgYXQgaG9tZQ=="],["V2hvIGRpZCB5b3UgcGxheSB3aXRo","V2hvIGRpZCB5b3UgcGxheSB2aWRlbyBnYW1lcyB3aXRo","V2hvIHBsYXllZCB3aXRoIHlvdQ==","V2hvIHdlcmUgeW91IHBsYXlpbmcgd2l0aA=="],["Q2FuIEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IHRpbWU=","Q2FuIEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IEZyaWRheQ==","Q2FuIEkgY29tZSBhbmQgcGxheSB3aXRoIHlvdSBuZXh0IEZyaWRheQ==","TWF5IEkgcGxheSB2aWRlbyBnYW1lcyB3aXRoIHlvdSBuZXh0IHRpbWU="]]},
+{"n":8,"title":"Favorite Reading Hobbies","ar":"هواية القراءة المفضلة","intro":"Salma is asking Reem about her favorite free time activity.","lines":[["Salma","What's your favorite hobby, Reem?"],["Reem",1,"."],["Salma",2,"?"],["Reem","I usually enjoy reading books in the quiet library."],["Salma","What kinds of books do you like reading?"],["Reem",3,"."],["Salma","History books are very useful!"],["Reem","Yes, they teach us a lot about Egypt's past."]],"k":["TXkgZmF2b3JpdGUgaG9iYnkgaXMgcmVhZGluZw==","V2hlcmUgZG8geW91IGxpa2UgdG8gcmVhZA==","SSBsaWtlIHJlYWRpbmcgaGlzdG9yeSBib29rcw=="],"a":[["TXkgZmF2b3JpdGUgaG9iYnkgaXMgcmVhZGluZw==","UmVhZGluZyBpcyBteSBmYXZvcml0ZSBob2JieQ==","TXkgZmF2b3VyaXRlIGhvYmJ5IGlzIHJlYWRpbmc=","TXkgZmF2b3JpdGUgaG9iYnkgaXMgcmVhZGluZyBib29rcw=="],["V2hlcmUgZG8geW91IGxpa2UgdG8gcmVhZA==","V2hlcmUgZG8geW91IGxpa2UgcmVhZGluZw==","V2hlcmUgZG8geW91IHVzdWFsbHkgcmVhZA==","V2hlcmUgZG8geW91IHJlYWQgYm9va3M="],["SSBsaWtlIHJlYWRpbmcgaGlzdG9yeSBib29rcw==","SSBsaWtlIGhpc3RvcnkgYm9va3M=","SSBlbmpveSByZWFkaW5nIGhpc3RvcnkgYm9va3M=","SSBsaWtlIHRvIHJlYWQgaGlzdG9yeSBib29rcw=="]]},
+{"n":9,"title":"Improving & Planting Trees in Streets","ar":"تحسين الشارع وزراعة الشجر","intro":"Mahmoud and Tarek are talking about improving their street.","lines":[["Tarek","Our street looks old and needs some work."],["Mahmoud",1,"."],["Tarek","That's a great idea!",2,"?"],["Mahmoud","We should plant green trees and clean the pavements."],["Tarek",3,"?"],["Mahmoud","We can meet our neighbors next Saturday afternoon."]],"k":["V2Ugc2hvdWxkIGRvIHNvbWV0aGluZyB0byBpbXByb3ZlIG91ciBzdHJlZXQ=","V2hhdCBzaG91bGQgd2UgZG8gdG8gaW1wcm92ZSBpdA==","V2hlbiBjYW4gd2UgbWVldCBvdXIgbmVpZ2hib3Jz"],"a":[["V2Ugc2hvdWxkIGRvIHNvbWV0aGluZyB0byBpbXByb3ZlIG91ciBzdHJlZXQ=","V2Ugc2hvdWxkIGRvIHNvbWV0aGluZyB0byBpbXByb3ZlIGl0","V2Ugc2hvdWxkIGltcHJvdmUgb3VyIHN0cmVldA==","V2UgbXVzdCBkbyBzb21ldGhpbmcgdG8gaW1wcm92ZSBvdXIgc3RyZWV0"],["V2hhdCBzaG91bGQgd2UgZG8gdG8gaW1wcm92ZSBpdA==","V2hhdCBzaG91bGQgd2UgZG8=","SG93IGNhbiB3ZSBpbXByb3ZlIGl0","V2hhdCBzaG91bGQgd2UgZG8gdG8gaW1wcm92ZSBvdXIgc3RyZWV0"],["V2hlbiBjYW4gd2UgbWVldCBvdXIgbmVpZ2hib3Jz","V2hlbiBjYW4gd2UgbWVldCB0aGVt","V2hlbiBzaG91bGQgd2UgbWVldCBvdXIgbmVpZ2hib3Jz","V2hlbiBhcmUgd2UgZ29pbmcgdG8gbWVldCBvdXIgbmVpZ2hib3Jz"]]},
+{"n":10,"title":"Trip to the Grand Egyptian Museum","ar":"رحلة المتحف المصري الكبير","intro":"Jana is asking Mariam about her recent trip to the museum.","lines":[["Jana","Hello Mariam! I heard you went to the Egyptian Museum."],["Mariam","Yes, it was an amazing day out!"],["Jana",1,"?"],["Mariam","I went there last Friday morning."],["Jana",2,"?"],["Mariam","I went with my family by car."],["Jana","What did you see inside the museum?"],["Mariam",3,"."],["Jana","Wow! That sounds like an unforgettable visit."]],"k":["V2hlbiBkaWQgeW91IGdvIHRoZXJl","V2hvIGRpZCB5b3UgZ28gd2l0aA==","SSBzYXcgYW5jaWVudCBzdGF0dWVzIGFuZCBnb2xkIHRyZWFzdXJlcw=="],"a":[["V2hlbiBkaWQgeW91IGdvIHRoZXJl","V2hlbiBkaWQgeW91IGdvIHRvIHRoZSBtdXNldW0=","V2hlbiBkaWQgeW91IHZpc2l0IGl0","V2hlbiBkaWQgeW91IGdv"],["V2hvIGRpZCB5b3UgZ28gd2l0aA==","V2hvIHdlbnQgd2l0aCB5b3U=","V2hvIGRpZCB5b3UgZ28gdG8gdGhlIG11c2V1bSB3aXRo","V2hvIGRpZCB5b3UgZ28gdGhlcmUgd2l0aA=="],["SSBzYXcgYW5jaWVudCBzdGF0dWVzIGFuZCBnb2xkIHRyZWFzdXJlcw==","SSBzYXcgc3RhdHVlcyBhbmQgZ29sZCB0cmVhc3VyZXM=","SSBzYXcgbWFueSBhbmNpZW50IHN0YXR1ZXMgYW5kIGdvbGQgdHJlYXN1cmVz","SSBzYXcgYW5jaWVudCBzdGF0dWVzIGFuZCBnb2xk"]]},
+{"n":11,"title":"Writing a Biography","ar":"كتابة سيرة ذاتية","intro":"Eyad and Hamza are talking about writing a school assignment.","lines":[["Eyad","What are you doing on your desk, Hamza?"],["Hamza","I'm writing a biography for my English class."],["Eyad",1,"?"],["Hamza","It's about my grandfather. He was a brave teacher."],["Eyad",2,"?"],["Hamza","He was born in 1955 in Tanta."],["Eyad",3,"."],["Hamza","Thank you! He is a true role model for me."]],"k":["V2hvIGlzIHRoZSBiaW9ncmFwaHkgYWJvdXQ=","V2hlbiB3YXMgaGUgYm9ybg==","VGhhdCBpcyBhIGdyZWF0IHN0b3J5IGFib3V0IHlvdXIgZ3JhbmRmYXRoZXI="],"a":[["V2hvIGlzIHRoZSBiaW9ncmFwaHkgYWJvdXQ=","V2hvIGlzIGl0IGFib3V0","V2hvIGlzIHlvdXIgYmlvZ3JhcGh5IGFib3V0","V2hvIGFyZSB5b3Ugd3JpdGluZyBhYm91dA=="],["V2hlbiB3YXMgaGUgYm9ybg==","V2hlbiB3YXMgeW91ciBncmFuZGZhdGhlciBib3Ju","SW4gd2hhdCB5ZWFyIHdhcyBoZSBib3Ju"],["VGhhdCBpcyBhIGdyZWF0IHN0b3J5IGFib3V0IHlvdXIgZ3JhbmRmYXRoZXI=","VGhhdCBpcyBhIGdyZWF0IHN0b3J5","V2hhdCBhIGdyZWF0IHN0b3J5IGFib3V0IHlvdXIgZ3JhbmRmYXRoZXI=","VGhhdCBpcyBhbiBpbnRlcmVzdGluZyBzdG9yeSBhYm91dCB5b3VyIGdyYW5kZmF0aGVy"]]},
+{"n":12,"title":"Giving Directions to a Nearby Bank","ar":"إرشادات لبنك قريب","intro":"A tourist asks Yasin for directions in the city center.","lines":[["Tourist","Excuse me! Can I ask you a question, young boy?"],["Yasin",1,"."],["Tourist","Is there a nearby bank around here?"],["Yasin","Yes, there is one on Main Street."],["Tourist",2,"?"],["Yasin","No, you don't need a taxi. It's just a short walk."],["Tourist",3,"?"],["Yasin","Go straight on, then turn right. It's next to the supermarket."],["Tourist","Thank you so much for your kind help!"]],"k":["WWVzLCBvZiBjb3Vyc2UuIEdvIGFoZWFk","RG8gSSBuZWVkIHRvIHRha2UgYSB0YXhp","SG93IGNhbiBJIGdldCB0byB0aGUgYmFuaw=="],"a":[["WWVzLCBvZiBjb3Vyc2UuIEdvIGFoZWFk","WWVzLCBvZiBjb3Vyc2U=","U3VyZSwgZ28gYWhlYWQ=","WWVzLCB5b3UgY2FuIGFzayBtZQ=="],["RG8gSSBuZWVkIHRvIHRha2UgYSB0YXhp","RG8gSSBuZWVkIGEgdGF4aQ==","U2hvdWxkIEkgdGFrZSBhIHRheGk=","RG8gSSBoYXZlIHRvIHRha2UgYSB0YXhp"],["SG93IGNhbiBJIGdldCB0byB0aGUgYmFuaw==","SG93IGRvIEkgZ2V0IHRvIHRoZSBiYW5r","V2hlcmUgaXMgdGhlIGJhbms=","Q2FuIHlvdSB0ZWxsIG1lIGhvdyB0byBnZXQgdG8gdGhlIGJhbms="]]},
+{"n":13,"title":"Interview with a Female Engineer","ar":"مقابلة مع مهندسة","intro":"An interviewer is talking to Maya, a successful engineer.","lines":[["Interviewer","Welcome Maya. Can you tell us about your job?"],["Maya",1,"."],["Interviewer",2,"?"],["Maya","I decided to become an engineer when I was in prep school."],["Interviewer",3,"?"],["Maya","I studied engineering at Cairo University."],["Interviewer","That's very inspiring for all young girls!"]],"k":["SSB3b3JrIGFzIGEgY2l2aWwgZW5naW5lZXI=","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2hlcmUgZGlkIHlvdSBzdHVkeSBlbmdpbmVlcmluZw=="],"a":[["SSB3b3JrIGFzIGEgY2l2aWwgZW5naW5lZXI=","SSBhbSBhIGNpdmlsIGVuZ2luZWVy","SSB3b3JrIGFzIGFuIGVuZ2luZWVy","SSdtIGEgY2l2aWwgZW5naW5lZXI="],["V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZWNvbWUgYW4gZW5naW5lZXI=","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZWNvbWUgb25l"],["V2hlcmUgZGlkIHlvdSBzdHVkeSBlbmdpbmVlcmluZw==","V2hlcmUgZGlkIHlvdSBzdHVkeQ==","V2hpY2ggdW5pdmVyc2l0eSBkaWQgeW91IHN0dWR5IGF0","V2hlcmUgZGlkIHlvdSBnbyB0byB1bml2ZXJzaXR5"]]},
+{"n":14,"title":"School Magazine Teacher Interview","ar":"مقابلة مع مدرس لمجلة المدرسة","intro":"Hany interviews Mr. Hassan for the school magazine.","lines":[["Hany","Hello Mr. Hassan. Can I ask you a few questions?"],["Mr. Hassan",1,"."],["Hany","Why did you choose to become a teacher?"],["Mr. Hassan",2,"."],["Hany",3,"?"],["Mr. Hassan","I have been teaching English for twelve years now."],["Hany","Do you enjoy teaching students at our school?"],["Mr. Hassan","Yes, I feel very proud when my students succeed."]],"k":["U3VyZSEgR28gYWhlYWQgYW5kIGFzayBtZQ==","QmVjYXVzZSBJIGxpa2UgaGVscGluZyBzdHVkZW50cyBpbXByb3ZlIHNraWxscw==","SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZw=="],"a":[["U3VyZSEgR28gYWhlYWQgYW5kIGFzayBtZQ==","U3VyZSwgZ28gYWhlYWQ=","WWVzLCBvZiBjb3Vyc2U=","WWVzLCB5b3UgY2FuIGFzayBtZQ=="],["QmVjYXVzZSBJIGxpa2UgaGVscGluZyBzdHVkZW50cyBpbXByb3ZlIHNraWxscw==","QmVjYXVzZSBJIGxpa2UgaGVscGluZyBzdHVkZW50cw==","QmVjYXVzZSBJIGxvdmUgaGVscGluZyBzdHVkZW50cyBpbXByb3ZlIHRoZWlyIHNraWxscw==","QmVjYXVzZSBJIGVuam95IGhlbHBpbmcgc3R1ZGVudHMgaW1wcm92ZSB0aGVpciBza2lsbHM="],["SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZw==","SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZyBFbmdsaXNo","SG93IGxvbmcgaGF2ZSB5b3UgdGF1Z2h0IEVuZ2xpc2g=","SG93IG1hbnkgeWVhcnMgaGF2ZSB5b3UgYmVlbiB0ZWFjaGluZw=="]]},
+{"n":15,"title":"Free Time Activities & Sports","ar":"وقت الفراغ والرياضة","intro":"Seif and Mazen are talking about their daily activities.","lines":[["Seif","How are you doing today, Mazen?"],["Mazen","Fine, thanks! What do you do in your free time?"],["Seif",1,"."],["Mazen","Reading storybooks is very useful! What about sports?"],["Seif",2,"."],["Mazen",3,"?"],["Seif","I practice football twice a week at the club."]],"k":["SSB1c3VhbGx5IHJlYWQgc3Rvcnlib29rcw==","SSBhbHNvIHBsYXkgZm9vdGJhbGwgYXQgdGhlIGNsdWI=","SG93IG9mdGVuIGRvIHlvdSBwcmFjdGljZSBmb290YmFsbA=="],"a":[["SSB1c3VhbGx5IHJlYWQgc3Rvcnlib29rcw==","SSByZWFkIHN0b3J5Ym9va3M=","SSB1c3VhbGx5IHJlYWQgYm9va3M=","SSBsaWtlIHJlYWRpbmcgc3Rvcnlib29rcw=="],["SSBhbHNvIHBsYXkgZm9vdGJhbGwgYXQgdGhlIGNsdWI=","SSBwbGF5IGZvb3RiYWxsIGF0IHRoZSBjbHVi","SSBwbGF5IGZvb3RiYWxsIHRvbw==","SSBhbHNvIHBsYXkgZm9vdGJhbGw="],["SG93IG9mdGVuIGRvIHlvdSBwcmFjdGljZSBmb290YmFsbA==","SG93IG9mdGVuIGRvIHlvdSBwbGF5IGZvb3RiYWxs","SG93IG1hbnkgdGltZXMgYSB3ZWVrIGRvIHlvdSBwcmFjdGljZSBmb290YmFsbA==","SG93IG9mdGVuIGRvIHlvdSBwcmFjdGljZSBpdA=="]]},
+{"n":16,"title":"Reading Books about Egyptian Cities","ar":"كتب عن مدن مصرية","intro":"Marwan meets Tamer at the public library.","lines":[["Marwan","What book are you reading today, Tamer?"],["Tamer",1,"."],["Marwan","Siwa Oasis!",2,"?"],["Tamer","Siwa is located in the Western Desert of Egypt."],["Marwan","What do you think about visiting Siwa together?"],["Tamer","That's a great idea!"],["Marwan",3,"?"],["Tamer","We can travel there by bus next mid-year holiday."]],"k":["SSdtIHJlYWRpbmcgYSBib29rIGFib3V0IFNpd2EgT2FzaXM=","V2hlcmUgaXMgU2l3YSBsb2NhdGVk","SG93IGNhbiB3ZSBnbyB0byBTaXdh"],"a":[["SSdtIHJlYWRpbmcgYSBib29rIGFib3V0IFNpd2EgT2FzaXM=","SSBhbSByZWFkaW5nIGEgYm9vayBhYm91dCBTaXdhIE9hc2lz","SSdtIHJlYWRpbmcgYWJvdXQgU2l3YSBPYXNpcw==","SSdtIHJlYWRpbmcgYSBib29rIGFib3V0IFNpd2E="],["V2hlcmUgaXMgU2l3YSBsb2NhdGVk","V2hlcmUgaXMgU2l3YQ==","V2hlcmUgaXMgaXQgbG9jYXRlZA==","V2hlcmUgaXMgU2l3YSBPYXNpcw=="],["SG93IGNhbiB3ZSBnbyB0byBTaXdh","SG93IGNhbiB3ZSBnbyB0aGVyZQ==","SG93IGNhbiB3ZSB0cmF2ZWwgdG8gU2l3YQ==","SG93IGNhbiB3ZSBnZXQgdG8gU2l3YQ=="]]},
+{"n":17,"title":"Favorite School Subjects & Future Dreams","ar":"المواد المفضلة وأحلام المستقبل","intro":"Hana and Menna are talking about school subjects.","lines":[["Hana","What's your favorite school subject, Menna?"],["Menna",1,"."],["Hana",2,"?"],["Menna","I like Math because it helps me think logically."],["Hana","What job do you want to do in the future?"],["Menna",3,"."],["Hana","I hope you achieve your dream and become a great engineer!"]],"k":["TXkgZmF2b3JpdGUgc3ViamVjdCBpcyBNYXRo","V2h5IGRvIHlvdSBsaWtlIE1hdGg=","SSB3YW50IHRvIGJlIGFuIGVuZ2luZWVy"],"a":[["TXkgZmF2b3JpdGUgc3ViamVjdCBpcyBNYXRo","TWF0aCBpcyBteSBmYXZvcml0ZSBzdWJqZWN0","TXkgZmF2b3VyaXRlIHN1YmplY3QgaXMgTWF0aA==","TXkgZmF2b3JpdGUgc3ViamVjdCBpcyBtYXRocw=="],["V2h5IGRvIHlvdSBsaWtlIE1hdGg=","V2h5IGRvIHlvdSBsaWtlIGl0","V2h5IGRvIHlvdSBsaWtlIG1hdGhz","V2h5IGlzIE1hdGggeW91ciBmYXZvcml0ZSBzdWJqZWN0"],["SSB3YW50IHRvIGJlIGFuIGVuZ2luZWVy","SSB3YW50IHRvIGJlY29tZSBhbiBlbmdpbmVlcg==","SSdkIGxpa2UgdG8gYmUgYW4gZW5naW5lZXI=","SSB3YW50IHRvIGJlIGFuIGVuZ2luZWVyIGluIHRoZSBmdXR1cmU="]]},
+{"n":18,"title":"Father's Profession as an Engineer","ar":"مهنة الأب كمهندس","intro":"Judy is asking her father some questions about his work.","lines":[["Judy","Dad,",1,"?"],["Father","I have worked as an engineer at this company for fifteen years."],["Judy","Fifteen years!",2,"?"],["Father","I decided to become an engineer when I was a prep school student."],["Judy","Did you travel abroad for work before?"],["Father","Yes, I traveled to the USA last year."],["Judy",3,"?"],["Father","I traveled on an important business trip for my company."]],"k":["SG93IGxvbmcgaGF2ZSB5b3Ugd29ya2VkIGF0IHRoaXMgY29tcGFueQ==","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2h5IGRpZCB5b3UgdHJhdmVsIHRvIHRoZSBVU0E="],"a":[["SG93IGxvbmcgaGF2ZSB5b3Ugd29ya2VkIGF0IHRoaXMgY29tcGFueQ==","SG93IGxvbmcgaGF2ZSB5b3Ugd29ya2VkIGhlcmU=","SG93IGxvbmcgaGF2ZSB5b3UgYmVlbiB3b3JraW5nIGF0IHRoaXMgY29tcGFueQ==","SG93IG1hbnkgeWVhcnMgaGF2ZSB5b3Ugd29ya2VkIGF0IHRoaXMgY29tcGFueQ=="],["V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBhbiBlbmdpbmVlcg==","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZWNvbWUgYW4gZW5naW5lZXI=","V2hlbiBkaWQgeW91IGRlY2lkZSB0byBiZSBvbmU=","V2hlbiBkaWQgeW91IG1ha2UgdGhhdCBkZWNpc2lvbg=="],["V2h5IGRpZCB5b3UgdHJhdmVsIHRvIHRoZSBVU0E=","V2h5IGRpZCB5b3UgZ28gdG8gdGhlIFVTQQ==","V2h5IGRpZCB5b3UgdHJhdmVsIHRoZXJl","V2h5IGRpZCB5b3UgZ28gdGhlcmU="]]},
+{"n":19,"title":"Preparing for a Birthday Party","ar":"التحضير لحفلة عيد ميلاد","intro":"Dalia and Noha are talking about planning a party.","lines":[["Dalia","What are you preparing for, Noha?"],["Noha",1,"."],["Dalia","A birthday party!",2,"?"],["Noha","It is my younger sister's birthday party."],["Dalia",3,"?"],["Noha","It will be next Thursday evening at our house."]],"k":["SSdtIHByZXBhcmluZyBmb3IgYSBiaXJ0aGRheSBwYXJ0eQ==","V2hvc2UgYmlydGhkYXkgcGFydHkgaXMgaXQ=","V2hlbiB3aWxsIHRoZSBwYXJ0eSB0YWtlIHBsYWNl"],"a":[["SSdtIHByZXBhcmluZyBmb3IgYSBiaXJ0aGRheSBwYXJ0eQ==","SSBhbSBwcmVwYXJpbmcgZm9yIGEgYmlydGhkYXkgcGFydHk=","Rm9yIGEgYmlydGhkYXkgcGFydHk=","SSdtIHByZXBhcmluZyBhIGJpcnRoZGF5IHBhcnR5"],["V2hvc2UgYmlydGhkYXkgcGFydHkgaXMgaXQ=","V2hvc2UgYmlydGhkYXkgaXMgaXQ=","V2hvIGlzIHRoZSBwYXJ0eSBmb3I=","V2hvc2UgcGFydHkgaXMgaXQ="],["V2hlbiB3aWxsIHRoZSBwYXJ0eSB0YWtlIHBsYWNl","V2hlbiBpcyB0aGUgcGFydHk=","V2hlbiB3aWxsIHRoZSBwYXJ0eSBiZQ=="]]},
+{"n":20,"title":"Healthy Meals & Breakfast","ar":"الأكل الصحي والفطار","intro":"Amr and Karim are talking about healthy eating habits.","lines":[["Amr","What do you usually eat for breakfast, Karim?"],["Karim",1,"."],["Amr",2,"?"],["Karim","Yes, eating eggs and milk gives me lots of energy for school."],["Amr",3,"?"],["Karim","I eat breakfast at 7:00 AM before going to school."],["Amr","Skipping breakfast is very bad for students."],["Karim","You're right! A healthy breakfast keeps us active all day."]],"k":["SSB1c3VhbGx5IGVhdCBlZ2dzLCBjaGVlc2UsIGFuZCBicmVhZA==","SXMgYnJlYWtmYXN0IGltcG9ydGFudCBmb3IgeW91ciBoZWFsdGg=","V2hhdCB0aW1lIGRvIHlvdSBlYXQgYnJlYWtmYXN0"],"a":[["SSB1c3VhbGx5IGVhdCBlZ2dzLCBjaGVlc2UsIGFuZCBicmVhZA==","SSBlYXQgZWdncywgY2hlZXNlLCBhbmQgYnJlYWQ=","SSB1c3VhbGx5IGhhdmUgZWdncywgY2hlZXNlLCBhbmQgYnJlYWQ=","RWdncywgY2hlZXNlLCBhbmQgYnJlYWQ="],["SXMgYnJlYWtmYXN0IGltcG9ydGFudCBmb3IgeW91ciBoZWFsdGg=","SXMgYnJlYWtmYXN0IGltcG9ydGFudA==","SXMgYnJlYWtmYXN0IGltcG9ydGFudCBmb3IgeW91","RG8geW91IHRoaW5rIGJyZWFrZmFzdCBpcyBpbXBvcnRhbnQ="],["V2hhdCB0aW1lIGRvIHlvdSBlYXQgYnJlYWtmYXN0","V2hlbiBkbyB5b3UgZWF0IGJyZWFrZmFzdA==","V2hhdCB0aW1lIGRvIHlvdSBoYXZlIGJyZWFrZmFzdA==","V2hlbiBkbyB5b3UgaGF2ZSBicmVha2Zhc3Q="]]}
 ];
 'use strict';
 /* بنك المحادثات — الصف الثاني الإعدادي · مستر محمد القزاز */
@@ -269,9 +274,32 @@ function norm(s){
 }
 function b64(s){ try { return atob(s); } catch(e){ return ''; } }
 
+const WH = /^(what|where|when|who|whose|which|why|how)$/;
+const AUX = /^(do|does|did|is|are|am|was|were|can|could|will|would|shall|should|have|has|had|may|might|must)$/;
+const STMT = /^(i|i'm|i'd|i've|i'll|it|it's|that|that's|this|these|those|we|we're|we'd|they|they're|he|he's|she|she's|you|you're|my|our|his|her|their|the|a|an|yes|no|sure|of|for|because|thanks|thank|to|in|at|on|well|sorry|actually|maybe|great|oh|ok|okay|reading|eggs|there|here)$/;
+
+function words(s){
+  return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+function plausible(raw, punct){
+  const t = raw.trim();
+  if(!/^[A-Za-z][A-Za-z0-9'\u2019\-\s.,!?]*$/.test(t)) return false;
+  const w = words(t);
+  if(w.length < 2) return false;
+  if(w.some(x => x.length > 22)) return false;
+  const vowels = w.filter(x => /[aeiouy]/.test(x)).length;
+  if(vowels / w.length < 0.6) return false;
+  const isQ = /\?\s*$/.test(t);
+  const startsQ = WH.test(w[0]) || AUX.test(w[0]);
+  if(punct === '?') return isQ || startsQ;
+  if(isQ) return false;
+  return STMT.test(w[0]);
+}
+
 const D = DATA.map(d => ({
   n: d.n, title: d.title, ar: d.ar, intro: d.intro,
-  lines: d.lines, keys: d.k.map(b64)
+  lines: d.lines, keys: d.k.map(b64), alts: d.a.map(g => g.map(b64))
 }));
 const TOTAL = D.length;
 
@@ -429,7 +457,7 @@ function renderCard(){
       fb.setAttribute('role', 'status');
       cell.appendChild(fb);
 
-      const doCheck = () => checkGap(g, wrap, inp, btn, mark, fb, d);
+      const doCheck = () => checkGap(g, wrap, inp, btn, mark, fb, d, punctText);
       btn.onclick = doCheck;
       inp.addEventListener('keydown', ev => {
         if(ev.key === 'Enter'){ ev.preventDefault(); doCheck(); }
@@ -444,7 +472,7 @@ function renderCard(){
   if(first && window.innerWidth > 700) first.focus();
 }
 
-function checkGap(g, wrap, inp, btn, mark, fb, d){
+function checkGap(g, wrap, inp, btn, mark, fb, d, punct){
   const st = run.gaps[g];
   if(st.done) return;
   const val = inp.value.trim();
@@ -455,51 +483,74 @@ function checkGap(g, wrap, inp, btn, mark, fb, d){
     inp.focus();
     return;
   }
-  if(norm(val) === norm(d.keys[g])){
-    st.done = true;
-    st.got = st.tries === 0 ? 10 : 5;
-    run.score += st.got;
-    wrap.classList.remove('bad');
-    wrap.classList.add('ok');
-    inp.disabled = true;
-    btn.disabled = true;
-    btn.hidden = true;
-    mark.textContent = '✓';
-    const shown = document.createElement('div');
-    shown.className = 'inp solved';
-    shown.textContent = d.keys[g];
-    inp.replaceWith(shown);
-    fb.hidden = false;
-    fb.textContent = '';
-    fb.className = 'fb good';
-    const gb = document.createElement('b');
-    gb.textContent = st.tries === 0 ? 'صح! برافو' : 'صح! كده تمام';
-    const gp = document.createElement('span');
-    gp.textContent = '+' + ar(st.got) + ' نقاط';
-    fb.append(gb, gp);
-    afterGap(d);
-  } else {
-    st.tries++;
-    wrap.classList.add('bad');
-    wrap.classList.remove('ok');
-    mark.textContent = '✗';
-    fb.hidden = false;
-    fb.className = 'fb bad';
-    fb.textContent = '';
-    const t = document.createElement('b');
-    t.textContent = 'مش صح';
-    const ans = document.createElement('span');
-    ans.className = 'ans';
-    ans.textContent = 'الإجابة الصح: ';
+  const accepted = d.alts[g] || [d.keys[g]];
+  const nv = norm(val);
+  if(accepted.some(a => norm(a) === nv)){
+    solve(g, wrap, inp, btn, mark, fb, d, 'ok', st.tries === 0 ? 10 : 5, val);
+    return;
+  }
+  if(plausible(val, punct)){
+    solve(g, wrap, inp, btn, mark, fb, d, 'near', st.tries === 0 ? 4 : 2, val);
+    return;
+  }
+  st.tries++;
+  wrap.classList.add('bad');
+  wrap.classList.remove('ok');
+  mark.textContent = '✗';
+  fb.hidden = false;
+  fb.className = 'fb bad';
+  fb.textContent = '';
+  const t = document.createElement('b');
+  t.textContent = 'مش صح';
+  const ans = document.createElement('span');
+  ans.className = 'ans';
+  ans.textContent = 'الإجابة الصح: ';
+  const bd = document.createElement('bdi');
+  bd.textContent = d.keys[g];
+  ans.appendChild(bd);
+  const t2 = document.createElement('span');
+  t2.className = 'hintx';
+  t2.textContent = 'اكتبها هنا وكمّل.';
+  fb.append(t, ans, t2);
+  inp.select();
+}
+
+function solve(g, wrap, inp, btn, mark, fb, d, kind, pts, val){
+  const st = run.gaps[g];
+  st.done = true;
+  st.got = pts;
+  run.score += pts;
+  wrap.classList.remove('bad');
+  wrap.classList.add(kind);
+  btn.disabled = true;
+  btn.hidden = true;
+  inp.disabled = true;
+  const shown = document.createElement('div');
+  shown.className = 'inp solved' + (kind === 'near' ? ' near' : '');
+  shown.textContent = val;
+  inp.replaceWith(shown);
+  mark.textContent = kind === 'near' ? '≈' : '✓';
+  fb.hidden = false;
+  fb.textContent = '';
+  fb.className = 'fb ' + (kind === 'near' ? 'near' : 'good');
+  const h = document.createElement('b');
+  const p = document.createElement('span');
+  if(kind === 'near'){
+    h.textContent = 'قريبة! إجابتك شكلها صح، بس مش من إجابات البنك';
+    const a = document.createElement('span');
+    a.className = 'ans';
+    a.textContent = 'الإجابة الموديل: ';
     const bd = document.createElement('bdi');
     bd.textContent = d.keys[g];
-    ans.appendChild(bd);
-    const t2 = document.createElement('span');
-    t2.className = 'hintx';
-    t2.textContent = 'اكتبها هنا وكمّل.';
-    fb.append(t, ans, t2);
-    inp.select();
+    a.appendChild(bd);
+    p.textContent = '+' + ar(pts) + ' نقاط';
+    fb.append(h, a, p);
+  } else {
+    h.textContent = pts === 10 ? 'صح! برافو' : 'صح! كده تمام';
+    p.textContent = '+' + ar(pts) + ' نقاط';
+    fb.append(h, p);
   }
+  afterGap(d);
 }
 
 function afterGap(d){
