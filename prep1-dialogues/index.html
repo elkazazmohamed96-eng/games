@@ -1,0 +1,627 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0E7C7B">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>محادثات كتاب التقييمات — الصف الأول الإعدادي | مستر محمد القزاز</title>
+<style>
+:root{
+  --cream:#FAF3E3;--cream2:#FFFCF4;--ink:#1F2A2E;--ink2:#5B6B70;
+  --teal:#0E7C7B;--teal-d:#0A5C5B;--teal-l:#E2F1EE;--gold:#F2B705;
+  --green:#1E7D4F;--green-l:#E4F6EA;--red:#B23A2B;--red-l:#FDEDE9;
+  --line:#EADFC8;--shadow:0 10px 26px rgba(31,42,46,.10),0 2px 6px rgba(31,42,46,.06);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:system-ui,-apple-system,"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;
+  color:var(--ink);background:var(--cream);
+  background-image:radial-gradient(rgba(14,124,123,.07) 1px,transparent 1px);
+  background-size:22px 22px;line-height:1.55;min-height:100vh;
+  padding-bottom:env(safe-area-inset-bottom);
+  -webkit-text-size-adjust:100%;
+}
+button{font:inherit;color:inherit;cursor:pointer;min-height:46px;touch-action:manipulation}
+[hidden]{display:none!important}
+h1,h2,h3,p{margin:0}
+.wrap{max-width:720px;margin:0 auto;padding:12px 14px 34px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:6px 12px}
+.brand{display:flex;align-items:center;gap:9px;font-weight:800;font-size:.9rem;line-height:1.25}
+.brand .nm{display:flex;flex-direction:column}
+.brand .nm small{font-weight:700;font-size:.68rem;color:var(--ink2);letter-spacing:.02em}
+.brand b{background:var(--teal);color:#fff;border-radius:10px;padding:5px 8px;letter-spacing:.02em;font-size:.86rem}
+.top .home{border:1.5px solid var(--line);background:var(--cream2);border-radius:12px;padding:8px 14px;font-weight:750;font-size:.9rem}
+
+.hero{background:linear-gradient(135deg,#0E7C7B 0%,#12A594 60%,#0A5C5B 100%);color:#fff;border-radius:22px;padding:20px 18px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -90px auto;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.09)}
+.hero .kicker{display:inline-block;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 12px;font-size:.75rem;font-weight:800;letter-spacing:.04em}
+.hero h1{font-size:clamp(1.35rem,6vw,1.9rem);line-height:1.3;margin-top:10px}
+.hero p{margin-top:8px;font-size:.95rem;opacity:.95}
+.hero .nums{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}
+.hero .nums span{background:rgba(255,255,255,.16);border-radius:999px;padding:5px 11px;font-size:.8rem;font-weight:750}
+
+.panel{background:var(--cream2);border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:var(--shadow);margin-top:14px}
+.panel h2{font-size:1.06rem;margin-bottom:8px}
+.panel p{font-size:.94rem;color:var(--ink2)}
+.how{margin:0;padding-inline-start:20px;font-size:.92rem;color:var(--ink2)}
+.how li{margin-block:5px}
+.how b{color:var(--ink)}
+.startBtn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin-top:14px;background:var(--teal);color:#fff;border:none;border-radius:15px;padding:15px 18px;font-size:1.05rem;font-weight:850;box-shadow:0 8px 18px rgba(14,124,123,.28)}
+.startBtn:active{transform:scale(.99)}
+.startBtn.ghost{background:var(--cream2);color:var(--teal-d);border:1.5px solid var(--line);box-shadow:none;font-size:.96rem;padding:12px}
+
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:12px}
+.chip{position:relative;border:1.5px solid var(--line);background:var(--cream2);border-radius:13px;padding:9px 2px 8px;font-weight:850;font-size:1rem;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px}
+.chip small{font-size:.62rem;font-weight:700;color:var(--ink2);line-height:1}
+.chip.done{border-color:#9ED3B4;background:var(--green-l)}
+.chip .star{position:absolute;top:-7px;inset-inline-end:-5px;font-size:.9rem}
+
+/* ---------- play screen ---------- */
+.card{background:var(--cream2);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow);overflow:hidden;margin-top:12px}
+.cardTop{background:var(--teal-l);padding:12px 15px;border-bottom:1px solid #CFE6E2}
+.cardTop .row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cardTop .num{font-size:.76rem;font-weight:850;color:var(--teal-d);letter-spacing:.03em}
+.cardTop h2{font-size:1.02rem;line-height:1.3;margin-top:2px}
+.cardTop .ar{font-size:.8rem;color:var(--ink2);font-weight:650;margin-top:2px}
+.pill{background:#fff;border:1px solid #CFE6E2;border-radius:999px;padding:4px 10px;font-size:.76rem;font-weight:800;color:var(--teal-d);white-space:nowrap}
+.bar{height:8px;background:#E7E1D2;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;width:0;background:var(--teal);border-radius:99px;transition:width .25s ease}
+
+.dia{padding:12px 13px 6px;direction:ltr;text-align:left}
+.intro{font-size:.86rem;color:var(--ink2);font-style:italic;margin-bottom:10px;line-height:1.45}
+.line{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 9px;align-items:start;margin-bottom:9px}
+.who{font-weight:850;font-size:.88rem;color:var(--teal-d);padding-top:11px;white-space:nowrap}
+.said{font-size:.98rem;line-height:1.5;padding-top:10px;overflow-wrap:break-word}
+.cell .said+.gap{margin-top:6px}
+.cell .said{margin:0}
+.cell{min-width:0}
+.gap{display:flex;align-items:center;gap:5px;flex-wrap:nowrap}
+.box{display:flex;align-items:center;gap:4px;flex:1 1 130px;min-width:0}
+.gap .inp{flex:1 1 auto;min-width:0;font-size:16px;font-family:inherit;padding:12px 11px;border:2px solid #D9CFB8;border-radius:12px;background:#fff;color:var(--ink);direction:ltr;text-align:left;min-height:48px}
+.gap .inp:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(14,124,123,.15)}
+.gap .punct{font-weight:850;font-size:1.05rem;color:var(--ink)}
+.gap .chk{flex:0 0 auto;background:var(--teal-l);color:var(--teal-d);border:1.5px solid #B7D9D4;border-radius:11px;padding:0 12px;font-weight:850;font-size:.86rem;min-height:46px;white-space:nowrap}
+.gap .chk .ico{display:none}
+.gap .chk:disabled{opacity:.5}
+.gap.ok .inp{border-color:#57B381;background:var(--green-l);color:var(--green);font-weight:750}
+.inp.solved{display:flex;align-items:center;direction:ltr;text-align:left;word-break:break-word;line-height:1.3;padding:9px 11px}
+.gap.near .inp,.inp.solved.near{border-color:#E0B24A;background:#FDF4DC;color:#8A5A12;font-weight:750}
+.gap.near .mark{color:#B88318}
+.fb.near{background:#FDF4DC;color:#8A5A12}
+.fb.near bdi{color:var(--ink)}
+.gap.bad .inp{border-color:#E19C90;background:var(--red-l)}
+.gap .mark{font-size:1.1rem;font-weight:900;flex:0 0 auto;line-height:1;min-width:13px;text-align:center}
+.gap.ok .mark{color:var(--green)}
+.gap.bad .mark{color:var(--red)}
+.fb{font-size:.88rem;line-height:1.6;border-radius:11px;padding:8px 11px;margin-top:2px}
+.fb.good{background:var(--green-l);color:var(--green);font-weight:750}
+.fb b{display:block;font-size:.95rem}
+.fb .ans{display:block;direction:ltr;text-align:left;color:var(--ink);font-weight:850;margin-top:4px;font-size:.95rem}
+.fb .hintx{display:block;margin-top:3px;opacity:.92}
+.fb.bad{background:var(--red-l);color:var(--red)}
+.fb bdi{font-weight:850;color:var(--ink);direction:ltr;display:inline-block}
+.cardFoot{padding:4px 13px 15px;border-top:1px solid var(--line);margin-top:6px}
+.cardFoot .scoreRow{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;padding-top:10px}
+.cardFoot .scoreRow .pts{font-weight:850;font-size:.92rem;color:var(--teal-d)}
+.nextBtn{width:100%;margin-top:10px;background:var(--teal);color:#fff;border:none;border-radius:14px;padding:14px;font-size:1rem;font-weight:850}
+.nextBtn:disabled{background:#C9C2B2;color:#fff;opacity:1}
+.tip{font-size:.82rem;color:var(--ink2);text-align:center;margin-top:8px}
+
+/* ---------- finish ---------- */
+.finish{text-align:center}
+.finish h2{font-size:1.3rem}
+.bigStars{font-size:1.7rem;letter-spacing:.12em;color:#C8890B;margin-block:8px 4px;line-height:1.3}
+.finish .score{font-size:1.05rem;font-weight:850;color:var(--teal-d);margin-top:6px}
+.finish .msg{font-size:.95rem;color:var(--ink2);margin-top:8px;line-height:1.6}
+.review{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:14px}
+.review div{border-radius:11px;padding:7px 2px;font-size:.8rem;font-weight:800;border:1px solid var(--line);background:#fff}
+.review div.s{background:var(--green-l);border-color:#9ED3B4;color:var(--green)}
+.review div.m{background:#FDF1D8;border-color:#E3C489;color:#8A5A12}
+.review div.z{background:var(--red-l);border-color:#E6B4A9;color:var(--red)}
+.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}
+.actions button{flex:1 1 140px;border-radius:14px;padding:13px;font-weight:850;font-size:.95rem;border:1.5px solid var(--line);background:var(--cream2);color:var(--teal-d)}
+.actions button.primary{background:var(--teal);color:#fff;border-color:var(--teal)}
+
+.foot{margin-top:20px;text-align:center;font-size:.78rem;color:var(--ink2);line-height:1.8}
+.foot b{color:var(--teal-d)}
+.foot .src{display:block;margin-top:3px;opacity:.9}
+@media(max-width:420px){
+  .wrap{padding:10px 11px 30px}
+  .grid{grid-template-columns:repeat(5,1fr);gap:6px}
+  .chip{font-size:.94rem;min-height:50px}
+  .who{max-width:78px;font-size:.84rem}
+  .said{font-size:.94rem}
+  .box{flex:1 1 auto}
+  .gap .chk{padding:0 10px}
+  .who{font-size:.82rem}
+  .gap .inp{padding:11px 9px}
+}
+@media(max-width:360px){.gap .chk .lbl{display:none}.gap .chk .ico{display:inline}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand"><b>MQ</b><span class="nm">مستر محمد القزاز<small>Mr Mohamed Elkazaz</small></span></div>
+    <button class="home" id="homeBtn" hidden>الرئيسية</button>
+  </header>
+
+  <!-- ================= HOME ================= -->
+  <section id="home">
+    <div class="hero">
+      <span class="kicker">Prep 1 · Term 1</span>
+      <h1>لعبة المحادثات — الصف الأول الإعدادي</h1>
+      <p>19 محادثة من كتاب التقييمات، وكل محادثة فيها من 2 لـ 4 فراغات. الطالب يكتب الإجابة، واللعبة تصحح فوراً وتوريه الإجابة الصح لو غلط.</p>
+      <div class="nums"><span>19 محادثة</span><span>62 فراغ</span><span>نقاط ونجوم</span></div>
+    </div>
+
+    <div class="panel">
+      <h2>إزاي نلعب؟</h2>
+      <ul class="how">
+        <li>اقرأ المحادثة، وبص على الفراغات <b>(1) و(2) و(3) و(4)</b>.</li>
+        <li>اكتب إجابتك في الفراغ واضغط <b>تحقق</b>. لو صح من أول مرة هتاخد <b>10 نقط</b>.</li>
+        <li>لو إجابتك شكلها صح بس مش من إجابات البنك، هتتحسب <b>قريبة</b> بنقط أقل، وهنوريك الإجابة الموديل.</li>
+        <li>لو غلط، اللعبة بتوريك <b>الإجابة الصح</b> على طول — اكتبها وكمّل عشان تتعلمها.</li>
+        <li>محادثة كاملة من أول مرة = <b>نجمة ⭐</b> في شبكة المحادثات.</li>
+      </ul>
+      <button class="startBtn" id="startBtn">يلا نبدأ ▶</button>
+      <button class="startBtn ghost" id="resumeBtn" hidden>كمّل من عندك</button>
+      <div class="grid" id="grid" aria-label="اختار محادثة"></div>
+    </div>
+
+    <div class="foot">
+      إعداد: <b>مستر محمد القزاز / Mr Mohamed Elkazaz</b>
+      <span class="src">المحادثات: مستر احمد الصباغ — محادثات كتاب التقييمات · الصف الأول الإعدادي · الترم الأول</span>
+      <span class="src">النقاط والنجوم بيتحفظوا على نفس الموبايل.</span>
+    </div>
+  </section>
+
+  <!-- ================= PLAY ================= -->
+  <section id="play" hidden>
+    <div class="card">
+      <div class="cardTop">
+        <div class="row">
+          <span class="num" id="cardNum">محادثة 1 من 20</span>
+          <span class="pill" id="cardPts">0 نقطة</span>
+        </div>
+        <h2 id="cardTitle">—</h2>
+        <div class="ar" id="cardAr"></div>
+        <div class="bar"><i id="cardBar"></i></div>
+      </div>
+      <div class="dia" id="dia"></div>
+      <div class="cardFoot">
+        <div class="scoreRow">
+          <span class="pts" id="cardGaps">0 من 3 فراغات</span>
+          <span class="pts" id="cardStars"></span>
+        </div>
+        <button class="nextBtn" id="nextBtn" disabled>المحادثة اللي بعدها ▶</button>
+        <div class="tip">اكتب الإجابة بالإنجليزي من غير علامات الترقيم.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= FINISH ================= -->
+  <section id="done" hidden>
+    <div class="panel finish">
+      <h2 id="doneTitle">خلصت المحادثات كلها!</h2>
+      <div class="bigStars" id="doneStars"></div>
+      <div class="score" id="doneScore"></div>
+      <p class="msg" id="doneMsg"></p>
+      <div class="review" id="review" aria-label="نتيجة كل محادثة"></div>
+      <div class="actions">
+        <button class="primary" id="againBtn">العب تاني ↻</button>
+        <button id="pickBtn">اختار محادثة</button>
+      </div>
+    </div>
+    <div class="foot">
+      إعداد: <b>مستر محمد القزاز / Mr Mohamed Elkazaz</b>
+      <span class="src">المحادثات: مستر احمد الصباغ — محادثات كتاب التقييمات · الصف الأول الإعدادي · الترم الأول</span>
+    </div>
+  </section>
+</div>
+<script>
+const DATA = [
+{"n":1,"title":"Digital Tools at School","ar":"Unit 1: Life in a Digital World — Classroom Performance","intro":"Joury and Talia are talking about the digital devices they use during their day.","lines":[["Joury","Hi Talia. I want to tell you about the digital tools I use to achieve my tasks."],["Talia","That's great! What do you use?"],["Joury",1,"."],["Talia","Nice! Do you listen to music?"],["Joury",2,"?"],["Talia","I use the webcam when I make a video call with friends."]],"k":["SSB1c2UgdGhlIGtleWJvYXJkIHRvIHdyaXRlIG15IGFzc2lnbm1lbnRzIG9uIGNvbXB1dGVy","WWVzLCBJIHVzZSBteSBoZWFkcGhvbmVzIG9yIHNwZWFrZXJzLiBXaGF0IGFib3V0IHlvdT8="],"a":[["SSB1c2UgdGhlIGtleWJvYXJkIHRvIHdyaXRlIG15IGFzc2lnbm1lbnRzIG9uIGNvbXB1dGVy","SSB1c2UgdGhlIGtleWJvYXJkIHRvIHdyaXRlIG15IGhvbWV3b3JrIG9uIHRoZSBjb21wdXRlcg==","SSB1c2UgYSBrZXlib2FyZCB0byB3cml0ZSBteSBhc3NpZ25tZW50cyBvbiB0aGUgY29tcHV0ZXI=","SSB1c2UgdGhlIGtleWJvYXJkIHRvIGRvIG15IGhvbWV3b3Jr","SSB1c2UgbXkgbGFwdG9wIHRvIHdyaXRlIG15IGhvbWV3b3Jr"],["WWVzLCBJIHVzZSBteSBoZWFkcGhvbmVzIG9yIHNwZWFrZXJzLiBXaGF0IGFib3V0IHlvdT8=","WWVzLCBJIHVzZSBteSBoZWFkcGhvbmVz","WWVzLCBJIHVzZSBoZWFkcGhvbmVzIG9yIHNwZWFrZXJz","WWVzLCBJIGxpc3RlbiB0byBtdXNpYyB3aXRoIG15IGhlYWRwaG9uZXM=","WWVzLCBJIHVzZSBzcGVha2Vycy4gV2hhdCBhYm91dCB5b3U/"]]},
+{"n":2,"title":"My Digital Morning","ar":"Unit 1: Life in a Digital World — Weekly Assessment","intro":"","lines":[["Dena","What do you do in the morning?"],["Reham",1,"."],["Dena","Do you get messages?"],["Reham",2,"."],["Dena","What do you do at breakfast?"],["Reham",3,"."],["Dena","Do you eat without your screen?"],["Reham",4,"."]],"k":["SSBhbHdheXMgY2hlY2sgbXkgcGhvbmUgZmlyc3Q=","WWVzLCBJIHVzdWFsbHkgZ2V0IG1lc3NhZ2VzIGZyb20gbXkgZnJpZW5kcw==","SSBvZnRlbiBzZWFyY2ggZm9yIG5ld3Mgb24gbXkgdGFibGV0","Tm8sIEkgbmV2ZXIgZWF0IHdpdGhvdXQgbG9va2luZyBhdCBpdA=="],"a":[["SSBhbHdheXMgY2hlY2sgbXkgcGhvbmUgZmlyc3Q=","SSBhbHdheXMgY2hlY2sgbXkgcGhvbmU=","SSBjaGVjayBteSBwaG9uZSBmaXJzdA==","Rmlyc3QgSSBjaGVjayBteSBwaG9uZQ==","SSB1c3VhbGx5IGNoZWNrIG15IHBob25lIGZpcnN0"],["WWVzLCBJIHVzdWFsbHkgZ2V0IG1lc3NhZ2VzIGZyb20gbXkgZnJpZW5kcw==","WWVzLCBJIGdldCBtZXNzYWdlcyBmcm9tIG15IGZyaWVuZHM=","WWVzLCBJIHVzdWFsbHkgZ2V0IG1lc3NhZ2Vz","WWVzLCBJIGRv","WWVzLCBJIGdldCBtZXNzYWdlcyBldmVyeSBtb3JuaW5n"],["SSBvZnRlbiBzZWFyY2ggZm9yIG5ld3Mgb24gbXkgdGFibGV0","SSBvZnRlbiBzZWFyY2ggZm9yIG5ld3M=","SSB1c3VhbGx5IHJlYWQgdGhlIG5ld3Mgb24gbXkgdGFibGV0","SSBzZWFyY2ggZm9yIG5ld3Mgb24gbXkgdGFibGV0","SSBvZnRlbiByZWFkIG5ld3Mgb24gbXkgdGFibGV0"],["Tm8sIEkgbmV2ZXIgZWF0IHdpdGhvdXQgbG9va2luZyBhdCBpdA==","Tm8sIEkgbmV2ZXIgZWF0IHdpdGhvdXQgaXQ=","Tm8sIEkgZG9uJ3Q=","Tm8sIEkgYWx3YXlzIGxvb2sgYXQgbXkgcGhvbmUgd2hlbiBJIGVhdA==","Tm8sIEkgbmV2ZXIgZWF0IHdpdGhvdXQgbXkgcGhvbmU="]]},
+{"n":3,"title":"Technology at School","ar":"Unit 1: Life in a Digital World — Weekly Assessment","intro":"","lines":[["Maha","Do you use technology at school?"],["Tarek",1,"."],["Maha","What does your teacher show?"],["Tarek",2,"."],["Maha","Do you use computers?"],["Tarek",3,"."],["Maha","What are you learning?"],["Tarek",4,"."]],"k":["WWVzLCB3ZSBzb21ldGltZXMgdXNlIHRoZSBzbWFydGJvYXJk","U2hlIHNob3dzIHZpZGVvcyBhYm91dCBwbGFuZXRzIGFuZCBhbmltYWxz","WWVzLCB3ZSB1c2UgdGhlbSB0d2ljZSBhIHdlZWs=","SSdtIGxlYXJuaW5nIHRvIHR5cGUgZmFzdGVy"],"a":[["WWVzLCB3ZSBzb21ldGltZXMgdXNlIHRoZSBzbWFydGJvYXJk","WWVzLCB3ZSB1c2UgdGhlIHNtYXJ0Ym9hcmQ=","WWVzLCB3ZSBzb21ldGltZXMgdXNlIGl0","WWVzLCB3ZSBkbw==","WWVzLCB3ZSBvZnRlbiB1c2UgdGhlIHNtYXJ0Ym9hcmQ="],["U2hlIHNob3dzIHZpZGVvcyBhYm91dCBwbGFuZXRzIGFuZCBhbmltYWxz","U2hlIHNob3dzIHZpZGVvcw==","U2hlIHNob3dzIHVzIHZpZGVvcyBhYm91dCBhbmltYWxz","U2hlIHNob3dzIHZpZGVvcyBhYm91dCBwbGFuZXRz","U2hlIHNob3dzIHZpZGVvcyBhYm91dCBhbmltYWxzIGFuZCBwbGFuZXRz"],["WWVzLCB3ZSB1c2UgdGhlbSB0d2ljZSBhIHdlZWs=","WWVzLCB3ZSB1c2UgdGhlbSBldmVyeSBkYXk=","WWVzLCB3ZSB1c2UgY29tcHV0ZXJzIHR3aWNlIGEgd2Vlaw==","WWVzLCB3ZSBkbw==","WWVzLCB3ZSB1c2UgdGhlbSBvbmNlIGEgd2Vlaw=="],["SSdtIGxlYXJuaW5nIHRvIHR5cGUgZmFzdGVy","SSBhbSBsZWFybmluZyB0byB0eXBlIGZhc3Rlcg==","SSdtIGxlYXJuaW5nIHRvIHVzZSB0aGUgY29tcHV0ZXI=","SSdtIGxlYXJuaW5nIHRvIHR5cGU=","VG8gdHlwZSBmYXN0ZXI="]]},
+{"n":4,"title":"After School Online","ar":"Unit 1: Life in a Digital World — Weekly Assessment","intro":"","lines":[["Omar","What do you do after school?"],["Tarek",1,"."],["Omar","Do you use your laptop?"],["Tarek",2,"."],["Omar","Do you play games?"],["Tarek",3,"."],["Omar","What do you do before bed?"],["Tarek",4,"."]],"k":["SSBhbHdheXMgZG8gbXkgaG9tZXdvcmsgZmlyc3Q=","WWVzLCBJIHVzdWFsbHkgc2VhcmNoIGZvciBpbmZvcm1hdGlvbiBmb3IgbXkgcHJvamVjdHM=","WWVzLCBJIHNvbWV0aW1lcyBwbGF5IGZvciBhbiBob3Vy","SSBvZnRlbiByZWFkIGVib29rcyB1c2luZyBuaWdodCBtb2Rl"],"a":[["SSBhbHdheXMgZG8gbXkgaG9tZXdvcmsgZmlyc3Q=","SSBkbyBteSBob21ld29yayBmaXJzdA==","SSBhbHdheXMgZG8gbXkgaG9tZXdvcms=","Rmlyc3QgSSBkbyBteSBob21ld29yaw==","SSB1c3VhbGx5IGRvIG15IGhvbWV3b3JrIGZpcnN0"],["WWVzLCBJIHVzdWFsbHkgc2VhcmNoIGZvciBpbmZvcm1hdGlvbiBmb3IgbXkgcHJvamVjdHM=","WWVzLCBJIHNlYXJjaCBmb3IgaW5mb3JtYXRpb24gZm9yIG15IHByb2plY3Rz","WWVzLCBJIHVzZSBteSBsYXB0b3AgZm9yIG15IHByb2plY3Rz","WWVzLCBJIGRv","WWVzLCBJIHVzdWFsbHkgc2VhcmNoIGZvciBpbmZvcm1hdGlvbg=="],["WWVzLCBJIHNvbWV0aW1lcyBwbGF5IGZvciBhbiBob3Vy","WWVzLCBJIHBsYXkgZm9yIGFuIGhvdXI=","WWVzLCBJIHNvbWV0aW1lcyBwbGF5IGdhbWVz","WWVzLCBJIGRv","WWVzLCBJIHBsYXkgZ2FtZXMgZm9yIGFuIGhvdXI="],["SSBvZnRlbiByZWFkIGVib29rcyB1c2luZyBuaWdodCBtb2Rl","SSBvZnRlbiByZWFkIGVib29rcw==","SSByZWFkIGVib29rcyB1c2luZyBuaWdodCBtb2Rl","SSB1c3VhbGx5IHJlYWQgZWJvb2tz","SSBvZnRlbiByZWFkIGEgYm9vayBvbiBteSB0YWJsZXQ="]]},
+{"n":5,"title":"My Father's Job","ar":"Unit 1: Life in a Digital World — General Practice","intro":"Adam is asking Nader about his father's job.","lines":[["Adam","What's your father's job, Nader?"],["Nader",1,"."],["Adam",2,"?"],["Nader","He works in Alexandria prep school."],["Adam","What subject does he teach?"],["Nader",3,"."],["Adam",4,"?"],["Nader","Yes, all his pupils like him."]],"k":["SGUncyBhIHRlYWNoZXI=","V2hlcmUgZG9lcyBoZSB3b3Jr","SGUgdGVhY2hlcyBFbmdsaXNo","RG8gaGlzIHB1cGlscyBsaWtlIGhpbQ=="],"a":[["SGUncyBhIHRlYWNoZXI=","SGUgaXMgYSB0ZWFjaGVy","TXkgZmF0aGVyIGlzIGEgdGVhY2hlcg==","SGUncyBhbiBFbmdsaXNoIHRlYWNoZXI=","SGUgd29ya3MgYXMgYSB0ZWFjaGVy"],["V2hlcmUgZG9lcyBoZSB3b3Jr","V2hlcmUgZG9lcyBoZSB3b3JrPw==","V2hlcmUgZG9lcyB5b3VyIGZhdGhlciB3b3Jr","V2hlcmUgZG9lcyBoZSB3b3JrIG5vdw==","V2hlcmUgZG9lcyB5b3VyIGZhdGhlciB3b3JrPw=="],["SGUgdGVhY2hlcyBFbmdsaXNo","SGUgdGVhY2hlcyBFbmdsaXNoLg==","RW5nbGlzaA==","SGUgdGVhY2hlcyBFbmdsaXNoIGF0IHNjaG9vbA==","TXkgZmF0aGVyIHRlYWNoZXMgRW5nbGlzaA=="],["RG8gaGlzIHB1cGlscyBsaWtlIGhpbQ==","RG8gaGlzIHB1cGlscyBsaWtlIGhpbT8=","RG9lcyBoZSBsaWtlIGhpcyBwdXBpbHM=","RG8gdGhlIHB1cGlscyBsaWtlIGhpbQ==","RG8gaGlzIHN0dWRlbnRzIGxpa2UgaGlt"]]},
+{"n":6,"title":"How I Improve My English","ar":"Unit 2: Learning to Learn — Classroom Performance","intro":"","lines":[["Mona","How do you improve your English?"],["Ali",1,"."],["Mona","That's a good idea! What do you do at home?"],["Ali",2,"."],["Mona","That's interesting! Do you use videos?"],["Ali",3,"."],["Mona","And how do you practice speaking?"],["Ali",4,"."]],"k":["SSBmb2xsb3cgYSBsZWFybmluZyBwbGFuLiBJbiBjbGFzcywgSSB0cnkgdG8gc2l0IGF0IHRoZSBmcm9udCB0byBzZWUgdGhlIGJvYXJkIGNsZWFybHk=","SSB3cml0ZSBhIGZldyBzZW50ZW5jZXMgZXZlcnkgZGF5IGFuZCBzb21ldGltZXMgcmVjb3JkIG15IHZvaWNlIHRvIGNoZWNrIG15IHByb251bmNpYXRpb24=","WWVzLCBJIHdhdGNoIHZpZGVvcyBiZWNhdXNlIEkgbGVhcm4gYmV0dGVyIHdoZW4gSSBzZWUgYW5kIGxpc3Rlbg==","SSBhbHdheXMgdGFsayB0byBteSBmcmllbmRzIGluIEVuZ2xpc2g="],"a":[["SSBmb2xsb3cgYSBsZWFybmluZyBwbGFuLiBJbiBjbGFzcywgSSB0cnkgdG8gc2l0IGF0IHRoZSBmcm9udCB0byBzZWUgdGhlIGJvYXJkIGNsZWFybHk=","SSBmb2xsb3cgYSBsZWFybmluZyBwbGFu","SSBmb2xsb3cgYSBwbGFu","SSBtYWtlIGEgbGVhcm5pbmcgcGxhbiBhbmQgZm9sbG93IGl0","SSBzaXQgYXQgdGhlIGZyb250IHRvIHNlZSB0aGUgYm9hcmQgY2xlYXJseQ=="],["SSB3cml0ZSBhIGZldyBzZW50ZW5jZXMgZXZlcnkgZGF5IGFuZCBzb21ldGltZXMgcmVjb3JkIG15IHZvaWNlIHRvIGNoZWNrIG15IHByb251bmNpYXRpb24=","SSB3cml0ZSBhIGZldyBzZW50ZW5jZXMgZXZlcnkgZGF5","SSB3cml0ZSBzZW50ZW5jZXMgZXZlcnkgZGF5","SSByZWNvcmQgbXkgdm9pY2UgdG8gY2hlY2sgbXkgcHJvbnVuY2lhdGlvbg==","SSB3cml0ZSBuZXcgd29yZHMgZXZlcnkgZGF5"],["WWVzLCBJIHdhdGNoIHZpZGVvcyBiZWNhdXNlIEkgbGVhcm4gYmV0dGVyIHdoZW4gSSBzZWUgYW5kIGxpc3Rlbg==","WWVzLCBJIHdhdGNoIHZpZGVvcw==","WWVzLCBJIGRv","WWVzLCBJIHdhdGNoIEVuZ2xpc2ggdmlkZW9z","WWVzLCBiZWNhdXNlIEkgbGVhcm4gYmV0dGVyIHdoZW4gSSBzZWUgYW5kIGxpc3Rlbg=="],["SSBhbHdheXMgdGFsayB0byBteSBmcmllbmRzIGluIEVuZ2xpc2g=","SSB0YWxrIHRvIG15IGZyaWVuZHMgaW4gRW5nbGlzaA==","SSBzcGVhayBFbmdsaXNoIHdpdGggbXkgZnJpZW5kcw==","SSBhbHdheXMgc3BlYWsgRW5nbGlzaCB3aXRoIG15IGZyaWVuZHM=","SSBwcmFjdGljZSBzcGVha2luZyB3aXRoIG15IGZyaWVuZHM="]]},
+{"n":7,"title":"My Favourite Sport","ar":"Unit 2: Learning to Learn — General Practice","intro":"Amgad is asking Omar about his favorite sport.","lines":[["Amgad","Do you like sport?"],["Omar",1,"."],["Amgad",2,"?"],["Omar","My favorite sport is handball."],["Amgad",3,"?"],["Omar","I play handball at the club."],["Amgad","I will come to the club with you next time."]],"k":["WWVzLCBJIGRv","V2hhdCBpcyB5b3VyIGZhdm9yaXRlIHNwb3J0","V2hlcmUgZG8geW91IHBsYXkgaGFuZGJhbGw="],"a":[["WWVzLCBJIGRv","WWVzLCBJIGxpa2Ugc3BvcnQ=","WWVzLCBJIGxvdmUgc3BvcnQ=","WWVzLCBJIGxpa2Ugc3BvcnRz","WWVzLCBJIGRvIGxpa2Ugc3BvcnQ="],["V2hhdCBpcyB5b3VyIGZhdm9yaXRlIHNwb3J0","V2hhdCBpcyB5b3VyIGZhdm91cml0ZSBzcG9ydA==","V2hhdCdzIHlvdXIgZmF2b3JpdGUgc3BvcnQ/","V2hhdCBpcyB5b3VyIGZhdm91cml0ZSBzcG9ydD8=","V2hpY2ggc3BvcnQgZG8geW91IGxpa2UgYmVzdA=="],["V2hlcmUgZG8geW91IHBsYXkgaGFuZGJhbGw=","V2hlcmUgZG8geW91IHBsYXkgaGFuZGJhbGw/","V2hlcmUgZG8geW91IHBsYXkgaXQ=","V2hlcmUgZG8geW91IHBsYXk/","V2hlcmUgZG8geW91IHBsYXkgaGFuZGJhbGw/"]]},
+{"n":8,"title":"My Favourite Scientist","ar":"Unit 3: Role Models — Home Performance","intro":"Amgad is asking Ahmed about his favorite scientist.","lines":[["Amgad","Hi Ahmed. Who is your favorite scientist?"],["Ahmed",1,"."],["Amgad",2,"?"],["Ahmed","She was born in Egypt in 1917."],["Amgad",3,"?"],["Ahmed","Physics."],["Amgad",4,"?"],["Ahmed","She was known for Atomic Radiation."]],"k":["TXkgZmF2b3JpdGUgc2NpZW50aXN0IGlzIERyLiBTYW1pcmEgTW91c3Nh","V2hlbiBhbmQgd2hlcmUgd2FzIHNoZSBib3Ju","V2hhdCBkaWQgc2hlIHN0dWR5","V2hhdCB3YXMgc2hlIGtub3duIGZvcg=="],"a":[["TXkgZmF2b3JpdGUgc2NpZW50aXN0IGlzIERyLiBTYW1pcmEgTW91c3Nh","RHIuIFNhbWlyYSBNb3Vzc2E=","TXkgZmF2b3VyaXRlIHNjaWVudGlzdCBpcyBEci4gU2FtaXJhIE1vdXNzYQ==","RHIgU2FtaXJhIE1vdXNzYQ==","TXkgZmF2b3JpdGUgc2NpZW50aXN0IGlzIFNhbWlyYSBNb3Vzc2E="],["V2hlbiBhbmQgd2hlcmUgd2FzIHNoZSBib3Ju","V2hlbiB3YXMgc2hlIGJvcm4=","V2hlcmUgd2FzIHNoZSBib3Ju","V2hlbiBhbmQgd2hlcmUgd2FzIHNoZSBib3JuPw==","V2hlbiBhbmQgd2hlcmUgd2FzIERyIFNhbWlyYSBNb3Vzc2EgYm9ybg=="],["V2hhdCBkaWQgc2hlIHN0dWR5","V2hhdCBkaWQgc2hlIHN0dWR5Pw==","V2hhdCBkaWQgc2hlIHN0dWR5IGF0IHVuaXZlcnNpdHk=","V2hhdCBzdWJqZWN0IGRpZCBzaGUgc3R1ZHk=","V2hhdCBkaWQgc2hlIHN0dWR5Pw=="],["V2hhdCB3YXMgc2hlIGtub3duIGZvcg==","V2hhdCB3YXMgc2hlIGtub3duIGZvcj8=","V2hhdCB3YXMgc2hlIGZhbW91cyBmb3I=","V2hhdCBpcyBzaGUga25vd24gZm9y","V2hhdCB3YXMgc2hlIGtub3duIGZvcj8="]]},
+{"n":9,"title":"Our Favourite Apps","ar":"Unit 3: Role Models — General Practice","intro":"Rawan and Malak are discussing their favorite apps.","lines":[["Rawan","Did you try any new apps?"],["Malak",1,"."],["Rawan",2,"?"],["Malak","It helps me follow my diet. What about you?"],["Rawan","I am using a language learning app. It's great!"],["Malak",3,"?"],["Rawan","I use it every day."],["Malak","Why do you use it every day?"],["Rawan",4,"."],["Malak","Practicing new words improves your languages."]],"k":["WWVzLCBJIGRpZC4gSSBzdGFydGVkIHVzaW5nIGEgZml0bmVzcyBhcHA=","SG93IGRvZXMgaXQgaGVscCB5b3U=","SG93IG9mdGVuIGRvIHlvdSB1c2UgaXQ=","VG8gbGVhcm4gbmV3IHdvcmRz"],"a":[["WWVzLCBJIGRpZC4gSSBzdGFydGVkIHVzaW5nIGEgZml0bmVzcyBhcHA=","WWVzLCBJIGRpZA==","WWVzLCBJIHN0YXJ0ZWQgdXNpbmcgYSBmaXRuZXNzIGFwcA==","WWVzLCBJIHRyaWVkIGEgZml0bmVzcyBhcHA=","WWVzLCBJIHN0YXJ0ZWQgYSBmaXRuZXNzIGFwcA=="],["SG93IGRvZXMgaXQgaGVscCB5b3U=","SG93IGRvZXMgaXQgaGVscCB5b3U/","SG93IGRvZXMgaXQgaGVscA==","SG93IGRvZXMgdGhlIGFwcCBoZWxwIHlvdQ==","V2hhdCBkb2VzIGl0IGhlbHAgeW91IHdpdGg="],["SG93IG9mdGVuIGRvIHlvdSB1c2UgaXQ=","SG93IG9mdGVuIGRvIHlvdSB1c2UgaXQ/","SG93IG9mdGVuIGRvIHlvdSB1c2UgdGhlIGFwcA==","SG93IG9mdGVuIGRvIHlvdSB1c2UgdGhpcyBhcHA=","RG8geW91IHVzZSBpdCBldmVyeSBkYXk="],["VG8gbGVhcm4gbmV3IHdvcmRz","VG8gbGVhcm4gbmV3IHdvcmRzLg==","SSB1c2UgaXQgdG8gbGVhcm4gbmV3IHdvcmRz","QmVjYXVzZSBJIHdhbnQgdG8gbGVhcm4gbmV3IHdvcmRz","VG8gbGVhcm4gRW5nbGlzaCB3b3Jkcw=="]]},
+{"n":10,"title":"Smart Choices","ar":"Unit 4: Smart Choices — Classroom Performance","intro":"Ali and Mona are talking about choices in their daily life.","lines":[["Ali","Do you think you often make smart choices?"],["Mona",1,"."],["Ali","That's good. I try to make good choices every day."],["Mona","What do you usually have to choose daily?"],["Ali","I choose what to do after school."],["Mona",2,"."],["Ali","Do you usually choose your study time?"],["Mona","Yes, I do. I plan my time well."],["Ali",3,"."]],"k":["WWVzLCBJIGRvLiBJIGFsd2F5cyB0aGluayBhYm91dCB0aGUgY29uc2VxdWVuY2VzIGJlZm9yZSBJIGRlY2lkZQ==","WWVzLCBldmVyeSBjaG9pY2UgaGFzIGEgY29uc2VxdWVuY2U=","R29vZCEgVGhpcyBoZWxwcyB5b3UgYXZvaWQgcHJvYmxlbXM="],"a":[["WWVzLCBJIGRvLiBJIGFsd2F5cyB0aGluayBhYm91dCB0aGUgY29uc2VxdWVuY2VzIGJlZm9yZSBJIGRlY2lkZQ==","WWVzLCBJIGRv","WWVzLCBJIHRoaW5rIGFib3V0IHRoZSBjb25zZXF1ZW5jZXMgYmVmb3JlIEkgZGVjaWRl","WWVzLCBJIGFsd2F5cyB0aGluayBhYm91dCB0aGUgY29uc2VxdWVuY2Vz","WWVzLCBJIHVzdWFsbHkgbWFrZSBzbWFydCBjaG9pY2Vz"],["WWVzLCBldmVyeSBjaG9pY2UgaGFzIGEgY29uc2VxdWVuY2U=","WWVzLCBpdCBkb2Vz","WWVzLCBldmVyeSBjaG9pY2UgaGFzIGEgY29uc2VxdWVuY2Uu","WWVzLCBldmVyeSBjaG9pY2UgaGFzIHJlc3VsdHM=","WWVzLCBJIHRoaW5rIHNv"],["R29vZCEgVGhpcyBoZWxwcyB5b3UgYXZvaWQgcHJvYmxlbXM=","R29vZCEgVGhpcyBoZWxwcyB5b3UgYXZvaWQgcHJvYmxlbXMu","VGhhdCdzIGdvb2QuIEl0IGhlbHBzIHlvdSBhdm9pZCBwcm9ibGVtcw==","VGhpcyBoZWxwcyB5b3UgYXZvaWQgcHJvYmxlbXM=","R29vZCEgSXQgaGVscHMgeW91IGF2b2lkIHByb2JsZW1z"]]},
+{"n":11,"title":"Healthy Food","ar":"Unit 4: Smart Choices — General Practice","intro":"Maged and Fares are talking about healthy food.","lines":[["Maged","What types of food should we eat to keep healthy?"],["Fares",1,"."],["Maged",2,"?"],["Fares","Because dairy products help us to have strong bones."],["Maged",3,"?"],["Fares","No. Sugar is bad for our health."],["Maged","What else should we do to be healthy?"],["Fares","We should exercise regularly."],["Maged","Do you have any other advice for me?"],["Fares",4,"."]],"k":["SSBsaWtlIGRhaXJ5IHByb2R1Y3Rz","V2h5IGRvIHlvdSBsaWtlIHRoZW0=","RG8geW91IGxpa2Ugc3VnYXI=","WWVzLCBJIGRvLiBZb3Ugc2hvdWxkIGhhdmUgZW5vdWdoIHNsZWVw"],"a":[["SSBsaWtlIGRhaXJ5IHByb2R1Y3Rz","V2Ugc2hvdWxkIGVhdCBkYWlyeSBwcm9kdWN0cw==","RGFpcnkgcHJvZHVjdHM=","SSBsaWtlIGRhaXJ5IHByb2R1Y3RzLg==","V2Ugc2hvdWxkIGVhdCBoZWFsdGh5IGZvb2Q="],["V2h5IGRvIHlvdSBsaWtlIHRoZW0=","V2h5IGRvIHlvdSBsaWtlIHRoZW0/","V2h5IGRvIHlvdSBsaWtlIGRhaXJ5IHByb2R1Y3Rz","V2h5Pw==","V2h5IGRvIHlvdSBsaWtlIGRhaXJ5IHByb2R1Y3RzPw=="],["RG8geW91IGxpa2Ugc3VnYXI=","RG8geW91IGxpa2Ugc3VnYXI/","R3JlYXQuIERvIHlvdSBsaWtlIHN1Z2FyPw==","RG8geW91IGxpa2UgZWF0aW5nIHN1Z2Fy","RG8geW91IGxpa2Ugc3dlZXRz"],["WWVzLCBJIGRvLiBZb3Ugc2hvdWxkIGhhdmUgZW5vdWdoIHNsZWVw","WW91IHNob3VsZCBoYXZlIGVub3VnaCBzbGVlcA==","WWVzLCBJIGRv","WWVzLCB5b3Ugc2hvdWxkIHNsZWVwIGVub3VnaA==","WW91IHNob3VsZCBzbGVlcCB3ZWxs"]]},
+{"n":12,"title":"My Future Job","ar":"Unit 5: Future Dreams — Classroom Performance","intro":"Two friends are talking about their future jobs.","lines":[["Amira","I want to become a vet one day."],["Ghada","Really? Why do you want to do that?"],["Amira",1,"."],["Ghada","That's great! It must feel good to help animals."],["Amira","Yes, and I hope I can make a difference in their lives."],["Ghada",2,"."]],"k":["QmVjYXVzZSBJIGxvdmUgYW5pbWFscw==","SSdtIHN1cmUgeW91IHdpbGwuIFlvdSBhcmUgdmVyeSBraW5k"],"a":[["QmVjYXVzZSBJIGxvdmUgYW5pbWFscw==","SSBsb3ZlIGFuaW1hbHM=","QmVjYXVzZSBJIGxpa2UgYW5pbWFscw==","QmVjYXVzZSBJIHdhbnQgdG8gaGVscCBhbmltYWxz","SSB3YW50IHRvIGhlbHAgYW5pbWFscw=="],["SSdtIHN1cmUgeW91IHdpbGwuIFlvdSBhcmUgdmVyeSBraW5k","SSdtIHN1cmUgeW91IHdpbGw=","SSBhbSBzdXJlIHlvdSB3aWxs","SSdtIHN1cmUgeW91IHdpbGwuIFlvdSdyZSB2ZXJ5IGtpbmQ=","WW91IGFyZSB2ZXJ5IGtpbmQ="]]},
+{"n":13,"title":"Hobbies and Films","ar":"Unit 5: Future Dreams — General Practice","intro":"","lines":[["Karim",1,"?"],["Adel","I like to paint. Do you paint, too?"],["Karim","No, but I think it's cool. Do you play sports?"],["Adel",2,"."],["Karim",3,"."],["Adel","What kind of films do you like?"],["Karim","I like action films. What about you?"],["Adel",4,"."]],"k":["SGkgQWRlbCEgSSBsaWtlIHBsYXlpbmcgc3BvcnRzLiBXaGF0IGFib3V0IHlvdT8=","WWVzLCBJIHBsYXkgc3BvcnRzLiBJIHBsYXkgYmFza2V0YmFsbA==","SSBhbHNvIGxpa2Ugd2F0Y2hpbmcgZmlsbXM=","SSBsaWtlIGNvbWVkeSBvbmVz"],"a":[["SGkgQWRlbCEgSSBsaWtlIHBsYXlpbmcgc3BvcnRzLiBXaGF0IGFib3V0IHlvdT8=","SGkgQWRlbCEgSSBsaWtlIHBsYXlpbmcgc3BvcnRz","SGkgQWRlbC4gSSBsaWtlIHNwb3J0cy4gV2hhdCBhYm91dCB5b3U/","SGkgQWRlbCEgV2hhdCBhYm91dCB5b3U/","SGVsbG8gQWRlbCEgSSBsaWtlIHBsYXlpbmcgc3BvcnRzLiBXaGF0IGFib3V0IHlvdT8="],["WWVzLCBJIHBsYXkgc3BvcnRzLiBJIHBsYXkgYmFza2V0YmFsbA==","WWVzLCBJIHBsYXkgc3BvcnRz","WWVzLCBJIHBsYXkgYmFza2V0YmFsbA==","WWVzLCBJIGRvLiBJIHBsYXkgYmFza2V0YmFsbA==","WWVzLCBJIHBsYXkgc3BvcnRzLiBJIHBsYXkgZm9vdGJhbGw="],["SSBhbHNvIGxpa2Ugd2F0Y2hpbmcgZmlsbXM=","SSBsaWtlIHdhdGNoaW5nIGZpbG1z","SSBhbHNvIGxpa2UgZmlsbXM=","SSBsaWtlIHdhdGNoaW5nIG1vdmllcw==","SSBhbHNvIGxpa2Ugd2F0Y2hpbmcgZmlsbXMu"],["SSBsaWtlIGNvbWVkeSBvbmVz","SSBsaWtlIGNvbWVkeSBmaWxtcw==","SSBsaWtlIGNvbWVkaWVz","Q29tZWR5IGZpbG1z","SSBsaWtlIGZ1bm55IGZpbG1z"]]},
+{"n":14,"title":"Protecting the Oceans","ar":"Unit 6: Global Citizens — Classroom Performance","intro":"Two students are talking about protecting the oceans.","lines":[["Omar","Our oceans are in danger, and we must act now to protect them."],["Dena",1,"."],["Omar","Plastic has a bad effect on sea animals."],["Dena","We can also participate in clean-up activities."],["Omar",2,"."]],"k":["WWVzLCB3ZSBtdXN0IHN0b3AgdGhyb3dpbmcgcnViYmlzaCBpbnRvIHRoZSBzZWE=","VGhhdCB3aWxsIGhlbHAga2VlcCBvdXIgYmVhY2hlcyBjbGVhbg=="],"a":[["WWVzLCB3ZSBtdXN0IHN0b3AgdGhyb3dpbmcgcnViYmlzaCBpbnRvIHRoZSBzZWE=","WWVzLCB3ZSBtdXN0IHN0b3AgdGhyb3dpbmcgcnViYmlzaCBpbiB0aGUgc2Vh","WWVzLCB3ZSBtdXN0IHN0b3AgdGhyb3dpbmcgcGxhc3RpYyBpbnRvIHRoZSBzZWE=","WWVzLCB3ZSBtdXN0IHN0b3AgdGhyb3dpbmcgcnViYmlzaA==","WWVzLCB3ZSBtdXN0IHByb3RlY3QgdGhlIG9jZWFucw=="],["VGhhdCB3aWxsIGhlbHAga2VlcCBvdXIgYmVhY2hlcyBjbGVhbg==","VGhhdCB3aWxsIGhlbHAga2VlcCBvdXIgYmVhY2hlcyBjbGVhbi4=","SXQgd2lsbCBoZWxwIGtlZXAgb3VyIGJlYWNoZXMgY2xlYW4=","VGhhdCBoZWxwcyBrZWVwIG91ciBiZWFjaGVzIGNsZWFu","R29vZCBpZGVhLiBJdCB3aWxsIGtlZXAgb3VyIGJlYWNoZXMgY2xlYW4="]]},
+{"n":15,"title":"The Help the Planet Project","ar":"Unit 6: Global Citizens — Weekly Assessment","intro":"Two students are talking about a community project.","lines":[["Hend","I heard about the 'Help the Planet' project. Are you going to participate?"],["Waleed","Yes, I am! I think it's a great opportunity to volunteer and help the community."],["Hend",1,"."],["Waleed","Absolutely! And it's important to protect endangered animals."],["Hend","I agree. If we don't act now, the consequences will be negative."],["Waleed",2,"."],["Hend","That's true. Every little action helps to improve the situation."],["Waleed","Exactly! We must all do our part."]],"k":["VGhhdCdzIGdyZWF0ISBJJ2QgbG92ZSB0byBqb2luLCB0b28=","WW91J3JlIHJpZ2h0LiBXZSBtdXN0IHN0YXJ0IGltbWVkaWF0ZWx5"],"a":[["VGhhdCdzIGdyZWF0ISBJJ2QgbG92ZSB0byBqb2luLCB0b28=","VGhhdCdzIGdyZWF0ISBJJ2QgbG92ZSB0byBqb2luIHRvbw==","SSdkIGxvdmUgdG8gam9pbiwgdG9v","VGhhdCdzIGdyZWF0","SSB3YW50IHRvIGpvaW4sIHRvbw=="],["WW91J3JlIHJpZ2h0LiBXZSBtdXN0IHN0YXJ0IGltbWVkaWF0ZWx5","WW91J3JlIHJpZ2h0","WW91IGFyZSByaWdodC4gV2UgbXVzdCBzdGFydCBpbW1lZGlhdGVseQ==","V2UgbXVzdCBzdGFydCBpbW1lZGlhdGVseQ==","WW91J3JlIHJpZ2h0LiBXZSBtdXN0IHN0YXJ0IG5vdw=="]]},
+{"n":16,"title":"A Great Global Citizen","ar":"Unit 6: Global Citizens — Weekly Assessment","intro":"Two students are talking about being a global citizen.","lines":[["Lina","I really admire my friend Adam. He's a great global citizen."],["Omar","Really? What does he do?"],["Lina",1,"."],["Omar","That's amazing! Does he do other things to help people?"],["Lina",2,"."],["Omar",3,"."],["Lina","Me too! Every little effort can make the world a better place."]],"k":["TGFzdCB3ZWVrLCBoZSBqb2luZWQgYSBjb21tdW5pdHkgcHJvamVjdCB0byBwbGFudCB0cmVlcyBpbiBvdXIgdG93bg==","WWVzLCBoZSBhbHNvIGNvbGxlY3RzIGNsb3RoZXMgdG8gZ2l2ZSB0byBwZW9wbGUgaW4gbmVlZC4gSGlzIHNtYWxsIGFjdGlvbnMgc2hvdyBob3cgbXVjaCBoZSBjYXJlcw==","V293LCBoZSdzIGluc3BpcmluZy4gSSB3YW50IHRvIGhlbHAgbXkgY29tbXVuaXR5IGxpa2UgaGlt"],"a":[["TGFzdCB3ZWVrLCBoZSBqb2luZWQgYSBjb21tdW5pdHkgcHJvamVjdCB0byBwbGFudCB0cmVlcyBpbiBvdXIgdG93bg==","SGUgam9pbmVkIGEgY29tbXVuaXR5IHByb2plY3QgdG8gcGxhbnQgdHJlZXM=","TGFzdCB3ZWVrIGhlIGpvaW5lZCBhIGNvbW11bml0eSBwcm9qZWN0IHRvIHBsYW50IHRyZWVzIGluIG91ciB0b3duLg==","SGUgcGxhbnRlZCB0cmVlcyBpbiBvdXIgdG93bg==","SGUgam9pbmVkIGEgY29tbXVuaXR5IHByb2plY3QgdG8gcGxhbnQgdHJlZXMgaW4gb3VyIHRvd24="],["WWVzLCBoZSBhbHNvIGNvbGxlY3RzIGNsb3RoZXMgdG8gZ2l2ZSB0byBwZW9wbGUgaW4gbmVlZC4gSGlzIHNtYWxsIGFjdGlvbnMgc2hvdyBob3cgbXVjaCBoZSBjYXJlcw==","WWVzLCBoZSBhbHNvIGNvbGxlY3RzIGNsb3RoZXMgdG8gZ2l2ZSB0byBwZW9wbGUgaW4gbmVlZA==","WWVzLCBoZSBjb2xsZWN0cyBjbG90aGVzIGZvciBwZW9wbGUgaW4gbmVlZA==","WWVzLCBoZSBoZWxwcyBwZW9wbGUgaW4gbmVlZA==","WWVzLCBoZSBkb2Vz"],["V293LCBoZSdzIGluc3BpcmluZy4gSSB3YW50IHRvIGhlbHAgbXkgY29tbXVuaXR5IGxpa2UgaGlt","V293LCBoZSdzIGluc3BpcmluZw==","SGUncyBpbnNwaXJpbmcuIEkgd2FudCB0byBoZWxwIG15IGNvbW11bml0eSBsaWtlIGhpbQ==","SGUgaXMgaW5zcGlyaW5nLiBJIHdhbnQgdG8gaGVscCBteSBjb21tdW5pdHkgbGlrZSBoaW0=","SSB3YW50IHRvIGhlbHAgbXkgY29tbXVuaXR5IGxpa2UgaGlt"]]},
+{"n":17,"title":"Responsible Global Citizens","ar":"Unit 6: Global Citizens — Weekly Assessment","intro":"Two students are talking about being responsible global citizens at school.","lines":[["Sara","I really like how our school teaches us to care for the community. Are you following the rules to help?"],["Ali",1,"."],["Sara","That's true. And we should also keep our school clean and save water and electricity."],["Ali",2,"."],["Sara","I agree. If everyone does their part, we can keep our environment clean and safe."],["Ali","Exactly! Every student can be a young leader and help change the world."]],"k":["WWVzISBJIHRoaW5rIGl0J3MgdmVyeSBpbXBvcnRhbnQgdG8gZm9sbG93IGVhY2ggcnVsZSBhbmQgbGF3","QWJzb2x1dGVseSEgRXZlbiBzbWFsbCBhY3Rpb25zLCBsaWtlIHBsYW50aW5nIGEgdHJlZSBvciBoZWxwaW5nIG90aGVycywgbWFrZSBhIGJpZyBkaWZmZXJlbmNl"],"a":[["WWVzISBJIHRoaW5rIGl0J3MgdmVyeSBpbXBvcnRhbnQgdG8gZm9sbG93IGVhY2ggcnVsZSBhbmQgbGF3","WWVzLCBJIHRoaW5rIGl0J3MgdmVyeSBpbXBvcnRhbnQgdG8gZm9sbG93IGVhY2ggcnVsZSBhbmQgbGF3","WWVzLCBpdCdzIHZlcnkgaW1wb3J0YW50IHRvIGZvbGxvdyB0aGUgcnVsZXM=","WWVzLCBJIGZvbGxvdyB0aGUgcnVsZXM=","WWVzLCBJIGFt"],["QWJzb2x1dGVseSEgRXZlbiBzbWFsbCBhY3Rpb25zLCBsaWtlIHBsYW50aW5nIGEgdHJlZSBvciBoZWxwaW5nIG90aGVycywgbWFrZSBhIGJpZyBkaWZmZXJlbmNl","QWJzb2x1dGVseSEgRXZlbiBzbWFsbCBhY3Rpb25zIG1ha2UgYSBiaWcgZGlmZmVyZW5jZQ==","WWVzLCBldmVuIHNtYWxsIGFjdGlvbnMgbWFrZSBhIGJpZyBkaWZmZXJlbmNl","QWJzb2x1dGVseQ==","RXZlbiBzbWFsbCBhY3Rpb25zIGxpa2UgcGxhbnRpbmcgYSB0cmVlIG1ha2UgYSBiaWcgZGlmZmVyZW5jZQ=="]]},
+{"n":18,"title":"Last Weekend in Alexandria","ar":"Unit 6: Global Citizens — General Practice","intro":"Mona and Amina are talking about last weekend.","lines":[["Mona","Where did you go last Friday?"],["Amina",1,"."],["Mona",2,"?"],["Amina","We stayed in a hotel."],["Mona",3,"?"],["Amina","We travelled by car."],["Mona","Did you enjoy your time there?"],["Amina","Yes, we did."]],"k":["V2Ugd2VudCB0byBBbGV4YW5kcmlh","V2hlcmUgZGlkIHlvdSBzdGF5IHRoZXJl","SG93IGRpZCB5b3UgdHJhdmVs"],"a":[["V2Ugd2VudCB0byBBbGV4YW5kcmlh","SSB3ZW50IHRvIEFsZXhhbmRyaWE=","V2Ugd2VudCB0byBBbGV4YW5kcmlhLg==","V2UgdmlzaXRlZCBBbGV4YW5kcmlh","V2Ugd2VudCB0byBBbGV4YW5kcmlhIGxhc3QgRnJpZGF5"],["V2hlcmUgZGlkIHlvdSBzdGF5IHRoZXJl","V2hlcmUgZGlkIHlvdSBzdGF5IHRoZXJlPw==","V2hlcmUgZGlkIHlvdSBzdGF5","V2hlcmUgZGlkIHlvdSBzdGF5IGluIEFsZXhhbmRyaWE=","V2hlcmUgZGlkIHlvdSBzdGF5IGluIEFsZXhhbmRyaWE/"],["SG93IGRpZCB5b3UgdHJhdmVs","SG93IGRpZCB5b3UgdHJhdmVsPw==","SG93IGRpZCB5b3UgdHJhdmVsIHRoZXJl","SG93IGRpZCB5b3UgZ28gdGhlcmU=","SG93IGRpZCB5b3UgdHJhdmVsIHRoZXJlPw=="]]},
+{"n":19,"title":"Back to School","ar":"Final Revision","intro":"Nabil and Nasser are talking about their summer vacation.","lines":[["Nasser","How are you, Nabil?"],["Nabil",1,"."],["Nasser","Are you happy to be back at school?"],["Nabil",2,"."],["Nasser",3,"?"],["Nabil","I helped out at a local community project."],["Nasser","What did you do on that project?"],["Nabil",4,"?"],["Nasser","I planted trees in my street."]],"k":["SSBhbSBmaW5lLiBOaWNlIHRvIHNlZSB5b3UgYWdhaW4=","WWVzLCBJIGFtLiBJJ20gcGxlYXNlZCB0byBzZWUgbXkgZnJpZW5kcyBhZ2Fpbg==","V2hhdCBkaWQgeW91IGRvIG9uIHlvdXIgc3VtbWVyIHZhY2F0aW9u","V2UgY2xlYW5lZCB1cCBsaXR0ZXIuIFdoYXQgYWJvdXQgeW91Pw=="],"a":[["SSBhbSBmaW5lLiBOaWNlIHRvIHNlZSB5b3UgYWdhaW4=","SSBhbSBmaW5l","SSdtIGZpbmUuIE5pY2UgdG8gc2VlIHlvdSBhZ2Fpbg==","SSBhbSBmaW5lLCB0aGFua3MuIE5pY2UgdG8gc2VlIHlvdSBhZ2Fpbg==","RmluZSwgdGhhbmsgeW91"],["WWVzLCBJIGFtLiBJJ20gcGxlYXNlZCB0byBzZWUgbXkgZnJpZW5kcyBhZ2Fpbg==","WWVzLCBJIGFt","WWVzLCBJJ20gcGxlYXNlZCB0byBzZWUgbXkgZnJpZW5kcyBhZ2Fpbg==","WWVzLCBJIGFtIGhhcHB5IHRvIHNlZSBteSBmcmllbmRzIGFnYWlu","WWVzLCBJIGFtLiBJIGFtIGhhcHB5IHRvIHNlZSBteSBmcmllbmRzIGFnYWlu"],["V2hhdCBkaWQgeW91IGRvIG9uIHlvdXIgc3VtbWVyIHZhY2F0aW9u","V2hhdCBkaWQgeW91IGRvIG9uIHlvdXIgc3VtbWVyIHZhY2F0aW9uPw==","V2hhdCBkaWQgeW91IGRvIGluIHlvdXIgc3VtbWVyIHZhY2F0aW9u","V2hhdCBkaWQgeW91IGRvIGluIHRoZSBzdW1tZXIgaG9saWRheQ==","V2hhdCBkaWQgeW91IGRvIG9uIHlvdXIgc3VtbWVyIGhvbGlkYXk/"],["V2UgY2xlYW5lZCB1cCBsaXR0ZXIuIFdoYXQgYWJvdXQgeW91Pw==","V2UgY2xlYW5lZCB1cCBsaXR0ZXI=","V2UgY2xlYW5lZCB0aGUgc3RyZWV0LiBXaGF0IGFib3V0IHlvdT8=","V2UgY29sbGVjdGVkIGxpdHRlci4gV2hhdCBhYm91dCB5b3U/","SSBjbGVhbmVkIHVwIGxpdHRlci4gV2hhdCBhYm91dCB5b3U/"]]}
+];
+'use strict';
+/* بنك المحادثات — الصف الثاني الإعدادي · مستر محمد القزاز */
+const LS_KEY = 'mq_prep1_dialogues_v1';
+const AR_D = '٠١٢٣٤٥٦٧٨٩';
+const ar = n => String(n);
+const CONTR = {
+  "i'm":"i am","i'd":"i would","i'll":"i will","i've":"i have",
+  "you're":"you are","you'd":"you would","you'll":"you will","you've":"you have",
+  "he's":"he is","she's":"she is","it's":"it is","that's":"that is","what's":"what is",
+  "where's":"where is","who's":"who is","how's":"how is","there's":"there is",
+  "we're":"we are","we'd":"we would","we'll":"we will","we've":"we have",
+  "they're":"they are","they'd":"they would","they'll":"they will","they've":"they have",
+  "don't":"do not","doesn't":"does not","didn't":"did not","can't":"can not","cannot":"can not",
+  "won't":"will not","isn't":"is not","aren't":"are not","wasn't":"was not","weren't":"were not",
+  "haven't":"have not","hasn't":"has not","hadn't":"had not","let's":"let us"
+};
+function norm(s){
+  s = String(s||'').toLowerCase()
+    .replace(/[\u2018\u2019\u02bc`\u00b4]/g, "'")
+    .replace(/[^a-z0-9'\s]/g, ' ')
+    .replace(/\s+/g, ' ').trim();
+  if(!s) return '';
+  s = s.split(' ').map(w => CONTR[w] || w).join(' ');
+  return s.replace(/\s+/g, ' ').trim();
+}
+function b64(s){ try { return atob(s); } catch(e){ return ''; } }
+
+const WH = /^(what|where|when|who|whose|which|why|how)$/;
+const AUX = /^(do|does|did|is|are|am|was|were|can|could|will|would|shall|should|have|has|had|may|might|must)$/;
+const STMT = /^(i|i'm|i'd|i've|i'll|it|it's|that|that's|this|these|those|we|we're|we'd|they|they're|he|he's|she|she's|you|you're|my|our|his|her|their|the|a|an|yes|no|sure|of|for|because|thanks|thank|to|in|at|on|well|sorry|actually|maybe|great|oh|ok|okay|reading|eggs|there|here)$/;
+
+function words(s){
+  return s.toLowerCase().replace(/[\u2018\u2019]/g, "'").replace(/[^a-z0-9'\s]/g, ' ').split(/\s+/).filter(Boolean);
+}
+
+const VERB = /^(i|i'm|you|he|she|it|we|they|am|is|are|was|were|have|has|had|do|does|did|like|love|enjoy|want|need|play|plays|played|go|goes|went|eat|eats|ate|read|reads|write|writes|study|studied|work|works|worked|prefer|think|know|hope|will|would|can|could|should|see|saw|visit|visited|prepare|preparing|start|started|live|lives|help|helped)$/;
+
+function plausible(raw, punct){
+  const t = raw.trim();
+  if(!/^[A-Za-z][A-Za-z0-9'\u2019\-\s.,!?]*$/.test(t)) return false;
+  const w = words(t);
+  if(w.length < 2) return false;
+  if(w.some(x => x.length > 22)) return false;
+  const vowels = w.filter(x => /[aeiouy]/.test(x)).length;
+  if(vowels / w.length < 0.6) return false;
+  const isQ = /\?\s*$/.test(t);
+  const startsQ = WH.test(w[0]) || AUX.test(w[0]);
+  if(punct === '?') return isQ || startsQ;
+  if(isQ || startsQ) return false;
+  return STMT.test(w[0]) || w.some(x => VERB.test(x));
+}
+
+const D = DATA.map(d => ({
+  n: d.n, title: d.title, ar: d.ar, intro: d.intro,
+  lines: d.lines, keys: d.k.map(b64), alts: d.a.map(g => g.map(b64))
+}));
+const TOTAL = D.length;
+
+/* ---------- saved progress ---------- */
+let save = { stars:{}, done:{}, best:0, last:0 };
+try { save = Object.assign(save, JSON.parse(localStorage.getItem(LS_KEY) || '{}')); } catch(e){}
+function persist(){ try { localStorage.setItem(LS_KEY, JSON.stringify(save)); } catch(e){} }
+
+/* ---------- elements ---------- */
+const $ = id => document.getElementById(id);
+const home = $('home'), play = $('play'), done = $('done');
+const grid = $('grid'), dia = $('dia');
+const cardNum = $('cardNum'), cardTitle = $('cardTitle'), cardAr = $('cardAr');
+const cardBar = $('cardBar'), cardPts = $('cardPts'), cardGaps = $('cardGaps'), cardStars = $('cardStars');
+const nextBtn = $('nextBtn'), homeBtn = $('homeBtn');
+const review = $('review');
+
+let run = null;
+
+/* ---------- home ---------- */
+function renderGrid(){
+  grid.textContent = '';
+  D.forEach((d, i) => {
+    const b = document.createElement('button');
+    b.className = 'chip' + (save.done[d.n] ? ' done' : '');
+    b.type = 'button';
+    b.setAttribute('aria-label', 'محادثة ' + d.n + ' — ' + d.title);
+    const num = document.createElement('span');
+    num.textContent = ar(d.n);
+    b.appendChild(num);
+    const sub = document.createElement('small');
+    sub.textContent = save.done[d.n] ? (save.stars[d.n] ? 'نجمة' : 'خلصت') : 'لسه';
+    b.appendChild(sub);
+    if(save.stars[d.n]){
+      const st = document.createElement('span');
+      st.className = 'star';
+      st.textContent = '★';
+      b.appendChild(st);
+    }
+    b.onclick = () => startAt(i);
+    grid.appendChild(b);
+  });
+  const rb = $('resumeBtn');
+  if(save.last > 0 && save.last < TOTAL - 1){
+    rb.hidden = false;
+    rb.textContent = 'كمّل من المحادثة ' + ar(save.last + 1) + ' ▶';
+  } else {
+    rb.hidden = true;
+  }
+}
+
+/* ---------- run ---------- */
+function startAt(i){
+  run = { i: Math.max(0, Math.min(TOTAL - 1, i)), score: 0, played: 0, stars: 0, results: [], gaps: [], maxPts: 0 };
+  showScreen('play');
+  renderCard();
+}
+
+function showScreen(name){
+  home.hidden = name !== 'home';
+  play.hidden = name !== 'play';
+  done.hidden = name !== 'done';
+  homeBtn.hidden = name === 'home';
+  window.scrollTo(0, 0);
+}
+
+function renderCard(){
+  const d = D[run.i];
+  run.gaps = d.k.map(() => ({ done:false, tries:0, got:0 }));
+  cardNum.textContent = 'محادثة ' + ar(d.n) + ' من ' + ar(TOTAL);
+  cardTitle.textContent = d.title;
+  cardAr.textContent = d.ar;
+  cardBar.style.width = '0%';
+  cardPts.textContent = ar(run.score) + ' نقطة';
+  cardGaps.textContent = '0 من ' + ar(d.k.length) + ' فراغات';
+  cardStars.textContent = '';
+  nextBtn.disabled = true;
+  nextBtn.textContent = (run.i === TOTAL - 1) ? 'شوف النتيجة ▶' : 'المحادثة اللي بعدها ▶';
+
+  dia.textContent = '';
+  if(d.intro){
+    const intro = document.createElement('p');
+    intro.className = 'intro';
+    intro.textContent = d.intro;
+    dia.appendChild(intro);
+  }
+
+  d.lines.forEach(line => {
+    const row = document.createElement('div');
+    row.className = 'line';
+    const who = document.createElement('span');
+    who.className = 'who';
+    who.textContent = line[0];
+    row.appendChild(who);
+
+    const cell = document.createElement('div');
+    cell.className = 'cell';
+    row.appendChild(cell);
+
+    if(typeof line[1] === 'string'){
+      const said = document.createElement('p');
+      said.className = 'said';
+      said.textContent = line[1];
+      cell.appendChild(said);
+    }
+
+    let gapIdx = -1, punctText = '';
+    if(typeof line[1] === 'number'){ gapIdx = line[1]; punctText = line[2] || ''; }
+    else if(typeof line[2] === 'number'){ gapIdx = line[2]; punctText = line[3] || ''; }
+
+    if(gapIdx > -1){
+      const g = gapIdx - 1;
+      const wrap = document.createElement('div');
+      wrap.className = 'gap';
+      wrap.dataset.g = g;
+      const box = document.createElement('div');
+      box.className = 'box';
+
+      const inp = document.createElement('input');
+      inp.className = 'inp';
+      inp.type = 'text';
+      inp.inputMode = 'text';
+      inp.autocomplete = 'off';
+      inp.autocorrect = 'off';
+      inp.autocapitalize = 'off';
+      inp.spellcheck = false;
+      inp.setAttribute('enterkeyhint', 'done');
+      inp.setAttribute('aria-label', 'الفراغ رقم ' + (g + 1));
+      inp.placeholder = '(' + (g + 1) + ') اكتب الإجابة';
+
+      const punct = document.createElement('span');
+      punct.className = 'punct';
+      punct.textContent = punctText;
+
+      const btn = document.createElement('button');
+      btn.className = 'chk';
+      btn.type = 'button';
+      btn.setAttribute('aria-label', 'تحقق من الفراغ رقم ' + (g + 1));
+      const lbl = document.createElement('span');
+      lbl.className = 'lbl';
+      lbl.textContent = 'تحقق';
+      const ico = document.createElement('span');
+      ico.className = 'ico';
+      ico.textContent = '✓';
+      btn.append(lbl, ico);
+
+      const mark = document.createElement('span');
+      mark.className = 'mark';
+
+      box.append(inp, punct);
+      wrap.append(box, btn, mark);
+      cell.appendChild(wrap);
+
+      const fb = document.createElement('div');
+      fb.className = 'fb';
+      fb.hidden = true;
+      fb.setAttribute('role', 'status');
+      cell.appendChild(fb);
+
+      const doCheck = () => checkGap(g, wrap, inp, btn, mark, fb, d, punctText);
+      btn.onclick = doCheck;
+      inp.addEventListener('keydown', ev => {
+        if(ev.key === 'Enter'){ ev.preventDefault(); doCheck(); }
+      });
+      inp.addEventListener('input', () => {
+        if(!run.gaps[g].done){ wrap.classList.remove('bad'); }
+      });
+    }
+    dia.appendChild(row);
+  });
+  const first = dia.querySelector('.inp');
+  if(first && window.innerWidth > 700) first.focus();
+}
+
+function checkGap(g, wrap, inp, btn, mark, fb, d, punct){
+  const st = run.gaps[g];
+  if(st.done) return;
+  const val = inp.value.trim();
+  if(!val){
+    fb.hidden = false;
+    fb.className = 'fb bad';
+    fb.textContent = 'اكتب إجابتك الأول في الفراغ.';
+    inp.focus();
+    return;
+  }
+  const accepted = d.alts[g] || [d.keys[g]];
+  const nv = norm(val);
+  if(accepted.some(a => norm(a) === nv)){
+    solve(g, wrap, inp, btn, mark, fb, d, 'ok', st.tries === 0 ? 10 : 5, val);
+    return;
+  }
+  if(plausible(val, punct)){
+    solve(g, wrap, inp, btn, mark, fb, d, 'near', st.tries === 0 ? 4 : 2, val);
+    return;
+  }
+  st.tries++;
+  wrap.classList.add('bad');
+  wrap.classList.remove('ok');
+  mark.textContent = '✗';
+  fb.hidden = false;
+  fb.className = 'fb bad';
+  fb.textContent = '';
+  const t = document.createElement('b');
+  t.textContent = 'مش صح';
+  const ans = document.createElement('span');
+  ans.className = 'ans';
+  ans.textContent = 'الإجابة الصح: ';
+  const bd = document.createElement('bdi');
+  bd.textContent = d.keys[g];
+  ans.appendChild(bd);
+  const t2 = document.createElement('span');
+  t2.className = 'hintx';
+  t2.textContent = 'اكتبها هنا وكمّل.';
+  fb.append(t, ans, t2);
+  inp.select();
+}
+
+function solve(g, wrap, inp, btn, mark, fb, d, kind, pts, val){
+  const st = run.gaps[g];
+  st.done = true;
+  st.got = pts;
+  run.score += pts;
+  wrap.classList.remove('bad');
+  wrap.classList.add(kind);
+  btn.disabled = true;
+  btn.hidden = true;
+  inp.disabled = true;
+  const shown = document.createElement('div');
+  shown.className = 'inp solved' + (kind === 'near' ? ' near' : '');
+  shown.textContent = val;
+  inp.replaceWith(shown);
+  mark.textContent = kind === 'near' ? '≈' : '✓';
+  fb.hidden = false;
+  fb.textContent = '';
+  fb.className = 'fb ' + (kind === 'near' ? 'near' : 'good');
+  const h = document.createElement('b');
+  const p = document.createElement('span');
+  if(kind === 'near'){
+    h.textContent = 'قريبة! إجابتك شكلها صح، بس مش من إجابات البنك';
+    const a = document.createElement('span');
+    a.className = 'ans';
+    a.textContent = 'الإجابة الموديل: ';
+    const bd = document.createElement('bdi');
+    bd.textContent = d.keys[g];
+    a.appendChild(bd);
+    p.textContent = '+' + ar(pts) + ' نقاط';
+    fb.append(h, a, p);
+  } else {
+    h.textContent = pts === 10 ? 'صح! برافو' : 'صح! كده تمام';
+    p.textContent = '+' + ar(pts) + ' نقاط';
+    fb.append(h, p);
+  }
+  afterGap(d);
+}
+
+function afterGap(d){
+  const doneCount = run.gaps.filter(x => x.done).length;
+  cardPts.textContent = ar(run.score) + ' نقطة';
+  cardGaps.textContent = ar(doneCount) + ' من ' + ar(run.gaps.length) + ' فراغات';
+  cardBar.style.width = Math.round(doneCount / run.gaps.length * 100) + '%';
+  const allFirst = run.gaps.every(x => x.done && x.got === 10);
+  cardStars.textContent = allFirst ? '★ محادثة كاملة' : '';
+  if(doneCount === run.gaps.length){
+    nextBtn.disabled = false;
+    nextBtn.focus({ preventScroll: true });
+    const firstTry = run.gaps.filter(x => x.got === 10).length;
+    run.results.push({ n: d.n, title: d.title, firstTry, gaps: run.gaps.length, pts: run.gaps.reduce((a, x) => a + x.got, 0) });
+    run.maxPts += run.gaps.length * 10;
+    run.played++;
+    if(allFirst){
+      run.stars++;
+      save.stars[d.n] = true;
+    }
+    save.done[d.n] = true;
+    save.last = Math.min(run.i + 1, TOTAL - 1);
+    persist();
+  }
+}
+
+/* ---------- finish ---------- */
+function finish(){
+  const max = run.maxPts || run.played * 30;
+  const pct = max ? Math.round(run.score / max * 100) : 0;
+  const prevBest = save.best || 0;
+  if(run.score > prevBest){ save.best = run.score; }
+  save.last = TOTAL - 1;
+  persist();
+
+  $('doneStars').textContent = '★ ' + ar(run.stars) + ' من ' + ar(run.played) + ' محادثة';
+  $('doneScore').textContent = ar(run.score) + ' من ' + ar(max) + ' نقطة · ' + ar(pct) + '%';
+  let msg;
+  if(pct >= 90) msg = 'ممتاز! إنت جاهز لامتحان المحادثات.';
+  else if(pct >= 75) msg = 'شغل حلو جداً — راجع المحادثات اللي خسرت فيها نجمة وارجع تاني.';
+  else if(pct >= 50) msg = 'كويس، بس لسه محتاج تدريب. جرّب تاني وخلي هدفك 10 من 10 في كل فراغ.';
+  else msg = 'متزعلش — اقرأ المحادثة الأول، بعدين اكتب الإجابة. كل محاولة بتعلمك.';
+  if(run.score > prevBest) msg += ' ده أحسن نتيجة ليك لحد دلوقتي!';
+  $('doneMsg').textContent = msg;
+
+  review.textContent = '';
+  run.results.forEach(r => {
+    const c = document.createElement('div');
+    c.className = r.firstTry === r.gaps ? 's' : (r.firstTry === 0 ? 'z' : 'm');
+    c.textContent = ar(r.n) + (r.firstTry === r.gaps ? ' ★' : '');
+    c.title = r.title + ' — ' + ar(r.pts) + ' نقطة';
+    review.appendChild(c);
+  });
+  showScreen('done');
+}
+
+/* ---------- wiring ---------- */
+$('startBtn').onclick = () => startAt(0);
+$('resumeBtn').onclick = () => startAt(save.last || 0);
+$('againBtn').onclick = () => startAt(0);
+$('pickBtn').onclick = () => { renderGrid(); showScreen('home'); };
+homeBtn.onclick = () => { renderGrid(); showScreen('home'); };
+nextBtn.onclick = () => {
+  if(run.i >= TOTAL - 1) finish();
+  else { run.i++; renderCard(); window.scrollTo(0, 0); }
+};
+
+renderGrid();
+</script>
+</body>
+</html>
