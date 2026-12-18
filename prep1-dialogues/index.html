@@ -369,13 +369,13 @@ function showScreen(name){
 
 function renderCard(){
   const d = D[run.i];
-  run.gaps = d.k.map(() => ({ done:false, tries:0, got:0 }));
+  run.gaps = d.keys.map(() => ({ done:false, tries:0, got:0 }));
   cardNum.textContent = 'محادثة ' + ar(d.n) + ' من ' + ar(TOTAL);
   cardTitle.textContent = d.title;
   cardAr.textContent = d.ar;
   cardBar.style.width = '0%';
   cardPts.textContent = ar(run.score) + ' نقطة';
-  cardGaps.textContent = '0 من ' + ar(d.k.length) + ' فراغات';
+  cardGaps.textContent = '0 من ' + ar(d.keys.length) + ' فراغات';
   cardStars.textContent = '';
   nextBtn.disabled = true;
   nextBtn.textContent = (run.i === TOTAL - 1) ? 'شوف النتيجة ▶' : 'المحادثة اللي بعدها ▶';
