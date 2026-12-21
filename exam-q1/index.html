@@ -207,6 +207,9 @@ const DATA=[
 ]}
 ];
 const LET=['a','b','c','d'];
+// near-identical items across models: keep both out of one random set
+const DUP=[[1,4,4,3],[5,2,8,1],[5,1,7,2],[3,5,8,4]];
+const isDup=(a,b)=>DUP.some(p=>(p[0]===a.mi+1&&p[1]===a.qi+1&&p[2]===b.mi+1&&p[3]===b.qi+1)||(p[2]===a.mi+1&&p[3]===a.qi+1&&p[0]===b.mi+1&&p[1]===b.qi+1));
 const TOTAL=DATA.reduce((n,m)=>n+m.items.length,0);
 const $=id=>document.getElementById(id);
 const ui=Object.fromEntries(['home','quiz','result','homeBtn','timerBtn','soundBtn','modules','all','teams','big','bestLine','round','score','clock','gameLabel','gameTitle','promptText','choices','feedback','verdict','explain','next','resultTitle','resultLine','stars','roundResults','replay','menuAgain'].map(id=>[id,$(id)]));
@@ -241,7 +244,7 @@ function beep(up){
 DATA.forEach(m=>{
   const card=btn('card',null,()=>start('m'+m.n,card));
   card.append(elem('strong','','Guidance Model '+m.n),elem('small','','السؤال الأول · خمسة أسئلة'));
-  const b=elem('small','best',''); b.dataset.best='m'+m.n; b.setAttribute('aria-label','أحسن نجوم'); card.append(b);
+  const b=elem('small','best',''); b.dataset.best='m'+m.n; b.setAttribute('aria-hidden','true'); card.append(b);
   card.dataset.game='m'+m.n; ui.modules.append(card);
 });
 paintBest();
@@ -252,7 +255,9 @@ function buildOrder(which){
     const pool=[];
     DATA.forEach((m,mi)=>m.items.forEach((q,qi)=>pool.push({mi,qi})));
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
-    return pool.slice(0,10);
+    const picked=[];
+    for(const it of pool){if(picked.length>=10)break;if(picked.some(p=>isDup(p,it)))continue;picked.push(it);}
+    return picked;
   }
   if(which.startsWith('m')){
     const mi=Number(which.slice(1))-1;
