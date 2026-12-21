@@ -50,6 +50,20 @@ summary{cursor:pointer;min-height:44px;padding-block:10px;font-weight:750}
 .foot{padding-block:14px 26px;margin-top:10px;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 16px;font-size:.82rem}
 kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:1.6em;text-align:center;line-height:1.55;border:1px solid #aac2b4;border-radius:5px;padding-inline:.22em;background:#fffdf7;color:var(--ink);vertical-align:.08em}
 .bestline{margin:14px 0 0;font-weight:700;font-size:.9rem;color:var(--muted)}
+.parthead{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:26px 0 2px;font-size:1.06rem;letter-spacing:-.01em}
+.parthead .pnum{background:var(--teal);color:#fff;border-radius:8px;padding:3px 9px;font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:850}
+.parthead small{color:var(--muted);font-weight:700;font-size:.84rem}
+.partactions{margin:10px 0 0}
+.partdesc{margin:9px 0 0;color:var(--muted);font-size:.9rem}
+.typebar{display:flex;gap:8px;flex-wrap:wrap;align-items:stretch}
+#ansInput{flex:1;min-width:0;min-height:52px;border:1.5px solid #9ec5ae;background:var(--paper);border-radius:12px;padding:10px 14px;font:inherit;font-weight:750;font-size:1.05rem;color:var(--ink);direction:ltr;text-align:left}
+#ansInput:focus{outline:3px solid #a8560c;outline-offset:2px}
+#ansInput:disabled{opacity:.75;background:#f3efe2}
+#checkBtn{min-width:104px}
+.hintline{margin:8px 0 0;font-size:.82rem;color:var(--muted)}
+.hintline.warn{color:var(--red);font-weight:800}
+.bracket{display:inline-block;margin-inline-start:6px;padding:1px 7px;border-radius:7px;background:#f6cc70;color:#513a14;font-weight:800;font-size:.9em;direction:ltr;unicode-bidi:isolate}
+.srlabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .bar{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 12px;margin-bottom:10px}
 .score,.meterlabel{font-weight:750}
 .score{display:flex;gap:6px;flex-wrap:wrap}
@@ -108,22 +122,33 @@ kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:
     <div>
       <span class="tag">Prep 3 · First Term</span>
       <h1>Exam Quest</h1>
-      <p><strong>السؤال الأول في كل نموذج استرشادي</strong> · أربعون سؤال اختيار من متعدد، وكل إجابة من نموذج الإجابة الرسمي.</p>
-      <p class="en" dir="ltr">Choose the correct answer from a, b, c or d</p>
-      <div class="actions">
-        <button class="btn primary" id="all">العب الـ٤٠ سؤال</button>
-        <button class="btn" id="teams">تحدي فريقين</button>
-        <button class="btn" id="big">التحدي الكبير · ١٠ عشوائي</button>
-      </div>
+      <p><strong>النماذج الاسترشادية كلها في لعبة واحدة</strong> · أربعون سؤال اختيار من متعدد، وأربعة وعشرين سؤال تكملة تكتب فيها الشكل الصح بنفسك، وكل إجابة من نموذج الإجابة الرسمي.</p>
+      <p class="en" dir="ltr">Choose the correct answer · Complete the sentence</p>
     </div>
     <svg viewBox="0 0 210 172" aria-hidden="true"><circle cx="105" cy="86" r="68" fill="#d2e7da"/><path d="M22 148c36 6 56-16 82-14s38 12 88-8" fill="none" stroke="#9dc5b2" stroke-width="3" stroke-linecap="round" stroke-dasharray="5 8"/><path d="M40 40h14m-7-7v14m124 22h14m-7-7v14" stroke="#588f7e" stroke-width="3" stroke-linecap="round"/><g stroke="#163f38" stroke-width="3.2" stroke-linejoin="round" fill="none"><rect x="60" y="44" width="88" height="96" rx="9" fill="#fcf8ed"/><path d="M86 44v-8a6 6 0 0 1 6-6h24a6 6 0 0 1 6 6v8" fill="#f6cc70"/><path d="M76 76h22m-22 16h34m-34 16h26" stroke="#8fb3a2" stroke-width="4"/><path d="M126 96l10 11 20-24" stroke="#146057" stroke-width="5" stroke-linecap="round" fill="none"/></g></svg>
   </div>
   <p class="bestline" id="bestLine" aria-live="polite"></p>
-  <div class="modules" id="modules" aria-label="اختار نموذج"></div>
+
+  <h2 class="parthead"><span class="pnum">Part 1</span> Choose the correct answer <small>السؤال الأول · ٤٠ سؤال</small></h2>
+  <div class="actions partactions">
+    <button class="btn primary" id="all">العب الـ٤٠ سؤال</button>
+    <button class="btn" id="teams">تحدي فريقين</button>
+    <button class="btn" id="big">التحدي الكبير · ١٠ عشوائي</button>
+  </div>
+  <div class="modules" id="modules" aria-label="اختار نموذج — اختيار من متعدد"></div>
+
+  <h2 class="parthead"><span class="pnum">Part 2</span> Complete the sentence <small>السؤال الخامس · ٢٤ سؤال</small></h2>
+  <div class="actions partactions">
+    <button class="btn primary" id="s5all">العب الـ٢٤ سؤال</button>
+    <button class="btn" id="s5teams">تحدي فريقين</button>
+  </div>
+  <p class="partdesc">اكتب شكل الكلمة اللي بين الأقواس بنفسك. مفيش اختيارات، والتصحيح بيتقبل الحروف الكبيرة والصغيرة والمسافات الزيادة، وبس الشكل الصح.</p>
+  <div class="modules" id="modules5" aria-label="اختار نموذج — أكمل الجملة"></div>
   <details><summary>إزاي اللعبة شغالة؟</summary><div class="rules">
     <p><b>الاختيارات:</b> دوس على الاختيار، أو استخدم <kbd>1</kbd>–<kbd>4</kbd> من الكيبورد.</p>
+    <p><b>التكملة:</b> اكتب الكلمة في الخانة واضغط <kbd>Enter</kbd>. التصحيح بيتقبل الحروف الكبيرة والصغيرة والمسافات الزيادة.</p>
     <p><b>النقاط:</b> ١٠ نقاط لكل إجابة صح، والتفسير العربي بيظهر بعد كل سؤال.</p>
-    <p><b>المؤقت:</b> ٢٥ ثانية للسؤال. تقدر تقفله من فوق لو عايز تشرح في الحصة.</p>
+    <p><b>المؤقت:</b> ٢٥ ثانية للاختيار و٤٠ ثانية للتكملة. تقدر تقفله من فوق لو عايز تشرح في الحصة.</p>
     <p><b>النجوم:</b> بتتحفظ على نفس الجهاز، فتقدر تتابع تقدمك.</p>
   </div></details>
 </section>
@@ -135,6 +160,14 @@ kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:
   <h2 id="gameTitle" tabindex="-1"></h2>
   <div class="scene"><p id="promptText" tabindex="-1"></p></div>
   <div class="choices" id="choices"></div>
+  <div id="typed" hidden>
+    <label class="srlabel" for="ansInput">اكتب الإجابة</label>
+    <div class="typebar">
+      <input id="ansInput" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" placeholder="اكتب الكلمة...">
+      <button class="btn primary" id="checkBtn">تحقق</button>
+    </div>
+    <p class="hintline" id="hintline">اضغط Enter أو «تحقق» بعد ما تكتب.</p>
+  </div>
   <div id="feedback" class="feedback" role="status" aria-atomic="true" hidden><strong id="verdict"></strong><p id="explain" dir="rtl"></p></div>
   <div class="actions next"><button class="btn primary" id="next" hidden>السؤال اللي بعده</button></div>
 </section>
@@ -207,12 +240,54 @@ const DATA=[
 ]}
 ];
 const LET=['a','b','c','d'];
-// near-identical items across models: keep both out of one random set
-const DUP=[[1,4,4,3],[5,2,8,1],[5,1,7,2],[3,5,8,4]];
-const isDup=(a,b)=>DUP.some(p=>(p[0]===a.mi+1&&p[1]===a.qi+1&&p[2]===b.mi+1&&p[3]===b.qi+1)||(p[2]===a.mi+1&&p[3]===a.qi+1&&p[0]===b.mi+1&&p[1]===b.qi+1));
+// Section 5 of every model: typed answer, the word in brackets is the prompt
+const S5=[
+{n:1,items:[
+ {q:`You should .......... (obeyed) your teachers.`,a:['obey'],ar:`بعد [should] بنستخدم الفعل في المصدر من غير أي إضافة: [should obey]. الـ [-ed] اللي في (obeyed) بتتشال.`},
+ {q:`Never .......... (comes) late for school.`,a:['come'],ar:`بعد [Never] في جملة الأمر بنستخدم المصدر: [Never come late for school]. مش [comes].`},
+ {q:`Adham .......... (Say) it was an interesting story.`,a:['said'],ar:`الجملة كلها في الماضي ([it was])، فالفعل برضه ماضي: [said].`}
+]},
+{n:2,items:[
+ {q:`.......... (Did) you tidied your room yet?`,a:['have'],ar:`مع [yet] بنستخدم المضارع التام: [Have you tidied your room yet?]. مش [Did]، لأن [Did] ماضي بسيط ومش بيتجمع مع [yet].`},
+ {q:`You .......... (mustn't) follow safety rules.`,a:['must'],ar:`الجملة معناها إن اتباع قواعد الأمان مطلوب: [You must follow safety rules]. لو حطينا [mustn't] المعنى يقلب لتحذير من اتباع القواعد، وده غلط.`},
+ {q:`Adham, .......... (listened) to me carefully.`,a:['listen'],ar:`بننادي على [Adham] وبعدين نطلب منه حاجة، فدي جملة أمر: [Adham, listen to me carefully]. مش [listened].`}
+]},
+{n:3,items:[
+ {q:`I .......... (not see) the movie yet.`,a:["haven't seen","have not seen"],ar:`مع [yet] بنستخدم المضارع التام: [I haven't seen the movie yet]، يعني [have not seen].`},
+ {q:`We should .......... (discussion) our ideas before choosing the best one.`,a:['discuss'],ar:`بعد [should] بنستخدم المصدر، والكلمة اللي بين الأقواس [discussion] اسم، فبنحوّلها لفعل: [discuss].`},
+ {q:`.......... (Didn't) explore ideas from only one person or point of view.`,a:["don't","do not"],ar:`جملة أمر منفية بتبدأ بـ [Don't]: [Don't explore ideas from only one person or point of view]. مش [Didn't] لأنها ماضي.`}
+]},
+{n:4,items:[
+ {q:`We .......... (live) in this city since 2017.`,a:['have lived'],ar:`مع [since] بنستخدم المضارع التام: [We have lived in this city since 2017].`},
+ {q:`The exam papers will .......... (check) by the teacher.`,a:['be checked'],ar:`المبني للمجهول مع [will]: [will be + التصريف التالت] → [will be checked].`},
+ {q:`Hana said that she .......... (be) studying science then.`,a:['was'],ar:`في الكلام المنقول بعد [said that] بنرجع الزمن خطوة: [is] بتبقى [was]، و[was] مع [studying] تعمل الماضي المستمر [was studying].`}
+]},
+{n:5,items:[
+ {q:`Malak told me that she .......... (can) help me with my homework.`,a:['could'],ar:`في الكلام المنقول بعد [told me that] بنرجع [can] خطوة لورا: [could].`},
+ {q:`He should .......... (done) his tasks.`,a:['do'],ar:`بعد [should] بنستخدم المصدر: [should do]. الـ [done] تصريف تالت ومش ينفع بعد should.`},
+ {q:`The teacher has already .......... (notice) the improvement in your work.`,a:['noticed'],ar:`بعد [has already] بنستخدم التصريف التالت: [has noticed].`}
+]},
+{n:6,items:[
+ {q:`Ayman .......... (said) Mona that she could go shopping.`,a:['told'],ar:`[say] مش بتاخد مفعول، لكن [tell] بتاخد: [told Mona that...]. فالصح [told] مش [said].`},
+ {q:`Don't .......... (gave) up easily.`,a:['give'],ar:`بعد [Don't] بنستخدم المصدر: [Don't give up].`},
+ {q:`If he had driven carefully, he would .......... (avoid) the accident.`,a:['have avoided'],ar:`التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت]. والفراغ بعد [would]، فبنكتب [have avoided].`}
+]},
+{n:7,items:[
+ {q:`We .......... (go) to London next summer.`,a:['will go','are going'],ar:`مع [next summer] بنستخدم المستقبل: [will go]. ونموذج الإجابة بيقول إن [are going] صح برضه لأنها ترتيب مستقبلي، والاتنين مقبولين هنا.`},
+ {q:`She has .......... (win) the prize for poetry.`,a:['won'],ar:`بعد [has] بنستخدم التصريف التالت من [win] = [won].`},
+ {q:`He said his mother .......... (were) cooking then.`,a:['was'],ar:`في الكلام المنقول بعد [said] بنرجع الزمن خطوة: [are] بتبقى [was] → [his mother was cooking].`}
+]},
+{n:8,items:[
+ {q:`Don't eat while the teacher is .......... (explain).`,a:['explaining'],ar:`بعد [is] بنستخدم الفعل + [-ing] للمضارع المستمر: [is explaining].`},
+ {q:`Mazen .......... (say) it was an interesting story.`,a:['said'],ar:`الجملة في الماضي ([it was]) فالفعل [said]، زي نموذج ١.`},
+ {q:`If she had studied harder, she .......... (pass) the exam.`,a:['would have passed'],ar:`التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت] → [would have passed].`}
+]}
+];
+let src=DATA;
 const TOTAL=DATA.reduce((n,m)=>n+m.items.length,0);
+const TOTAL5=S5.reduce((n,m)=>n+m.items.length,0);
 const $=id=>document.getElementById(id);
-const ui=Object.fromEntries(['home','quiz','result','homeBtn','timerBtn','soundBtn','modules','all','teams','big','bestLine','round','score','clock','gameLabel','gameTitle','promptText','choices','feedback','verdict','explain','next','resultTitle','resultLine','stars','roundResults','replay','menuAgain'].map(id=>[id,$(id)]));
+const ui=Object.fromEntries(['home','quiz','result','homeBtn','timerBtn','soundBtn','modules','modules5','all','teams','big','s5all','s5teams','bestLine','round','score','clock','gameLabel','gameTitle','promptText','choices','typed','ansInput','checkBtn','hintline','feedback','verdict','explain','next','resultTitle','resultLine','stars','roundResults','replay','menuAgain'].map(id=>[id,$(id)]));
 const LS_KEY='mq_examq1_v1';
 let view='home',timer=true,sound=false,audio=null,timerJob=null,endAt=0,order=[],pos=0,locked=false,teams=false,scores=[0],correctByModel={},mode='all',lastSource=null;
 
@@ -221,13 +296,16 @@ const btn=(c,x,run)=>{const b=elem('button',c,x);b.type='button';b.addEventListe
 const focus=e=>e&&e.focus&&e.focus({preventScroll:true});
 const jump=()=>window.scrollTo(0,0);
 const starText=n=>'★'.repeat(n)+'☆'.repeat(3-n);
+const norm=s=>s.toLowerCase().replace(/[’‘`´]/g,"'").replace(/'/g,'').replace(/[.,!?;:]/g,'').replace(/\s+/g,' ').trim();
 const loadBest=()=>{try{return JSON.parse(localStorage.getItem(LS_KEY))||{}}catch{return {}}};
 const bestStars=s=>Math.min(3,Math.max(0,Number(loadBest()[s])||0));
 function saveStars(scope,st){try{const all=loadBest();if(!(Number(all[scope])>=st)){all[scope]=st;localStorage.setItem(LS_KEY,JSON.stringify(all));}}catch{}paintBest();}
 function paintBest(){
   document.querySelectorAll('[data-best]').forEach(el=>{const n=bestStars(el.dataset.best);el.textContent=n?starText(n):'';});
-  const n=bestStars('all');
-  ui.bestLine.textContent=n?'أحسن نتيجة في الـ٤٠ سؤال: '+starText(n):'النجوم والتقدم بيتحفظوا على الجهاز ده.';
+  const a=bestStars('all'), b=bestStars('s5all'), bits=[];
+  if(a)bits.push('اختيار '+starText(a));
+  if(b)bits.push('تكملة '+starText(b));
+  ui.bestLine.textContent=bits.length?'أحسن نتيجة عندك · '+bits.join('  ·  '):'النجوم والتقدم بيتحفظوا على الجهاز ده.';
 }
 function beep(up){
   if(!sound)return;
@@ -240,35 +318,46 @@ function beep(up){
     o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t+.24);
   }catch{}
 }
-/* module cards */
 DATA.forEach(m=>{
   const card=btn('card',null,()=>start('m'+m.n,card));
   card.append(elem('strong','','Guidance Model '+m.n),elem('small','','السؤال الأول · خمسة أسئلة'));
   const b=elem('small','best',''); b.dataset.best='m'+m.n; b.setAttribute('aria-hidden','true'); card.append(b);
-  card.dataset.game='m'+m.n; ui.modules.append(card);
+  ui.modules.append(card);
+});
+S5.forEach(m=>{
+  const card=btn('card',null,()=>start('s5m'+m.n,card));
+  card.append(elem('strong','','Guidance Model '+m.n),elem('small','','السؤال الخامس · ثلاثة أسئلة'));
+  const b=elem('small','best',''); b.dataset.best='q5_m'+m.n; b.setAttribute('aria-hidden','true'); card.append(b);
+  ui.modules5.append(card);
 });
 paintBest();
 function show(to){view=to;['home','quiz','result'].forEach(p=>ui[p].hidden=p!==to);ui.homeBtn.hidden=to==='home';}
 function toMenu(){clearInterval(timerJob);show('home');jump();focus(lastSource&&lastSource.isConnected?lastSource:ui.all);}
+// near-identical items across models: keep both out of one random set
+const DUP=[[1,4,4,3],[5,2,8,1],[5,1,7,2],[3,5,8,4]];
+const isDup=(a,b)=>DUP.some(p=>(p[0]===a.mi+1&&p[1]===a.qi+1&&p[2]===b.mi+1&&p[3]===b.qi+1)||(p[2]===a.mi+1&&p[3]===a.qi+1&&p[0]===b.mi+1&&p[1]===b.qi+1));
 function buildOrder(which){
-  if(which==='big'){
+  const set=which.startsWith('s5')?S5:DATA, key=which.startsWith('s5')?which.slice(2):which;
+  if(key==='big'){
     const pool=[];
-    DATA.forEach((m,mi)=>m.items.forEach((q,qi)=>pool.push({mi,qi})));
+    set.forEach((m,mi)=>m.items.forEach((q,qi)=>pool.push({mi,qi})));
     for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
     const picked=[];
     for(const it of pool){if(picked.length>=10)break;if(picked.some(p=>isDup(p,it)))continue;picked.push(it);}
     return picked;
   }
-  if(which.startsWith('m')){
-    const mi=Number(which.slice(1))-1;
-    return DATA[mi].items.map((q,qi)=>({mi,qi}));
+  if(key.startsWith('m')){
+    const mi=Number(key.slice(1))-1;
+    return set[mi].items.map((q,qi)=>({mi,qi}));
   }
-  const all=[]; DATA.forEach((m,mi)=>m.items.forEach((q,qi)=>all.push({mi,qi})));
+  const all=[]; set.forEach((m,mi)=>m.items.forEach((q,qi)=>all.push({mi,qi})));
   return all;
 }
 function start(which,source){
   mode=which; if(source)lastSource=source;
-  teams=(which==='teams'); scores=teams?[0,0]:[0];
+  src=which.startsWith('s5')?S5:DATA;
+  teams=(which==='teams'||which==='s5teams');
+  scores=teams?[0,0]:[0];
   correctByModel={}; pos=0; order=buildOrder(which);
   show('quiz'); draw();
 }
@@ -282,47 +371,70 @@ function progress(){
 }
 function stem(text){
   const f=document.createDocumentFragment();
-  text.split(/(\.{3,})/).forEach(p=>{
-    if(/^\.{3,}$/.test(p)){const s=elem('span','blank');s.setAttribute('aria-label','الفراغ');f.append(s);}
-    else if(p)f.append(document.createTextNode(p));
+  text.split(/(\([^)]+\)|\.{3,})/).forEach(p=>{
+    if(!p)return;
+    if(/^\([^)]+\)$/.test(p)){f.append(elem('span','bracket',p));return;}
+    if(/^\.{3,}$/.test(p)){const s=elem('span','blank');s.setAttribute('aria-label','الفراغ');f.append(s);return;}
+    f.append(document.createTextNode(p));
   });
   return f;
 }
 function stopClock(){clearInterval(timerJob);}
-function setClock(){
+function setClock(secs){
   stopClock(); ui.clock.classList.remove('low');
   if(!timer){ui.clock.textContent='من غير وقت';return;}
-  endAt=performance.now()+25000; ui.clock.textContent='25s';
+  endAt=performance.now()+secs*1000; ui.clock.textContent=secs+'s';
   timerJob=setInterval(()=>{
     const left=Math.max(0,Math.ceil((endAt-performance.now())/1000));
     ui.clock.textContent=left+'s'; ui.clock.classList.toggle('low',left<=5);
-    if(!left){stopClock();judge(-1,true);}
+    if(!left){stopClock();if(mode.startsWith('s5'))judgeTyped(false,true,'');else judge(-1,true);}
   },125);
 }
 function draw(){
-  const item=order[pos], m=DATA[item.mi], q=m.items[item.qi];
+  const item=order[pos], m=src[item.mi], q=m.items[item.qi];
+  const typedMode=mode.startsWith('s5');
   locked=false;
   ui.feedback.hidden=true; ui.next.hidden=true;
   ui.round.textContent=`سؤال ${pos+1} / ${order.length}`+(teams?` · دور ${pos%2?'الفريق الأحمر':'الفريق الأزرق'}`:'');
   renderScore(); progress();
   ui.gameLabel.textContent=`GUIDANCE MODEL ${m.n} · سؤال ${item.qi+1} من ${m.items.length}`;
-  ui.gameTitle.textContent=mode==='big'?'التحدي الكبير':(mode==='teams'?'تحدي الفريقين':mode==='all'?'كل النماذج':'النموذج '+m.n);
+  ui.gameTitle.textContent=typedMode?(mode==='s5teams'?'تحدي الفريقين':mode==='s5all'?'التكملة كلها':'النموذج '+m.n):(mode==='big'?'التحدي الكبير':(mode==='teams'?'تحدي الفريقين':mode==='all'?'كل النماذج':'النموذج '+m.n));
   ui.promptText.replaceChildren(stem(q.q));
-  ui.choices.replaceChildren(...q.o.map((opt,i)=>{
-    const b=btn('choice',null,()=>judge(i,false));
-    b.append(elem('span','lt',LET[i]),elem('span','tx',opt));
-    b.dataset.i=i; return b;
-  }));
-  setClock();
-  focus(ui.promptText);
+  ui.choices.hidden=typedMode; ui.typed.hidden=!typedMode;
+  if(typedMode){
+    ui.choices.replaceChildren();
+    ui.ansInput.value=''; ui.ansInput.disabled=false; ui.checkBtn.disabled=false;
+    ui.hintline.textContent='اضغط Enter أو «تحقق» بعد ما تكتب.'; ui.hintline.classList.remove('warn');
+  }else{
+    ui.choices.replaceChildren(...q.o.map((opt,i)=>{
+      const b=btn('choice',null,()=>judge(i,false));
+      b.append(elem('span','lt',LET[i]),elem('span','tx',opt));
+      b.dataset.i=i; return b;
+    }));
+  }
+  setClock(typedMode?40:25);
+  if(typedMode)focus(ui.ansInput); else focus(ui.promptText);
+}
+function paintExplain(q){
+  const ex=elem('p',''); ex.dir='rtl';
+  q.ar.split(/(\[[^\]]+\])/).forEach(part=>{
+    if(/^\[[^\]]+\]$/.test(part)){const b=document.createElement('bdi');b.textContent=part.slice(1,-1);ex.append(b);}
+    else if(part)ex.append(document.createTextNode(part));
+  });
+  ui.explain.replaceChildren(...ex.childNodes);
+}
+function afterJudge(){
+  ui.checkBtn.disabled=true;
+  ui.next.hidden=false;
+  ui.next.textContent=(pos===order.length-1)?'شوف النتيجة':'السؤال اللي بعده';
+  renderScore(); progress(); focus(ui.next);
 }
 function judge(i,timeout){
   if(locked)return;
   locked=true; stopClock();
-  const item=order[pos], m=DATA[item.mi], q=m.items[item.qi];
+  const item=order[pos], m=src[item.mi], q=m.items[item.qi];
   const ok=(i===q.a);
-  const btns=[...ui.choices.children];
-  btns.forEach((b,n)=>{
+  [...ui.choices.children].forEach((b,n)=>{
     b.disabled=true;
     if(n===q.a)b.classList.add('good');
     if(n===i&&!ok)b.classList.add('bad');
@@ -331,20 +443,38 @@ function judge(i,timeout){
   correctByModel[m.n][1]++;
   if(ok){correctByModel[m.n][0]++; scores[teams?(pos%2):0]+=10;}
   beep(ok);
-  ui.feedback.hidden=false; ui.feedback.classList.toggle('miss',!ok);
   const right=(()=>{const b=document.createElement('bdi');b.dir='ltr';b.textContent=LET[q.a]+') '+q.o[q.a];return b;})();
+  ui.feedback.hidden=false; ui.feedback.classList.toggle('miss',!ok);
   ui.verdict.replaceChildren(...[(ok?'صح ✔  ':timeout?'الوقت خلص ⏱  ':'مش دقيقة ✘  ')+'الإجابة الصح ',right].map(x=>typeof x==='string'?document.createTextNode(x):x));
-  const ex=elem('p',''); ex.dir='rtl';
-  // explanation with [word] isolation for correct bidi rendering
-  q.ar.split(/(\[[^\]]+\])/).forEach(part=>{
-    if(/^\[[^\]]+\]$/.test(part)){const b=document.createElement('bdi');b.textContent=part.slice(1,-1);ex.append(b);}
-    else if(part)ex.append(document.createTextNode(part));
-  });
-  ui.explain.replaceChildren(...ex.childNodes);
-  ui.next.hidden=false;
-  ui.next.textContent=(pos===order.length-1)?'شوف النتيجة':'السؤال اللي بعده';
-  renderScore(); progress();
-  focus(ui.next);
+  paintExplain(q); afterJudge();
+}
+function checkTyped(){
+  if(locked)return;
+  const item=order[pos], q=src[item.mi].items[item.qi];
+  const val=ui.ansInput.value.trim();
+  if(!val){ui.hintline.textContent='اكتب الإجابة الأول.';ui.hintline.classList.add('warn');focus(ui.ansInput);return;}
+  judgeTyped(q.a.some(x=>norm(x)===norm(val)),false,val);
+}
+function judgeTyped(ok,timeout,typed){
+  if(locked)return;
+  locked=true; stopClock();
+  const item=order[pos], m=src[item.mi], q=m.items[item.qi];
+  ui.ansInput.disabled=true;
+  correctByModel[m.n]=correctByModel[m.n]||[0,0];
+  correctByModel[m.n][1]++;
+  if(ok){correctByModel[m.n][0]++; scores[teams?(pos%2):0]+=10;}
+  beep(ok);
+  ui.feedback.hidden=false; ui.feedback.classList.toggle('miss',!ok);
+  const nodes=[document.createTextNode(ok?'صح ✔  ':timeout?'الوقت خلص ⏱  ':'مش صح ✘  ')];
+  if(!ok&&!timeout&&typed){
+    nodes.push(document.createTextNode('إجابتك: '));
+    const t=document.createElement('bdi'); t.dir='ltr'; t.textContent=typed; nodes.push(t);
+    nodes.push(document.createTextNode('   ·   '));
+  }
+  nodes.push(document.createTextNode('الإجابة الصح: '));
+  const b=document.createElement('bdi'); b.dir='ltr'; b.textContent=q.a[0]; nodes.push(b);
+  ui.verdict.replaceChildren(...nodes);
+  paintExplain(q); afterJudge();
 }
 function finish(){
   clearInterval(timerJob);
@@ -357,7 +487,7 @@ function finish(){
   ui.stars.textContent=starText(st);
   ui.stars.setAttribute('aria-label',st+' من 3 نجوم');
   ui.resultLine.textContent=teams?`الفريق الأزرق ${scores[0]} · الفريق الأحمر ${scores[1]} · ${right} إجابة صح من ${total}`:`${right} إجابة صح من ${total} · ${scores[0]} نقطة · النسبة ${pct} في المية`;
-  ui.roundResults.replaceChildren(...DATA.filter(m=>correctByModel[m.n]).map(m=>{
+  ui.roundResults.replaceChildren(...src.filter(m=>correctByModel[m.n]).map(m=>{
     const [r,t]=correctByModel[m.n]; const d=elem('div',''); d.append(elem('span','','Model '+m.n),elem('span','',r+' من '+t)); return d;
   }));
   jump(); focus(ui.resultTitle);
@@ -366,14 +496,22 @@ function nextQ(){ if(pos===order.length-1){finish();return;} pos++; draw(); jump
 ui.all.addEventListener('click',e=>start('all',e.currentTarget));
 ui.teams.addEventListener('click',e=>start('teams',e.currentTarget));
 ui.big.addEventListener('click',e=>start('big',e.currentTarget));
+ui.s5all.addEventListener('click',e=>start('s5all',e.currentTarget));
+ui.s5teams.addEventListener('click',e=>start('s5teams',e.currentTarget));
 ui.next.addEventListener('click',nextQ);
+ui.checkBtn.addEventListener('click',checkTyped);
+ui.ansInput.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(locked)nextQ();else checkTyped();}});
 ui.replay.addEventListener('click',()=>start(mode,ui.replay));
 ui.menuAgain.addEventListener('click',toMenu);
 ui.homeBtn.addEventListener('click',toMenu);
-ui.timerBtn.addEventListener('click',()=>{timer=!timer;ui.timerBtn.setAttribute('aria-pressed',String(timer));ui.timerBtn.textContent=timer?'المؤقت شغال':'المؤقت مقفول';if(view==='quiz'&&!locked)setClock();});
+ui.timerBtn.addEventListener('click',()=>{timer=!timer;ui.timerBtn.setAttribute('aria-pressed',String(timer));ui.timerBtn.textContent=timer?'المؤقت شغال':'المؤقت مقفول';if(view==='quiz'&&!locked)setClock(mode.startsWith('s5')?40:25);});
 ui.soundBtn.addEventListener('click',()=>{sound=!sound;ui.soundBtn.setAttribute('aria-pressed',String(sound));ui.soundBtn.textContent=sound?'الصوت شغال':'الصوت مقفول';if(sound)beep(true);});
 document.addEventListener('keydown',e=>{
   if(view!=='quiz')return;
+  if(mode.startsWith('s5')){
+    if(e.key==='Enter'){e.preventDefault();if(locked)nextQ();else checkTyped();}
+    return;
+  }
   if(e.key>='1'&&e.key<='4'){const n=Number(e.key)-1;if(!locked&&n<ui.choices.children.length){e.preventDefault();judge(n,false);}return;}
   if(/^[a-dA-D]$/.test(e.key)){const n=LET.indexOf(e.key.toLowerCase());if(!locked&&n<ui.choices.children.length){e.preventDefault();judge(n,false);}return;}
   if(e.key==='Enter'&&locked){e.preventDefault();nextQ();}
