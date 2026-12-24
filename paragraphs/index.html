@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0F7A78">
+<title>بنك البراجرافات — Prep 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --teal:#0F7A78; --teal-d:#0B5F5D; --teal-l:#E7F4F3;
+  --gold:#D9A63C; --gold-d:#B5811F; --gold-l:#FBF1DC;
+  --cream:#FBF6EC; --ink:#0E1F1E; --ink-2:#3A4F4D; --muted:#7A8C8A;
+  --line:#DCE7E5; --ok:#1E8E5A; --ok-l:#E6F6ED; --bad:#C0392B; --bad-l:#FBEAE8;
+  --radius:18px; --shadow:0 6px 18px rgba(14,31,30,.08);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Cairo',system-ui,'Segoe UI',Tahoma,sans-serif;
+  background:var(--cream); color:var(--ink); line-height:1.6;
+  min-height:100vh; padding-bottom:env(safe-area-inset-bottom);
+}
+.en{font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;direction:ltr;unicode-bidi:isolate;text-align:left}
+.wrap{max-width:760px;margin:0 auto;padding:14px 14px 40px}
+button{font-family:inherit;font-size:16px;cursor:pointer;border:0;background:none;color:inherit}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;
+  min-height:48px;padding:10px 20px;border-radius:14px;font-weight:700;font-size:17px;
+  background:var(--teal);color:#fff;box-shadow:0 4px 12px rgba(15,122,120,.25);
+  transition:transform .08s ease, filter .15s ease;
+}
+.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(180deg,#E3B455,#D9A63C);color:#3A2A05;box-shadow:0 4px 12px rgba(217,166,60,.32)}
+.btn.ghost{background:#fff;color:var(--teal);border:2px solid var(--teal-l);box-shadow:none}
+.btn.sm{min-height:40px;padding:6px 14px;font-size:15px;border-radius:12px}
+.btn[disabled]{opacity:.5;pointer-events:none}
+.card{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:16px}
+
+/* header */
+.top{
+  position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;
+  padding:10px 14px calc(10px + env(safe-area-inset-top)) 14px;
+  display:flex;align-items:center;gap:10px;box-shadow:0 2px 10px rgba(0,0,0,.12)
+}
+.top .brand{font-weight:900;font-size:19px;line-height:1.2}
+.top .sub{font-size:11.5px;color:#BFE3E0;letter-spacing:.3px;margin-top:1px}
+.top .spacer{flex:1}
+.pill{
+  display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.16);
+  border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700;white-space:nowrap
+}
+.pill.gold{background:rgba(217,166,60,.22);color:#FFE9B8}
+.iconbtn{
+  width:42px;height:42px;border-radius:12px;background:rgba(255,255,255,.14);
+  display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff
+}
+
+/* hero */
+.hero{background:linear-gradient(180deg,var(--teal) 0%,#12827F 100%);color:#fff;padding:22px 14px 26px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;inset:auto -40px -70px -40px;height:150px;background:radial-gradient(ellipse at 50% 0%,rgba(217,166,60,.35),transparent 70%)}
+.hero h1{margin:0;font-size:26px;font-weight:900}
+.hero p{margin:6px 0 0;color:#D8EFED;font-size:14.5px}
+.hero .stats{display:flex;gap:10px;margin-top:16px;position:relative;z-index:1}
+.stat{flex:1;background:rgba(255,255,255,.13);border-radius:14px;padding:10px 12px;text-align:center}
+.stat b{display:block;font-size:22px;line-height:1.1}
+.stat span{font-size:12px;color:#D8EFED}
+
+/* paragraph cards */
+.grid{display:grid;gap:12px;margin-top:16px}
+.pcard{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);padding:14px 14px 12px;display:block;width:100%;text-align:right;position:relative;overflow:hidden;transition:transform .1s}
+.pcard:active{transform:scale(.99)}
+.pcard .n{position:absolute;top:0;left:0;width:44px;height:44px;background:var(--teal-l);border-radius:0 0 14px 0;display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--teal);font-size:16px}
+.pcard h3{margin:0 0 2px;font-size:18px;font-weight:800;padding-left:44px}
+.pcard .tt{font-size:12.5px;color:var(--muted);margin-bottom:10px;padding-left:44px}
+.badges{display:flex;gap:6px;flex-wrap:wrap}
+.badge{display:inline-flex;align-items:center;gap:4px;background:#F4F8F7;border:1px solid var(--line);border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--ink-2)}
+.badge b{color:var(--gold-d);font-weight:800}
+.badge.done{background:var(--gold-l);border-color:#EFD9A8}
+.bar{height:8px;background:#E7EFEE;border-radius:99px;margin-top:11px;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--teal),#31A8A4);border-radius:99px;transition:width .35s}
+
+/* paragraph view */
+.ptitle{display:flex;align-items:center;gap:10px;margin:6px 0 12px}
+.ptitle h2{margin:0;font-size:20px;font-weight:900}
+.tabs{display:flex;gap:6px;background:#fff;border-radius:16px;padding:6px;box-shadow:var(--shadow);position:sticky;top:64px;z-index:10}
+.tabs button{flex:1;padding:9px 4px;border-radius:12px;font-size:14px;font-weight:700;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:2px}
+.tabs button i{font-style:normal;display:flex;align-items:center;justify-content:center;height:22px}
+.ic{vertical-align:-3px}
+.tabs button.on{background:var(--teal);color:#fff}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 4px}
+.chip{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:5px 11px;font-size:12.5px;color:var(--ink-2)}
+.chip.on{background:var(--teal-l);border-color:#B7DEDB;color:var(--teal-d);font-weight:700}
+.lbl{font-size:12.5px;font-weight:700;color:var(--muted);margin:14px 0 8px}
+
+/* read mode */
+.sent{background:#fff;border-radius:16px;padding:12px 14px;margin-bottom:10px;box-shadow:0 3px 10px rgba(14,31,30,.05);border-right:5px solid var(--teal)}
+.sent:nth-child(even){border-right-color:var(--gold)}
+.sent .en{font-size:16.5px;font-weight:600;line-height:1.45;color:var(--ink)}
+.sent .num{display:inline-flex;width:22px;height:22px;border-radius:50%;background:var(--teal-l);color:var(--teal-d);font-size:12px;font-weight:800;align-items:center;justify-content:center;margin-inline-end:6px;vertical-align:1px}
+.sent .ar{font-size:15.5px;color:var(--ink-2);margin-top:7px;border-top:1px dashed var(--line);padding-top:7px}
+.hidden-ar .ar{display:none}
+.lk{color:var(--gold-d);font-weight:800;border-bottom:2px solid var(--gold);padding-bottom:1px}
+
+/* order mode */
+.slotbox{background:#fff;border-radius:16px;padding:10px;box-shadow:var(--shadow);min-height:76px;display:flex;flex-direction:column;gap:7px;margin-bottom:12px}
+.slotbox .empty{color:var(--muted);font-size:13.5px;text-align:center;padding:16px 6px}
+.slot{display:flex;gap:9px;align-items:flex-start;background:var(--teal-l);border-radius:11px;padding:8px 10px;font-size:15px;text-align:left}
+.slot .k{flex:0 0 22px;height:22px;border-radius:50%;background:var(--teal);color:#fff;font-size:12px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.slot.ok{background:var(--ok-l);border:1.5px solid #B9E3C9}
+.slot.ok .k{background:var(--ok)}
+.slot.no{background:var(--bad-l);border:1.5px solid #F0C4BF}
+.slot.no .k{background:var(--bad)}
+.pool{display:flex;flex-direction:column;gap:8px}
+.pool .item{background:#fff;border:1.5px solid var(--line);border-radius:13px;padding:11px 13px;font-size:15px;text-align:left;box-shadow:0 2px 6px rgba(14,31,30,.04);transition:opacity .15s}
+.pool .item:active{background:var(--teal-l)}
+.pool .item.used{opacity:.35;pointer-events:none}
+
+/* fill mode */
+.qbox{background:#fff;border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.qtext{font-size:17px;line-height:1.6;text-align:left}
+.blank{display:inline-block;min-width:92px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold-d);font-weight:800;padding:0 2px}
+.blank.filled{border-bottom-color:var(--teal);color:var(--teal-d);min-width:0}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.opt{background:#fff;border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-size:15.5px;font-weight:700;direction:ltr;color:var(--ink-2)}
+.opt.ok{background:var(--ok-l);border-color:var(--ok);color:var(--ok)}
+.opt.no{background:var(--bad-l);border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+.fb{margin-top:14px;border-radius:12px;padding:11px 13px;font-size:14.5px}
+.fb.ok{background:var(--ok-l);color:#146B44}
+.fb.no{background:var(--bad-l);color:#8E2A1F}
+.fb .alt{font-weight:800;direction:ltr;display:inline-block}
+.progressline{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.progressline .bar{flex:1;margin:0}
+
+/* write mode */
+.timer{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border-radius:16px;padding:12px 14px;box-shadow:var(--shadow);margin-bottom:12px}
+.clock{font-size:26px;font-weight:900;letter-spacing:1px;font-variant-numeric:tabular-nums;color:var(--teal-d);direction:ltr;unicode-bidi:isolate}
+.clock.low{color:var(--bad)}
+.wc{font-size:13.5px;color:var(--muted)}
+.wc b{color:var(--teal-d);font-size:16px}
+textarea{
+  width:100%;min-height:280px;border-radius:16px;border:2px solid var(--line);padding:14px;
+  font-family:system-ui,'Segoe UI',Roboto,Arial,sans-serif;font-size:16px;line-height:1.6;direction:ltr;text-align:left;
+  resize:vertical;background:#fff;color:var(--ink);outline:none
+}
+textarea:focus{border-color:var(--teal)}
+.rowbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+
+/* misc */
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:22px;z-index:99;
+  background:#0E1F1E;color:#fff;padding:12px 20px;border-radius:14px;font-size:15px;font-weight:700;
+  opacity:0;transition:all .25s;pointer-events:none;max-width:88vw;text-align:center
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.gold{background:linear-gradient(180deg,#E3B455,#D9A63C);color:#3A2A05}
+.stars{color:var(--gold)}
+.foot{text-align:center;color:var(--muted);font-size:12px;margin-top:26px}
+.foot b{color:var(--teal);font-size:13px}
+.center{text-align:center}
+.namewrap{max-width:420px;margin:12vh auto 0}
+.namewrap h1{font-size:26px;margin:0 0 6px}
+.namewrap p{color:var(--muted);font-size:14.5px;margin:0 0 22px}
+input[type=text]{width:100%;min-height:52px;border-radius:14px;border:2px solid var(--line);padding:12px 16px;font-family:inherit;font-size:18px;background:#fff;outline:none}
+input[type=text]:focus{border-color:var(--teal)}
+.mt10{margin-top:10px}.mt16{margin-top:16px}
+@media(min-width:640px){
+  .grid{grid-template-columns:1fr 1fr}
+  .hero h1{font-size:30px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ data ============ */
+const DATA = [{"title":"وقت الشاشة","topics":["Your screen time habits and goals","Balancing Screen Time","Screen time habits","Screen times and your daily activities","How to Balance the Time You Spend on Screens"],"words":109,"sents":[{"en":["Screens are a big part of my life, and I use my phone daily to study, chat, and watch videos."],"ar":"الشاشات جزء كبير من حياتي، وأستخدم هاتفي يوميًا للدراسة والدردشة ومشاهدة الفيديوهات."},{"en":[["However",["However","Nevertheless","On the other hand"]],", too much screen time can harm our eyes, our sleep, and our health."],"ar":"غير أنّ وقت الشاشة الطويل قد يُضرّ بعيوننا ونومنا وصحتنا."},{"en":[["So",["So","That's why","Therefore"]]," my goal is to reduce my screen time to two hours a day."],"ar":"لذلك هدفي هو تقليل وقت الشاشة إلى ساعتين في اليوم."},{"en":[["To do this",["To do this","To achieve this","To make this happen"]],", I turn off notifications while I study and take a break every half hour."],"ar":"ولتحقيق ذلك، أُغلق الإشعارات أثناء الدراسة، وآخذ استراحة كل نصف ساعة."},{"en":["I also avoid using my phone before bedtime, because good sleep helps me focus at school."],"ar":"كما أتجنّب استخدام هاتفي قبل النوم، لأن النوم الجيد يساعدني على التركيز في المدرسة."},{"en":[["Instead of",["Instead of","Rather than"]]," scrolling for hours, I read books, play football, and help my family."],"ar":"وبدلًا من التمرير على الشاشة لساعات، أقرأ الكتب، وألعب كرة القدم، وأساعد أسرتي."},{"en":[["In short",["In short","In conclusion","To sum up"]],", balancing screen time with healthy activities keeps our bodies and minds strong."],"ar":"وخلاصة القول، فإن الموازنة بين وقت الشاشة والأنشطة الصحية تُبقي أجسامنا وعقولنا قوية."}]},{"title":"الرياضة","topics":["The importance of sports","Your favorite sport"],"words":104,"sents":[{"en":["Sports are an important part of my life, and my favourite one is football."],"ar":"الرياضة جزء مهم من حياتي، ورياضتي المفضلة هي كرة القدم."},{"en":["I play it with my friends at the club every Friday, and I also enjoy watching big matches on TV."],"ar":"ألعبها مع أصدقائي في النادي كل يوم جمعة، وأستمتع أيضًا بمشاهدة المباريات الكبيرة على التلفاز."},{"en":["Playing sports keeps our bodies strong and healthy, and it protects us from many diseases."],"ar":"ممارسة الرياضة تُبقي أجسامنا قوية وصحية، وتحمينا من كثير من الأمراض."},{"en":[["Moreover",["Moreover","In addition","Besides","What is more","Furthermore"]],", it teaches us teamwork, discipline, and respect for others."],"ar":"علاوة على ذلك، فهي تعلّمنا العمل الجماعي والانضباط واحترام الآخرين."},{"en":[["When",["When","If","Whenever"]]," we win or lose a match, we learn how to be polite and patient."],"ar":"وعندما نفوز أو نخسر مباراة، نتعلّم كيف نكون مؤدبين وصابرين."},{"en":["After a long week of studying, football also reduces my stress and makes me happy."],"ar":"وبعد أسبوع طويل من الدراسة، تقلّل كرة القدم توتّري وتجعلني سعيدًا."},{"en":[["Therefore",["Therefore","So","That's why","For this reason"]],", everyone should practise a sport regularly to stay fit and enjoy a better life."],"ar":"لذلك ينبغي لكل شخص أن يمارس رياضة بانتظام ليبقى لائقًا بدنيًا وينعم بحياة أفضل."}]},{"title":"الروتين اليومي","topics":["How do you spend your time every day?"],"words":106,"sents":[{"en":["I try to organize my time every day, because time is very precious."],"ar":"أحاول تنظيم وقتي كل يوم، لأن الوقت ثمين جدًا."},{"en":["I wake up early, have a healthy breakfast with my family, and go to school."],"ar":"أستيقظ مبكرًا، وأتناول فطورًا صحيًا مع أسرتي، وأذهب إلى المدرسة."},{"en":["At school, I listen carefully to my teachers and take part in different activities."],"ar":"في المدرسة، أستمع إلى معلّمي باهتمام وأشارك في أنشطة مختلفة."},{"en":[["After school",["After school","When school ends","After school ends"]],", I have lunch and rest for a short time."],"ar":"بعد المدرسة، أتناول الغداء وأستريح قليلًا."},{"en":[["In the afternoon",["In the afternoon","During the afternoon"]],", I do my homework, revise my lessons, and practise sports or read a useful book."],"ar":"وفي فترة ما بعد الظهر، أؤدي واجباتي وأراجع دروسي، وأمارس الرياضة أو أقرأ كتابًا مفيدًا."},{"en":[["In the evening",["In the evening","During the evening"]],", I sit with my family and talk about our day ",["instead of",["instead of","Rather than"]]," wasting hours on screens."],"ar":"وفي المساء، أجلس مع أسرتي ونتحدث عن يومنا بدلًا من إضاعة ساعات أمام الشاشات."},{"en":[["Before",["Before"]]," I go to bed, I prepare my school bag and plan for the next day."],"ar":"وقبل أن أنام، أجهّز حقيبة مدرستي وأخطّط لليوم التالي."}]},{"title":"مكان تحلم بزيارته","topics":["A place you dream to visit"],"words":108,"sents":[{"en":["A place I have always dreamed of visiting is Aswan, one of the most beautiful cities in Egypt."],"ar":"المكان الذي حلمت دائمًا بزيارته هو أسوان، إحدى أجمل مدن مصر."},{"en":["It is famous for its warm weather, its peaceful atmosphere, and the wonderful scenery of the Nile."],"ar":"فهي تشتهر بطقسها الدافئ وجوّها الهادئ ومناظر النيل الرائعة."},{"en":["I would love to visit the High Dam, Philae Temple, and the Nubian Village with its colourful houses."],"ar":"أودّ أن أزور السد العالي ومعبد فيلة والقرية النوبية ببيوتها الملوّنة."},{"en":["I also hope to take a relaxing boat ride on a felucca at sunset."],"ar":"وآمل أيضًا أن أركب فلوكة هادئة عند غروب الشمس."},{"en":[["Moreover",["Moreover","In addition","Besides","What is more","Furthermore"]],", I want to learn more about the history of ancient Egypt there."],"ar":"علاوة على ذلك، أريد أن أتعلّم المزيد عن تاريخ مصر القديمة هناك."},{"en":[["Such",["Such"]]," a trip would allow me to enjoy nature and make wonderful memories with my family."],"ar":"ومثل هذه الرحلة ستتيح لي الاستمتاع بالطبيعة وصنع ذكريات رائعة مع أسرتي."},{"en":[["In short",["In short","In conclusion","To sum up"]],", Aswan is the place I dream of visiting one day."],"ar":"وخلاصة القول، إن أسوان هي المكان الذي أحلم بزيارته يومًا ما."}]},{"title":"العزومة","topics":["A dinner you had been invited to"],"words":103,"sents":[{"en":[["Last Friday",["Last Friday","On Friday last week"]],", my uncle invited my family and me to a special dinner at his house."],"ar":"يوم الجمعة الماضي، تلقّينا دعوة من عمّي إلى عشاء خاص في منزله."},{"en":["We arrived at seven o'clock, and everyone welcomed us warmly."],"ar":"وصلنا في السابعة مساءً، ورحّب بنا الجميع بحرارة."},{"en":["The table was beautifully decorated and full of delicious traditional dishes and homemade desserts."],"ar":"كانت المائدة مزخرفة بشكل جميل ومليئة بأطباق تقليدية لذيذة وحلوى منزلية."},{"en":[["During",["During","Over"]]," dinner, we talked, laughed, and shared happy memories together."],"ar":"وأثناء العشاء، تحدثنا وضحكنا وتبادلنا ذكريات سعيدة معًا."},{"en":[["After",["After","Following"]]," the meal, we sat in the living room, drank tea, and ate tasty cake while soft music was playing."],"ar":"وبعد الطعام، جلسنا في غرفة المعيشة نشرب الشاي ونأكل كعكًا لذيذًا بينما تُعزف موسيقى هادئة."},{"en":["I also took many photos with my cousins to remember that lovely night."],"ar":"كما التقطت صورًا كثيرة مع أبناء عمّي لأتذكّر تلك الليلة الجميلة."},{"en":[["In short",["In short","In conclusion","To sum up"]],", it was an unforgettable evening full of warmth and family love, and I felt grateful for the invitation."],"ar":"وخلاصة القول، كانت أمسية لا تُنسى مليئة بالدفء والحب العائلي، وشعرت بالامتنان لهذه الدعوة."}]},{"title":"التواصل","topics":["Good Communication Is the Key to Strong Relationships"],"words":105,"sents":[{"en":["Good communication is the key to strong relationships between people."],"ar":"التواصل الجيد هو مفتاح العلاقات القوية بين الناس."},{"en":["It helps us express our feelings clearly, share our ideas openly, and understand each other much better."],"ar":"فهو يساعدنا على التعبير عن مشاعرنا بوضوح، ومشاركة أفكارنا بصراحة، وفهم بعضنا بعضًا بشكل أفضل."},{"en":[["When",["When","If","Whenever"]]," we listen to others carefully, we show real respect and care for them."],"ar":"وعندما نستمع إلى الآخرين باهتمام، فإننا نُظهر لهم احترامًا وتقديرًا حقيقيًا."},{"en":[["Moreover",["Moreover","In addition","Besides","What is more","Furthermore"]],", good communication helps us solve problems quickly and avoid misunderstandings that can hurt a friendship."],"ar":"علاوة على ذلك، يساعدنا التواصل الجيد على حلّ المشكلات بسرعة وتجنّب سوء الفهم الذي قد يضرّ بالصداقة."},{"en":["In families, it builds trust between parents and children, and among friends it encourages support and loyalty."],"ar":"فهو يبني الثقة داخل الأسرة بين الآباء والأبناء، ويشجّع بين الأصدقاء على الدعم والوفاء."},{"en":["At school and at work, it makes teamwork much easier and more successful."],"ar":"وفي المدرسة والعمل، يجعل العمل الجماعي أسهل بكثير وأكثر نجاحًا."},{"en":[["Therefore",["Therefore","So","That's why","For this reason"]],", we should speak politely, listen patiently, and respect different opinions, because good communication brings people closer together."],"ar":"لذلك ينبغي لنا أن نتحدث بأدب، ونستمع بصبر، ونحترم الآراء المختلفة، لأن التواصل الجيد يقرّب الناس من بعضهم."}]},{"title":"قصة قرأتها","topics":["A Nice Story You Have Read Recently"],"words":104,"sents":[{"en":["I have recently read a nice story about a girl called Sara."],"ar":"قرأت مؤخرًا قصة جميلة عن فتاة تُدعى سارة."},{"en":["Sara loved using social media every day to watch videos and chat with her friends."],"ar":"كانت سارة تحب استخدام وسائل التواصل الاجتماعي كل يوم لمشاهدة الفيديوهات والدردشة مع صديقاتها."},{"en":[["One day",["One day"]],", she spent many hours on her phone and forgot to do her homework."],"ar":"وفي أحد الأيام، أمضت ساعات طويلة على هاتفها ونسيت أداء واجباتها المدرسية."},{"en":["She also stopped playing with her family, so her mother talked to her kindly."],"ar":"كما توقفت عن اللعب مع أسرتها، فتحدثت معها والدتها بلطف."},{"en":["Her mother explained that social media is useful, but we should use it wisely."],"ar":"وأخبرتها والدتها أن وسائل التواصل الاجتماعي مفيدة، لكن يجب استخدامها بحكمة."},{"en":[["After that",["After that","Afterwards","Later","Then"]],", Sara spent less time online and started reading books and playing sports."],"ar":"وبعد ذلك، قلّلت سارة من وقتها على الإنترنت وبدأت تقرأ الكتب وتمارس الرياضة."},{"en":[["In short",["In short","In conclusion","To sum up"]],", the story taught me that social media is good only when we use it in a balanced way."],"ar":"وخلاصة القول، علّمتني القصة أن وسائل التواصل الاجتماعي جيدة فقط عندما نستخدمها بطريقة متوازنة."}]}];
+
+/* ============ storage ============ */
+const LS = 'pb_prep3_v1';
+let DB = loadDB();
+function loadDB(){
+  try{ const o = JSON.parse(localStorage.getItem(LS)); if(o && o.students) return o; }catch(e){}
+  return {students:{}, cur:null};
+}
+function saveDB(){ try{ localStorage.setItem(LS, JSON.stringify(DB)); }catch(e){} }
+function stu(){ return DB.cur ? DB.students[DB.cur] : null; }
+function ensureStu(name){
+  name = (name||'').trim().slice(0,30);
+  if(!name) return null;
+  if(!DB.students[name]) DB.students[name] = {name:name, stars:{}, drafts:{}, read:{}};
+  DB.cur = name; saveDB(); return DB.students[name];
+}
+function best(p, mode){ const s = stu(); return (s && s.stars[p] && s.stars[p][mode]) || 0; }
+function award(p, mode, n){
+  const s = stu(); if(!s) return 0;
+  s.stars[p] = s.stars[p] || {};
+  const cur = s.stars[p][mode] || 0;
+  if(n > cur){ s.stars[p][mode] = n; saveDB(); return n - cur; }
+  return 0;
+}
+function totalStars(){
+  const s = stu(); if(!s) return 0;
+  let t = 0;
+  for(const k in s.stars) for(const m in s.stars[k]) t += s.stars[k][m];
+  return t;
+}
+function paraStars(p){
+  const s = stu(); if(!s || !s.stars[p]) return 0;
+  let t = 0; for(const m in s.stars[p]) t += s.stars[p][m];
+  return t;
+}
+
+
+/* ---------- icons (inline SVG, no emoji fonts needed) ---------- */
+const ICONS = {
+  read:'<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M19 18v3H6.5A2.5 2.5 0 0 1 4 18.5"/>',
+  order:'<path d="M4 7h3.5l9 10H20"/><path d="M4 17h3.5l9-10H20"/><path d="M17.5 4.5 20 7l-2.5 2.5"/><path d="M17.5 14.5 20 17l-2.5 2.5"/>',
+  fill:'<path d="M4 20h4.2L19 9.2 14.8 5 4 15.8z"/><path d="M13.2 6.6 17.4 10.8"/>',
+  write:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3.2 2"/>',
+  user:'<circle cx="12" cy="8" r="3.6"/><path d="M5.2 20c1.4-3.6 3.9-5.2 6.8-5.2s5.4 1.6 6.8 5.2"/>',
+  eye:'<path d="M2.4 12S6 6.2 12 6.2 21.6 12 21.6 12 18 17.8 12 17.8 2.4 12 2.4 12z"/><circle cx="12" cy="12" r="2.7"/>',
+  eyeoff:'<path d="M4 4l16 16"/><path d="M9.9 6.5A10.6 10.6 0 0 1 12 6.2c6 0 9.6 5.8 9.6 5.8a17 17 0 0 1-3.6 4.1"/><path d="M6.4 8.1A17.6 17.6 0 0 0 2.4 12S6 17.8 12 17.8c1 0 2-.2 2.9-.5"/><path d="M9.6 9.9a3 3 0 0 0 4.2 4.2"/>',
+  save:'<path d="M5 4h11l3 3v13H5z"/><path d="M8.5 4v5h7V4"/><path d="M8.5 20v-6h7v6"/>',
+  back:'<path d="M9.5 5.5 16 12l-6.5 6.5"/>',
+  next:'<path d="M14.5 5.5 8 12l6.5 6.5"/>',
+  trophy:'<path d="M8 4h8v4.5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5.2v1.8A3.2 3.2 0 0 0 8.4 10.5"/><path d="M16 5.5h2.8v1.8a3.2 3.2 0 0 1-3.2 3.2"/><path d="M12 12.5V16"/><path d="M8.6 20h6.8l-.7-2.4H9.3z"/>',
+  check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  clock:'<circle cx="12" cy="12" r="8.2"/><path d="M12 7.5V12l3.2 2"/>'
+};
+function ic(name, size){
+  const sz = size || 20;
+  return '<svg class="ic" width="' + sz + '" height="' + sz + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (ICONS[name] || '') + '</svg>';
+}
+
+/* ============ helpers ============ */
+const $ = s => document.querySelector(s);
+const MODES = [
+  {id:'read',  name:'اقرا',  icon:'read',  max:1},
+  {id:'order', name:'رتّب',  icon:'order', max:2},
+  {id:'fill',  name:'كمّل',  icon:'fill',  max:2},
+  {id:'write', name:'اكتب',  icon:'write', max:2}
+];
+const AR_DIGITS = '٠١٢٣٤٥٦٧٨٩';
+function ar(n){ return String(n).replace(/[0-9]/g, d => AR_DIGITS[+d]); }
+function esc(s){ return String(s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function shuffle(a){
+  const x = a.slice();
+  for(let i = x.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; }
+  return x;
+}
+function starRow(n, max){
+  let out = '';
+  for(let i = 0; i < max; i++) out += i < n ? '★' : '☆';
+  return '<span class="stars">' + out + '</span>';
+}
+let toastT;
+function toast(msg, gold){
+  const el = $('#toast');
+  el.textContent = msg;
+  el.className = 'toast show' + (gold ? ' gold' : '');
+  clearTimeout(toastT);
+  toastT = setTimeout(() => { el.className = 'toast'; }, 2400);
+}
+
+/* ============ app state ============ */
+let view = {screen:'home', p:0, mode:'read'};
+let modeState = null;
+
+function go(screen, p, mode){
+  view = {screen:screen, p:(p===undefined?view.p:p), mode:mode||'read'};
+  modeState = null;
+  render();
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+/* ============ render ============ */
+function render(){
+  const app = $('#app');
+  if(!stu()){ app.innerHTML = nameScreen(); return; }
+  if(view.screen === 'home'){ app.innerHTML = homeScreen(); return; }
+  app.innerHTML = paraScreen();
+  if(view.mode === 'order') renderOrder();
+  if(view.mode === 'fill') renderFill();
+  if(view.mode === 'write') initWrite();
+}
+
+function nameScreen(){
+  return `
+  <div class="top">
+    <div><div class="brand">بنك البراجرافات</div><div class="sub">PREP 3 · FIRST TERM</div></div>
+  </div>
+  <div class="wrap">
+    <div class="namewrap">
+      <h1>أهلاً بيك</h1>
+      <p>اكتب اسمك الأول عشان نحفظ نجومك وتقدّمك على الجهاز ده.</p>
+      <input type="text" id="nameIn" placeholder="اسمك" autocomplete="off" enterkeyhint="done">
+      <button class="btn mt16" style="width:100%" onclick="submitName()">يلا نبدأ</button>
+      <div class="foot">Mr Mohamed Elkzaz · مستر محمد القزاز</div>
+    </div>
+  </div>`;
+}
+function submitName(){
+  const v = ($('#nameIn') || {}).value || '';
+  const s = ensureStu(v);
+  if(!s){ toast('اكتب اسمك الأول'); return; }
+  toast('أهلاً يا ' + s.name, true);
+  go('home');
+}
+
+function homeScreen(){
+  const s = stu();
+  const cards = DATA.map((p, i) => {
+    const got = paraStars(i), max = 7;
+    const badges = MODES.map(m => {
+      const b = best(i, m.id);
+      return `<span class="badge ${b ? 'done' : ''}">${ic(m.icon,14)} ${m.name} <b>${b ? '★'.repeat(b) : '—'}</b></span>`;
+    }).join('');
+    return `
+    <button class="pcard" onclick="go('para',${i},'read')">
+      <div class="n">${ar(i + 1)}</div>
+      <h3>${esc(p.title)}</h3>
+      <div class="tt en">${esc(p.topics[0])}${p.topics.length > 1 ? ' · +' + ar(p.topics.length - 1) : ''}</div>
+      <div class="badges">${badges}</div>
+      <div class="bar"><i style="width:${Math.round(got / max * 100)}%"></i></div>
+    </button>`;
+  }).join('');
+  return `
+  <div class="top">
+    <div><div class="brand">بنك البراجرافات</div><div class="sub">PREP 3 · FIRST TERM</div></div>
+    <div class="spacer"></div>
+    <span class="pill gold"><span dir="ltr">★&nbsp;<b>${ar(totalStars())}</b></span></span>
+    <button class="iconbtn" title="تغيير الطالب" onclick="switchStudent()">${ic('user',20)}</button>
+  </div>
+  <div class="hero">
+    <h1>أهلاً يا ${esc(s.name)}</h1>
+    <p>سبعة براجرافات، وأربع ألعاب على كل واحد: اقرا، رتّب، كمّل، اكتب.</p>
+    <div class="stats">
+      <div class="stat"><b>${ar(totalStars())}</b><span>نجومك</span></div>
+      <div class="stat"><b>${ar(DATA.length)}</b><span>براجرافات</span></div>
+      <div class="stat"><b>${ar(49)}</b><span>أقصى نجوم</span></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="grid">${cards}</div>
+    <div class="foot"><b>Mr Mohamed Elkzaz</b><br>مستر محمد القزاز</div>
+  </div>`;
+}
+
+function switchStudent(){
+  const name = prompt('اسم الطالب الجديد؟ (تقدّم كل طالب محفوظ لوحده)', '');
+  if(name === null) return;
+  const s = ensureStu(name);
+  if(!s){ toast('اكتب اسم صحيح'); return; }
+  go('home');
+}
+
+function paraScreen(){
+  const p = DATA[view.p];
+  const tabs = MODES.map(m => `<button class="${view.mode === m.id ? 'on' : ''}" onclick="go('para',${view.p},'${m.id}')"><i>${ic(m.icon,20)}</i>${m.name}</button>`).join('');
+  let body = '';
+  if(view.mode === 'read') body = readBody(p);
+  if(view.mode === 'order') body = '<div id="orderBody"></div>';
+  if(view.mode === 'fill') body = '<div id="fillBody"></div>';
+  if(view.mode === 'write') body = writeBody(p);
+  return `
+  <div class="top">
+    <button class="iconbtn" onclick="go('home')" aria-label="رجوع">${ic('back',22)}</button>
+    <div><div class="brand" style="font-size:16px">${esc(p.title)}</div><div class="sub">براجراف ${ar(view.p + 1)} من ${ar(DATA.length)}</div></div>
+    <div class="spacer"></div>
+    <span class="pill gold">★ ${ar(totalStars())}</span>
+  </div>
+  <div class="wrap">
+    <div class="tabs">${tabs}</div>
+    ${body}
+  </div>`;
+}
+
+/* ---------- mode 1: read ---------- */
+function readBody(p){
+  const chips = p.topics.map(t => `<span class="chip on en">${esc(t)}</span>`).join('');
+  const sents = p.sents.map((s, i) => `
+    <div class="sent">
+      <div class="en">${s.en.map((part, k) => typeof part === 'string' ? esc(part) : '<span class="lk">' + esc(part[0]) + '</span>').join('')}</div>
+      <div class="ar">${esc(s.ar)}</div>
+    </div>`).join('');
+  const done = best(view.p, 'read') > 0;
+  return `
+  <div class="chips">${chips}</div>
+  <div class="rowbtns">
+    <button class="btn ghost sm" id="hideBtn" onclick="toggleAr()">${ic('eyeoff',17)} خفي العربي</button>
+    <button class="btn sm ${done ? 'ghost' : 'gold'}" id="readDone" onclick="finishRead()">${done ? '✓ قريتها' : 'خلصت القراءة'}</button>
+  </div>
+  <div class="lbl">الجمل بالإنجليزي وتحتها العربي — اختبر نفسك بإخفاء الترجمة</div>
+  <div id="readList">${sents}</div>`;
+}
+function toggleAr(){
+  const list = $('#readList'), btn = $('#hideBtn');
+  if(!list) return;
+  const hidden = list.classList.toggle('hidden-ar');
+  btn.innerHTML = hidden ? ic('eye',17) + ' أظهر العربي' : ic('eyeoff',17) + ' خفي العربي';
+}
+function finishRead(){
+  const g = award(view.p, 'read', 1);
+  toast(g ? '+١ نجمة ★' : 'قريتها قبل كده ★', true);
+  render();
+}
+
+/* ---------- mode 2: order ---------- */
+function renderOrder(){
+  const p = DATA[view.p];
+  const n = p.sents.length;
+  if(!modeState || modeState.mode !== 'order' || modeState.p !== view.p){
+    let idx = shuffle(p.sents.map((_, i) => i));
+    if(idx.every((v, i) => v === i)) idx = idx.slice().reverse();
+    modeState = {mode:'order', p:view.p, pool:idx, picked:[], checked:false, tries:0};
+  }
+  const st = modeState;
+  const slots = st.picked.length
+    ? st.picked.map((si, pos) => {
+        let cls = '';
+        if(st.checked) cls = si === pos ? 'ok' : 'no';
+        return `<div class="slot ${cls}"><span class="k">${ar(pos + 1)}</span><span class="en">${esc(plain(p.sents[si].en))}</span></div>`;
+      }).join('')
+    : '<div class="empty">اضغط على الجمل تحت بالترتيب الصح</div>';
+  const pool = st.pool.filter(i => st.picked.indexOf(i) === -1).map(i =>
+    `<button class="item en" onclick="pick(${i})">${esc(plain(p.sents[i].en))}</button>`).join('');
+  const all = st.picked.length === n;
+  const perfect = st.checked && st.picked.every((si, pos) => si === pos);
+  $('#orderBody').innerHTML = `
+    <div class="lbl">رتّب الجمل بالترتيب الصح — ${ar(st.picked.length)} من ${ar(n)}</div>
+    <div class="slotbox">${slots}</div>
+    <div class="rowbtns" style="margin:0 0 14px">
+      <button class="btn ${all ? '' : 'ghost'} sm" ${all ? '' : 'disabled'} onclick="checkOrder()">صحّح</button>
+      <button class="btn ghost sm" onclick="resetOrder()">↺ من الأول</button>
+    </div>
+    <div class="pool">${pool}</div>
+    ${st.checked ? `<div class="fb ${perfect ? 'ok' : 'no'}">${perfect
+        ? '✓ ترتيبك صح كله. برافو!'
+        : '✗ فيه جمل في مكان غلط. شوف الترتيب الصح: ' + p.sents.map((s, i) => ar(i + 1)).join(' · ')}</div>` : ''}
+    ${st.checked && !perfect ? `<button class="btn sm mt10" onclick="resetOrder()">جرّب تاني</button>` : ''}
+  `;
+}
+function plain(en){ return en.map(x => typeof x === 'string' ? x : x[0]).join(''); }
+function pick(i){
+  const st = modeState; if(!st || st.checked) return;
+  st.picked.push(i); renderOrder();
+}
+function resetOrder(){
+  modeState = null; renderOrder();
+}
+function checkOrder(){
+  const st = modeState; if(!st) return;
+  st.checked = true; st.tries++;
+  const perfect = st.picked.every((si, pos) => si === pos);
+  if(perfect){
+    const g = award(view.p, 'order', st.tries === 1 ? 2 : 1);
+    if(g) toast('+ ' + ar(g) + ' نجمة ★', true);
+  }
+  renderOrder();
+}
+
+/* ---------- mode 3: fill ---------- */
+function fillItems(p){
+  const out = [];
+  p.sents.forEach((s, si) => {
+    s.en.forEach((part, k) => {
+      if(typeof part !== 'string'){
+        out.push({si:si, k:k, answer:part[0], ok:part[1] || [part[0]]});
+      }
+    });
+  });
+  return out;
+}
+function renderFill(){
+  const p = DATA[view.p];
+  const items = fillItems(p);
+  if(!modeState || modeState.mode !== 'fill' || modeState.p !== view.p){
+    modeState = {mode:'fill', p:view.p, i:0, wrong:0, done:0, picked:null};
+  }
+  const st = modeState;
+  if(st.i >= items.length){
+    $('#fillBody').innerHTML = `<div class="qbox center">
+      <div style="color:var(--gold-d)">${st.wrong === 0 ? ic('trophy',52) : ic('check',52)}</div>
+      <h3 style="margin:6px 0 4px">خلصت الفراغات</h3>
+      <p style="color:var(--muted);margin:0 0 14px">${ar(items.length)} فراغ · غلطت ${ar(st.wrong)} مرة</p>
+      <button class="btn" onclick="restartFill()">جرّب تاني</button>
+      <button class="btn ghost mt10" onclick="go('home')">الرئيسية</button>
+    </div>`;
+    return;
+  }
+  const it = items[st.i];
+  const s = p.sents[it.si];
+  const text = s.en.map((part, k) => {
+    if(typeof part === 'string') return esc(part);
+    if(k === it.k) return st.picked ? '<span class="blank filled">' + esc(st.picked) + '</span>' : '<span class="blank">______</span>';
+    return '<span class="lk">' + esc(part[0]) + '</span>';
+  }).join('');
+  const opts = st.opts || (st.opts = shuffle(optsFor(it)));
+  const answered = !!st.picked;
+  const isRight = answered && it.ok.some(a => a.toLowerCase() === st.picked.toLowerCase());
+  $('#fillBody').innerHTML = `
+    <div class="progressline">
+      <div class="bar"><i style="width:${Math.round(st.i / items.length * 100)}%"></i></div>
+      <span style="font-size:13px;color:var(--muted);white-space:nowrap">${ar(st.i + 1)} من ${ar(items.length)}</span>
+    </div>
+    <div class="qbox">
+      <div class="qtext" dir="ltr">${text}</div>
+      <div class="opts">${opts.map((o, oi) => {
+        let cls = '';
+        if(answered){
+          if(o.toLowerCase() === st.picked.toLowerCase()) cls = isRight ? 'ok' : 'no';
+          else if(it.ok.some(a => a.toLowerCase() === o.toLowerCase())) cls = 'ok';
+        }
+        return `<button class="opt ${cls}" data-oi="${oi}" onclick="chooseOptIdx(${oi})">${esc(o)}</button>`;
+      }).join('')}</div>
+      ${answered ? `<div class="fb ${isRight ? 'ok' : 'no'}">${isRight
+          ? '✓ صح! ' + (it.ok.length > 1 ? 'وفيه إجابات تانية بتنفع: ' : '')
+          : '✗ الإجابة الصح: <span class="alt">' + esc(it.ok[0]) + '</span>' + (it.ok.length > 1 ? ' — وينفع كمان: ' : '')}
+          ${it.ok.length > 1 ? it.ok.slice(1).map(a => '<span class="alt">' + esc(a) + '</span>').join(' · ') : ''}</div>
+        <div class="ar" style="margin-top:10px;font-size:14.5px;color:var(--muted)">${esc(s.ar)}</div>
+        <button class="btn mt16" style="width:100%" onclick="nextFill()">${st.i + 1 < items.length ? 'التالي ' + ic('next',16) : 'خلصت ✓'}</button>` : ''}
+    </div>`;
+}
+const POOL = ['However','Moreover','Therefore','In short','Instead of','So','When','After','During','Before','Such','One day','After that','To do this','In addition','For example','Because of','Although','As a result','Finally','First','Then','In conclusion','To sum up','Besides','On the other hand'];
+function optsFor(it){
+  const ok = it.ok.map(a => a.toLowerCase());
+  const alts = shuffle(it.ok.slice(1)).slice(0, 1);          // offer one other correct link too
+  const others = POOL.filter(w => ok.indexOf(w.toLowerCase()) === -1);
+  const picked = shuffle(others).slice(0, 3 - alts.length);
+  return shuffle([it.ok[0]].concat(alts, picked));
+}
+function chooseOptIdx(oi){
+  const st = modeState; if(!st || st.picked) return;
+  const val = st.opts[oi];
+  const p = DATA[view.p], it = fillItems(p)[st.i];
+  st.picked = val;
+  const right = it.ok.some(a => a.toLowerCase() === val.toLowerCase());
+  if(right){ st.done++; } else { st.wrong++; }
+  renderFill();
+}
+function nextFill(){
+  const st = modeState; if(!st) return;
+  const items = fillItems(DATA[view.p]);
+  if(st.i + 1 >= items.length){
+    const stars = st.wrong === 0 ? 2 : 1;
+    const g = award(view.p, 'fill', stars);
+    if(g) toast('+ ' + ar(g) + ' نجمة ⭐', true);
+  }
+  st.i++; st.picked = null; st.opts = null;
+  renderFill();
+}
+function restartFill(){ modeState = null; renderFill(); }
+
+/* ---------- mode 4: write ---------- */
+function writeBody(p){
+  const target = p.words;
+  return `
+  <div class="timer">
+    <div><div class="clock" id="clock">١٥:٠٠</div><div class="wc" id="wc">٠ / ${ar(target)} كلمة</div></div>
+    <button class="btn sm" id="startBtn" onclick="startTimer()">ابدأ</button>
+  </div>
+  <div class="lbl">اكتب البراجراف من ذاكرتك في ١٥ دقيقة — الهدف حوالي ${ar(target)} كلمة</div>
+  <textarea id="ta" placeholder="Start writing here..." spellcheck="false"></textarea>
+  <div class="rowbtns">
+    <button class="btn gold sm" onclick="saveDraft()">${ic('save',17)} احفظ نسختي</button>
+    <button class="btn ghost sm" onclick="clearDraft()">مسح</button>
+    <button class="btn ghost sm" onclick="go('para',${view.p},'read')">${ic('read',17)} شوف البراجراف</button>
+  </div>
+  <div class="lbl" id="savedAt"></div>`;
+}
+let timerId = null, timeLeft = 900, timerOn = false;
+function initWrite(){
+  const s = stu(), p = DATA[view.p];
+  const ta = $('#ta');
+  if(!ta) return;
+  ta.value = (s.drafts && s.drafts[view.p]) || '';
+  updateWC();
+  timeLeft = 900; timerOn = false; clearInterval(timerId);
+  paintClock();
+  ta.addEventListener('input', () => {
+    updateWC();
+    clearTimeout(ta._t);
+    ta._t = setTimeout(() => { const st = stu(); st.drafts[view.p] = ta.value; saveDB(); }, 600);
+  });
+  if(s.saved && s.saved[view.p]) $('#savedAt').textContent = 'آخر حفظ: ' + s.saved[view.p];
+}
+function words(t){ const m = t.trim().match(/[A-Za-z'’\-]+/g); return m ? m.length : 0; }
+function updateWC(){
+  const ta = $('#ta'), wc = $('#wc');
+  if(!ta || !wc) return;
+  const n = words(ta.value), target = DATA[view.p].words;
+  wc.innerHTML = '<b>' + ar(n) + '</b> من ' + ar(target) + ' كلمة';
+}
+function paintClock(){
+  const c = $('#clock'); if(!c) return;
+  const m = Math.floor(timeLeft / 60), s = timeLeft % 60;
+  c.textContent = ar(String(m).padStart(2, '0')) + ':' + ar(String(s).padStart(2, '0'));
+  c.className = 'clock' + (timeLeft <= 60 ? ' low' : '');
+}
+function startTimer(){
+  if(timerOn){ timerOn = false; clearInterval(timerId); $('#startBtn').textContent = 'كمّل'; return; }
+  timerOn = true; $('#startBtn').textContent = 'وقف';
+  timerId = setInterval(() => {
+    timeLeft--;
+    paintClock();
+    if(timeLeft <= 0){
+      clearInterval(timerId); timerOn = false;
+      $('#startBtn').textContent = 'ابدأ';
+      toast('الوقت خلص');
+    }
+  }, 1000);
+}
+function saveDraft(){
+  const s = stu(), ta = $('#ta'); if(!s || !ta) return;
+  s.drafts[view.p] = ta.value;
+  s.saved = s.saved || {};
+  s.saved[view.p] = new Date().toLocaleString('ar-EG',{dateStyle:'short',timeStyle:'short'});
+  const n = words(ta.value), target = DATA[view.p].words;
+  let stars = 0;
+  if(n >= target * 0.8) stars = 2; else if(n >= target * 0.5) stars = 1;
+  saveDB();
+  const g = stars ? award(view.p, 'write', stars) : 0;
+  $('#savedAt').textContent = 'آخر حفظ: ' + s.saved[view.p];
+  if(stars) toast('اتحفظ ✓ ' + (g ? '+' + ar(g) + ' نجمة ★' : ''), true);
+  else toast('اتحفظ ✓ — جرّب تكتب أكتر شوية');
+}
+function clearDraft(){
+  const ta = $('#ta'); if(!ta) return;
+  if(!confirm('تمسح الكتابة؟')) return;
+  ta.value = ''; updateWC();
+  const s = stu(); s.drafts[view.p] = ''; saveDB();
+}
+
+/* ============ boot ============ */
+document.addEventListener('keydown', e => {
+  if(e.key === 'Enter' && $('#nameIn')) submitName();
+});
+render();
+</script>
+</body>
+</html>
