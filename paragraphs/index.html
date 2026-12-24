@@ -560,10 +560,10 @@ function writeBody(p){
   const target = p.words;
   return `
   <div class="timer">
-    <div><div class="clock" id="clock">١٥:٠٠</div><div class="wc" id="wc">٠ / ${ar(target)} كلمة</div></div>
+    <div><div class="clock" id="clock">١٠:٠٠</div><div class="wc" id="wc">٠ / ${ar(target)} كلمة</div></div>
     <button class="btn sm" id="startBtn" onclick="startTimer()">ابدأ</button>
   </div>
-  <div class="lbl">اكتب البراجراف من ذاكرتك في ١٥ دقيقة — الهدف حوالي ${ar(target)} كلمة</div>
+  <div class="lbl">اكتب البراجراف من ذاكرتك في ١٠ دقائق — الهدف حوالي ${ar(target)} كلمة</div>
   <textarea id="ta" placeholder="Start writing here..." spellcheck="false"></textarea>
   <div class="rowbtns">
     <button class="btn gold sm" onclick="saveDraft()">${ic('save',17)} احفظ نسختي</button>
@@ -572,14 +572,14 @@ function writeBody(p){
   </div>
   <div class="lbl" id="savedAt"></div>`;
 }
-let timerId = null, timeLeft = 900, timerOn = false;
+let timerId = null, timeLeft = 600, timerOn = false;
 function initWrite(){
   const s = stu(), p = DATA[view.p];
   const ta = $('#ta');
   if(!ta) return;
   ta.value = (s.drafts && s.drafts[view.p]) || '';
   updateWC();
-  timeLeft = 900; timerOn = false; clearInterval(timerId);
+  timeLeft = 600; timerOn = false; clearInterval(timerId);
   paintClock();
   ta.addEventListener('input', () => {
     updateWC();
