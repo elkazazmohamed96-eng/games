@@ -349,7 +349,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       </div>
       <div class="vbox noprint">
         <div class="vwrap">
-          <video id="lessonVideo" controls playsinline preload="none" poster="poster.jpg" src="verb-to-be.mp4" width="720" height="1280"></video>
+          <video id="lessonVideo" playsinline preload="none" poster="poster.jpg" src="verb-to-be.mp4" width="720" height="1280"></video>
           <button class="vplay" id="vPlay" type="button" aria-label="شغّل الفيديو"><i></i></button>
         </div>
         <div class="vcap">فيديو الشرح · <b>٧٢ ثانية</b> — دوس على ▶ عشان يشتغل</div>
@@ -1497,6 +1497,7 @@ $("pgPdf").onclick=downloadSelected;
   function show(){b.hidden=false;}
   b.addEventListener("click",function(e){
     e.preventDefault();
+    v.controls=true;
     hide();
     var r=v.play();
     if(r&&r.catch)r.catch(function(){show();});
