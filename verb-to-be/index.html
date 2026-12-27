@@ -181,7 +181,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   </div>
   <div class="card">
     <h3 style="margin-top:0">الرحلة</h3>
-    <div class="small">الشرح الأول، وبعده ٥ محطات تدريب: اختيار من متعدد ← كمّل الفراغ ← صح ولا غلط ← رتّب الكلمات ← صحّح الجملة، وفي الآخر الشهادة. نجومك وتقدمك محفوظين على الجهاز، لو قفلت وفتحت تاني هتكمل من مكانك.</div>
+    <div class="small">الشرح الأول، وبعده خمس محطات تدريب: اختيار من متعدد ← كمّل الفراغ ← صح ولا غلط ← رتّب الكلمات ← صحّح الجملة، وفي الآخر الشهادة. نجومك وتقدمك محفوظين على الجهاز، لو قفلت وفتحت تاني هتكمل من مكانك.</div>
   </div>
 </section>
 
@@ -456,7 +456,7 @@ function correct(){var n=0;for(var k in ST.res){if(ST.res[k]===1)n++;}return n;}
 function starsTotal(){var s=correct();LEVELS.forEach(function(L){var all=Q.filter(function(q){return q.l===L.id});var ok=all.every(function(q){return ST.res[Q.indexOf(q)]===1;});if(ok&&all.length)s+=2;});return s;}
 function refreshBar(){
   var a=answered(),p=Math.round(a*100/TOTAL),s=starsTotal();
-  $("starNum").textContent=ar(s);
+  $("starNum").textContent=s?ar(s):"";
   $("barFill").style.width=p+"%";
   $("barPct").textContent=ar(p)+"%";
   $("barTxt").textContent=a?("خلصت "+ar(a)+" من "+ar(TOTAL)+" سؤال"):"لسه ما بدأناش";
