@@ -1,0 +1,1622 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F7A78">
+<title>Present Perfect · قاعدة ١٧ | مستر محمد القزاز</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+:root{
+ --teal:#0F7A78; --teal-d:#0A5C5A; --teal-l:#E6F2F1;
+ --gold:#D9A63C; --gold-l:#FBF1DC;
+ --cream:#FBF6EC; --ink:#17282B; --muted:#5C6F72;
+ --ok:#1E8E5A; --ok-l:#E4F5EC; --bad:#C0503A; --bad-l:#FBE9E4;
+ --line:#DCE6E4; --r:18px;
+}
+html,body{margin:0;padding:0}
+body{
+ font-family:-apple-system,BlinkMacSystemFont,"SF Arabic","Segoe UI",Tahoma,"Noto Kufi Arabic",Arial,sans-serif;
+ background:var(--cream); color:var(--ink); font-size:17px; line-height:1.75;
+ -webkit-text-size-adjust:100%;
+ padding-bottom:calc(96px + env(safe-area-inset-bottom));
+}
+.en{direction:ltr;unicode-bidi:isolate;display:inline;font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+b,strong{font-weight:700}
+/* ---------- top bar ---------- */
+.topbar{position:sticky;top:0;z-index:20;background:var(--teal);color:#fff;
+ padding:10px 14px calc(10px + env(safe-area-inset-top));box-shadow:0 2px 10px rgba(15,122,120,.25)}
+.topbar .row{display:flex;align-items:center;gap:10px}
+.brand{font-size:14px;font-weight:700;opacity:.95;white-space:nowrap}
+.spacer{flex:1}
+.stars{display:flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);
+ border-radius:999px;padding:3px 10px;font-size:15px;font-weight:700}
+.bar{height:8px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
+.bar>i{display:block;height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .35s ease}
+.pct{font-size:13px;font-weight:600;opacity:.95;margin-top:4px;display:flex;justify-content:space-between}
+/* ---------- shells ---------- */
+.wrap{max-width:640px;margin:0 auto;padding:14px}
+.screen{display:none}
+.screen.on{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:14px;
+ box-shadow:0 2px 8px rgba(23,40,43,.05)}
+h1{font-size:24px;line-height:1.4;margin:6px 0 4px}
+h2{font-size:20px;margin:0 0 8px}
+h3{font-size:17px;margin:14px 0 6px;color:var(--teal-d)}
+p{margin:0 0 10px}
+.lead{color:var(--muted);font-size:16px}
+.small{font-size:14px;color:var(--muted)}
+/* ---------- guide ---------- */
+.guideRow{display:flex;align-items:flex-end;gap:10px;margin-bottom:6px}
+.guideRow img{height:150px;width:auto;flex:0 0 auto;filter:drop-shadow(0 6px 10px rgba(0,0,0,.10))}
+.bubble{background:var(--teal-l);border:1px solid #CFE4E2;border-radius:16px;
+ padding:10px 13px;font-size:16px;flex:1;border-bottom-right-radius:4px}
+.bubble.gold{background:var(--gold-l);border-color:#EFDDB6}
+/* ---------- highlight of keywords ---------- */
+.hl{background:var(--gold-l);border-bottom:2px solid var(--gold);padding:0 3px;border-radius:4px;font-weight:700}
+.hl-t{background:var(--teal-l);border-bottom:2px solid var(--teal);padding:0 3px;border-radius:4px;font-weight:700}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 4px}
+.chip{background:var(--gold-l);border:1px solid #EFDDB6;color:#7A5A12;border-radius:999px;
+ padding:4px 11px;font-size:15px;font-weight:700;direction:ltr;unicode-bidi:isolate}
+.chip.t{background:var(--teal-l);border-color:#CFE4E2;color:var(--teal-d)}
+.ex{background:#fff;border:1px solid var(--line);border-radius:12px;padding:9px 12px;margin:0 0 8px}
+.ex-en{direction:ltr;text-align:left;unicode-bidi:isolate;font-size:19px;font-weight:700;line-height:1.5;
+ font-family:-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.ex-ar{color:var(--muted);font-size:15px;margin-top:2px}
+/* ---------- table ---------- */
+table.tbl{width:100%;border-collapse:separate;border-spacing:0 6px;margin:8px 0}
+table.tbl td{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:10px 12px;font-size:16px}
+table.tbl tr td:first-child{border-right:1px solid var(--line);border-radius:0 12px 12px 0}
+table.tbl tr td:last-child{border-left:1px solid var(--line);border-radius:12px 0 0 12px}
+table.tbl .subj{font-weight:800;color:var(--teal-d)}
+table.tbl .verb{font-weight:800;color:#7A5A12;background:var(--gold-l);text-align:center;width:78px}
+/* ---------- buttons ---------- */
+.btn{display:block;width:100%;border:0;border-radius:14px;padding:15px 16px;font-size:18px;font-weight:800;
+ font-family:inherit;background:var(--teal);color:#fff;cursor:pointer;box-shadow:0 3px 0 var(--teal-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--teal-d)}
+.btn.ghost{background:#fff;color:var(--teal-d);border:1.5px solid var(--teal);box-shadow:none}
+.btn.gold{background:var(--gold);color:#4A3405;box-shadow:0 3px 0 #B4872A}
+.btn:disabled{opacity:.55}
+.row2{display:flex;gap:10px}
+.row2>*{flex:1}
+/* ---------- options ---------- */
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:#fff;
+ border:2px solid var(--line);border-radius:14px;padding:13px 14px;font-size:18px;font-family:inherit;
+ color:var(--ink);cursor:pointer;font-weight:600}
+.opt .k{width:26px;height:26px;flex:0 0 26px;border-radius:8px;background:var(--teal-l);color:var(--teal-d);
+ font-size:13px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.opt.sel{border-color:var(--teal);background:var(--teal-l)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}
+.opt.bad{border-color:var(--bad);background:var(--bad-l)}
+.opt.dim{opacity:.55}
+.opt .val{direction:ltr;unicode-bidi:isolate}
+/* ---------- question card ---------- */
+.qmeta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted);margin-bottom:8px}
+.qtext{font-size:20px;font-weight:700;line-height:1.9}
+.qen{direction:ltr;text-align:center;unicode-bidi:isolate}
+.qtext .blank{display:inline-block;min-width:64px;border-bottom:3px solid var(--gold);text-align:center;color:var(--gold)}
+input.ans{width:100%;font-family:inherit;font-size:19px;padding:13px 14px;border-radius:14px;
+ border:2px solid var(--line);background:#fff;color:var(--ink);text-align:center;direction:ltr}
+input.ans:focus{outline:none;border-color:var(--teal)}
+.slots{min-height:60px;border:2px dashed #C9D9D7;border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start;background:#fff}
+.slots.ltr{direction:ltr;justify-content:flex-start}
+.slots .w{background:var(--teal-l);border:1px solid #CFE4E2;border-radius:10px;padding:6px 11px;font-weight:700;font-size:17px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;direction:ltr;justify-content:center}
+.pool .w{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 13px;font-weight:700;
+ font-size:17px;cursor:pointer}
+.pool .w.used{opacity:.35}
+/* ---------- new exercise types ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mbtn{background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 10px;font-family:inherit;
+ font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:center;min-height:48px;line-height:1.4}
+.mbtn.lft{direction:ltr;unicode-bidi:isolate}
+.mbtn.sel{border-color:var(--teal);background:var(--teal-l)}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-l);opacity:.8}
+.mbtn.bad{border-color:var(--bad);background:var(--bad-l)}
+.mnote{font-size:13.5px;color:var(--bad);margin-top:8px;min-height:20px}
+.opts.pics{grid-template-columns:repeat(3,1fr)}
+.opt.pic{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 6px}
+.opt.pic .pe{font-size:44px;line-height:1.1}
+.opt.pic .pc{font-size:12.5px;color:var(--muted);font-weight:600;direction:rtl}
+.lettq{font-size:19px;font-weight:700;direction:ltr;text-align:center;unicode-bidi:isolate;margin:2px 0 6px}
+.lettq .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--gold)}
+/* ---------- lesson video ---------- */
+.vbox{margin:12px 0 6px;text-align:center}
+.vbox video{display:block;margin:0 auto;height:62vh;width:auto;max-width:100%;aspect-ratio:9/16;background:#0b1b1d;border-radius:14px;object-fit:contain}
+.vcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+.vwrap{position:relative;display:inline-block;line-height:0;max-width:100%}
+.vplay{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:74px;height:74px;border:0;border-radius:50%;background:rgba(217,166,60,.96);box-shadow:0 8px 22px rgba(0,0,0,.3);display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0}
+.vplay i{display:block;width:0;height:0;border-left:26px solid #0b1b1d;border-top:16px solid transparent;border-bottom:16px solid transparent;margin-left:7px}
+.vplay:active{transform:translate(-50%,-50%) scale(.94)}
+.vplay[hidden]{display:none}
+.vph{display:flex;align-items:center;gap:12px;border:2px dashed #c3d5d2;background:#F4FAF8;border-radius:14px;padding:12px 14px;text-align:start;margin:14px 0 4px}
+.vph .ico{width:46px;height:46px;flex:0 0 auto;border-radius:50%;background:var(--gold);color:#0b1b1d;display:flex;align-items:center;justify-content:center;font-size:19px}
+.vph b{display:block;color:var(--teal-d);font-size:14.5px}
+.vcap b{color:var(--teal-d)}
+
+/* ---------- search overlay ---------- */
+#sOver{position:fixed;inset:0;background:var(--cream);z-index:98;display:flex;flex-direction:column}
+#sOver .sbar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-top));background:var(--teal);align-items:center}
+#sOver .sbar input{flex:1;border:0;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:16px;color:var(--ink);direction:rtl}
+#sOver .sbar input:focus{outline:2px solid var(--gold)}
+#sOver .sbar button{background:#fff;color:var(--teal-d);border:0;border-radius:10px;padding:10px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#sBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px;max-width:640px;margin:0 auto;width:100%}
+.sres{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+.sres:active{background:var(--teal-l)}
+.sres .st{font-size:12.5px;color:var(--teal-d);font-weight:800;margin-bottom:3px}
+.sres .sx{font-size:15px;line-height:1.65;color:var(--ink)}
+.sres mark{background:var(--gold-l);border-bottom:2px solid var(--gold);border-radius:3px;padding:0 2px}
+.sempty{color:var(--muted);font-size:15px;text-align:center;margin-top:24px;line-height:1.9}
+.skind{display:inline-block;font-size:11px;font-weight:800;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:1px 8px;margin-inline-end:6px}
+.skind.q{background:var(--gold-l);color:#7A5A12}
+/* ---------- feedback ---------- */
+.fb{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(105%);transition:transform .25s ease;
+ background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(23,40,43,.14);
+ padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.fb.on{transform:none}
+.fb .inner{max-width:640px;margin:0 auto;display:flex;gap:10px;align-items:flex-start}
+.fb img{width:56px;height:56px;border-radius:50%;flex:0 0 56px;background:var(--teal-l)}
+.fb .txt{flex:1;font-size:16px;line-height:1.7}
+#fbTitle{display:block;font-size:17px;margin-bottom:2px}
+.fb.good{border-top:3px solid var(--ok)} .fb.good b{color:var(--ok)}
+.fb.bad{border-top:3px solid var(--bad)} .fb.bad b{color:var(--bad)}
+.fb .next{margin-top:10px}
+/* ---------- level list ---------- */
+.lvl{display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;
+ padding:12px 14px;margin-bottom:10px;cursor:pointer}
+.lvl .n{width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:var(--teal);color:#fff;
+ display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px}
+.lvl.done .n{background:var(--ok)}
+.lvl .t{flex:1;font-weight:700;font-size:16px}
+.lvl .t small{display:block;font-weight:400;color:var(--muted);font-size:13px}
+.lvl .s{font-size:14px;color:var(--gold);font-weight:800;white-space:nowrap}
+/* ---------- certificate ---------- */
+.cert{background:#fff;border:3px double var(--gold);border-radius:16px;padding:20px 16px;text-align:center}
+.cert .duo{width:78%;max-width:300px;margin:0 auto 6px;display:block}
+.cert h2{color:var(--teal-d);font-size:22px;margin:6px 0}
+.cert .nm{font-size:24px;font-weight:800;color:var(--gold);margin:10px 0 2px;word-break:break-word}
+.cert .line{height:2px;background:var(--gold);opacity:.5;width:70%;margin:12px auto}
+.cert .big{font-size:34px;font-weight:800;color:var(--teal);line-height:1.2}
+.cert .sig{margin-top:14px;font-size:15px;font-weight:800;color:var(--teal-d)}
+.cert .sig small{display:block;font-weight:400;color:var(--muted);font-size:12px;direction:ltr}
+/* ---------- footer ---------- */
+footer.site{padding:22px 14px 30px;text-align:center;color:var(--muted);font-size:13px}
+footer.site .nm{font-weight:800;color:var(--teal-d);font-size:15px}
+footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
+/* ---------- print button ---------- */
+.pbtn{display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
+ border-radius:10px;padding:6px 8px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
+.pbtn:active{transform:scale(.97)}
+.topbar .tools{display:flex;gap:8px;margin-top:9px}
+.topbar .tools .pbtn{flex:1;white-space:nowrap}
+
+/* ---------- print preview overlay ---------- */
+#pPrev{position:fixed;inset:0;background:#2b2b2b;z-index:99;display:flex;flex-direction:column}
+#pPrev .pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;
+ background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+#pPrev .pacts{display:flex;gap:8px}
+#pPrev .pbar button{background:#fff;color:var(--teal-d);border:0;border-radius:9px;padding:8px 14px;
+ font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#pScroll{flex:1;overflow:auto;padding:14px 0 34px;-webkit-overflow-scrolling:touch}
+#pPrev #printDoc{position:static!important;left:auto!important;z-index:auto!important;zoom:.44;margin:0 auto}
+#pPrev .ppage{margin:0 auto 14px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+/* ---------- print document (A4) ---------- */
+#printDoc{position:fixed;left:-12000px;top:0;width:210mm;background:#fff;color:#111;direction:rtl;
+ font-family:inherit;z-index:-1}
+.ppage{width:210mm;height:297mm;box-sizing:border-box;padding:12mm 12mm 14mm;position:relative;background:#fff;
+ page-break-after:always;overflow:hidden}
+.ppage:last-child{page-break-after:auto}
+.phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.2mm solid #0F7A78;
+ padding-bottom:2mm;margin-bottom:5mm;font-size:10.5pt;color:#0F7A78;font-weight:800}
+.pcontent{height:252mm;overflow:hidden}
+.pfoot{position:absolute;left:12mm;right:12mm;bottom:6mm;display:flex;justify-content:space-between;
+ font-size:9pt;color:#555;border-top:.3mm solid #bbb;padding-top:2.5mm}
+#printDoc .ptitle{font-size:19pt;font-weight:800;margin:0 0 2mm}
+#printDoc .psub{font-size:10.5pt;color:#444;margin:0 0 3.5mm}
+#printDoc .pcard{border:.35mm solid #999;border-radius:2.5mm;padding:2.2mm 3mm;margin:0 0 2.2mm;break-inside:avoid}
+#printDoc .pcard h2{font-size:13pt;margin:0 0 1.5mm;line-height:1.45}
+#printDoc .pcard h3{font-size:11pt;margin:1.8mm 0 .8mm}
+#printDoc .pcard p{margin:0 0 1mm;font-size:10.5pt;line-height:1.5}
+#printDoc .pcard .small{font-size:10pt;color:#555}
+#printDoc .pcard .ex{margin:0 0 .9mm;padding:0;border:0;background:none;box-shadow:none}
+#printDoc .pcard .ex-en{font-size:11pt;font-weight:700;line-height:1.35}
+#printDoc .pcard .ex-ar{font-size:9.5pt;color:#444;line-height:1.35}
+#printDoc .pcard .chip{display:inline-block;border:.3mm solid #999;border-radius:2mm;padding:0 2.4mm;margin:0 .7mm;font-weight:700;font-size:10pt;line-height:1.5}
+#printDoc table.tbl{width:100%;border-collapse:collapse;margin:2mm 0}
+#printDoc table.tbl td{border:.3mm solid #999;padding:1.4mm;font-size:10pt;background:#fff!important;color:#111!important}
+#printDoc .psect{font-size:13.5pt;font-weight:800;margin:4mm 0 2.5mm;border-bottom:.4mm solid #0F7A78;padding-bottom:1.5mm}
+#printDoc .pq{break-inside:avoid;margin:0 0 3.4mm;font-size:11.5pt}
+#printDoc .pq .n{font-weight:800;color:#0F7A78}
+#printDoc .pq .stem{direction:ltr;text-align:left;font-size:12.5pt;font-weight:700;margin:.5mm 0}
+#printDoc .pq .opts{direction:ltr;text-align:left;font-size:11pt;color:#222;margin:.5mm 0}
+#printDoc .pq .tf{direction:rtl;text-align:right;font-size:11pt;margin:.5mm 0}
+#printDoc .pq .wline{border-bottom:.35mm dashed #888;height:8.5mm;margin-top:2mm}
+#printDoc .pq .wline+.wline{margin-top:1mm}
+#printDoc .pblank{display:inline-block;min-width:20mm;border-bottom:.4mm solid #333}
+#printDoc .pmatch{display:flex;gap:8mm;margin:1mm 0}
+#printDoc .pmatch>div{flex:1;font-size:11pt;line-height:1.9}
+#printDoc .pmatch .pi{direction:ltr;text-align:left;unicode-bidi:isolate}#printDoc .pmatch .bl{display:inline-block;width:10mm;border-bottom:.35mm solid #555;margin-inline-end:2mm}
+#printDoc .pq .pics{display:flex;gap:4mm;font-size:10.5pt;margin:1mm 0}
+#printDoc .pq .pics>div{flex:1;border:.3mm solid #999;border-radius:2mm;padding:1.5mm;text-align:center}
+#printDoc .pq .pics .em{font-size:17pt;line-height:1.25}
+#printDoc .pcert{border:.7mm double #D9A63C;border-radius:3mm;padding:9mm 8mm;text-align:center;margin-top:4mm}
+#printDoc .pcert .t1{font-size:12pt;color:#5C6F72}
+#printDoc .pcert .t2{font-size:19pt;font-weight:800;color:#0F7A78;margin:1.5mm 0 3mm}
+#printDoc .pcert .ln{font-size:10.5pt;color:#444;margin:3mm 0 1.5mm}
+#printDoc .pcert .nml{font-size:15pt;font-weight:800;border-bottom:.4mm solid #333;display:inline-block;min-width:95mm;padding:0 4mm 1mm}
+#printDoc .pcert .row{font-size:11.5pt;margin:4mm 0}
+#printDoc .pcert .sg{margin-top:10mm;font-size:12pt;font-weight:800;color:#0F7A78}
+#printDoc .pcert .sg small{display:block;font-weight:400;color:#555;font-size:9.5pt;direction:ltr}
+#printDoc .khead{background:#FBF1DC;border:.45mm solid #D9A63C;border-radius:2.5mm;padding:3mm 4mm;margin:0 0 4mm;font-size:11.5pt;font-weight:800;color:#7A5A12;line-height:1.6}
+#printDoc .kline{font-size:11.5pt;line-height:2.2;margin:0 0 3mm}
+/* ---------- page picker ---------- */
+#pgSel{position:fixed;inset:0;background:#2b2b2b;z-index:99;display:flex;flex-direction:column}
+#pgSel .pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-top));background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+#pgSel .pacts{display:flex;gap:8px}
+#pgSel .pbar button{background:#fff;color:var(--teal-d);border:0;border-radius:9px;padding:8px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#pgGrid{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:12px 12px 14px;align-content:start}
+.pgc{background:#fff;border:2px solid #cfd8d7;border-radius:12px;padding:8px;display:block;position:relative;cursor:pointer}
+.pgc.on{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-l)}
+.pgc input{position:absolute;top:8px;left:8px;width:22px;height:22px;z-index:2;accent-color:var(--gold)}
+.pgthumb{width:100%;aspect-ratio:210/297;overflow:hidden;position:relative;border:1px solid #e3e9e8;border-radius:6px;background:#fff}
+.pgin{position:absolute;top:0;right:0;transform-origin:top right;pointer-events:none}
+.pglab{font-size:12.5px;color:var(--ink);margin-top:6px;line-height:1.5;font-weight:800}
+.pglab small{display:block;font-weight:400;color:var(--muted);font-size:11px;margin-top:1px}
+.pgcount{text-align:center;font-size:12.5px;color:#fff;opacity:.9;padding:6px 12px 0}
+.pgfoot{display:flex;gap:8px;padding:8px 12px calc(10px + env(safe-area-inset-bottom));background:#1f1f1f}
+.pgfoot button{flex:1;border:0;border-radius:12px;padding:14px 6px;font-family:inherit;font-weight:800;font-size:15px;cursor:pointer}
+#pgPrint{background:#fff;color:var(--teal-d)}
+#pgPdf{background:var(--gold);color:#4A3405}
+.pgfoot button:disabled{opacity:.45}
+@media print{#pgSel{display:none!important}}
+
+#printDoc .kone{display:inline-block;margin-inline-end:5mm;max-width:100%}
+#printDoc .kn{color:#0F7A78;font-weight:800;margin-inline-end:1mm}
+#printDoc.kdoc .psect{margin:2.5mm 0 1mm;font-size:12.5pt;padding-bottom:1mm}
+#printDoc.kdoc .kline{line-height:1.95;margin:0 0 1.5mm;font-size:11pt}
+#printDoc.kdoc .khead{padding:2.4mm 3.5mm;margin:0 0 3mm;font-size:11pt}
+#printDoc.kdoc .ptitle{font-size:17pt;margin:0 0 1.5mm}
+#printDoc.kdoc .psub{margin:0 0 2.5mm}
+#printDoc .pcard[data-cont]{border-bottom-style:dashed}
+#printDoc .ppage{overflow:hidden}
+#printDoc .pcert{margin-bottom:0}
+
+@media print{
+ @page{size:A4;margin:0}
+ body{background:#fff;padding:0}
+ .topbar,.fb,footer.site,.noprint{display:none!important}
+ .cert{border-width:2px}
+ body.pdoc>*{display:none!important}
+ body.pdoc>#printDoc{display:block!important;position:static!important;left:auto!important;width:auto!important;z-index:auto}
+ body.pdoc #printDoc .ppage{box-shadow:none}
+}
+
+#cornerGuide{position:fixed;right:10px;bottom:10px;width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top center;background:#fff;border:2px solid #D9A63C;box-shadow:0 4px 14px rgba(0,0,0,.18);z-index:70;display:none;transition:transform .18s}
+#cornerGuide.pop{transform:scale(1.15)}
+#cornerBubble{position:fixed;right:10px;bottom:72px;max-width:196px;background:#fff;border:1px solid #CFE0DE;border-radius:14px;padding:8px 10px;font-size:13.5px;line-height:1.45;box-shadow:0 6px 18px rgba(0,0,0,.14);z-index:70;display:none;direction:rtl}
+#cornerBubble.on{display:block}
+#cornerBubble.party{background:#FFF7E3;border-color:#D9A63C}
+.certGuide{display:flex;align-items:center;gap:8px;justify-content:center;margin:6px 0 2px;font-size:14px;color:#0F7A78}
+.certGuide img{width:38px;height:38px;border-radius:50%;object-fit:cover;object-position:top center;border:2px solid #D9A63C}
+@media print{#cornerGuide,#cornerBubble{display:none!important}}
+</style>
+<style>#printDoc .tbl td{padding:1.2mm 2mm;font-size:10.5pt}#printDoc .tbl tr{line-height:1.25}#printDoc .pcard h3{margin:1.5mm 0 1mm}</style></head>
+<body>
+
+<div class="topbar">
+  <div class="row">
+    <div class="brand">Present Perfect · قاعدة ١٧</div>
+    <div class="spacer"></div>
+    <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
+  </div>
+  <div class="tools">
+    <button class="pbtn" id="searchBtn" type="button" aria-label="بحث في القاعدة"><span>🔍</span> بحث</button>
+    <button class="pbtn" id="printBtn" type="button" aria-label="طباعة الدرس"><span>🖨</span> طباعة</button>
+    <button class="pbtn" id="keyBtn" type="button" aria-label="مفتاح الإجابة للمدرس"><span>🗝</span> مفتاح الإجابة</button>
+  </div>
+  <div class="bar"><i id="barFill"></i></div>
+  <div class="pct"><span id="barTxt">لسه ما بدأناش</span><span id="barPct" dir="ltr">0%</span></div>
+</div>
+
+<div class="wrap">
+
+<!-- ============ WELCOME ============ -->
+<section id="s-home" class="screen on">
+  <div class="card">
+    <div class="guideRow">
+      <img id="homeGuide" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="friendly" alt="مستر محمد">
+<div class="bubble" id="homeBubble">أهلًا بيك يا بطل! أنا مستر محمد. النهاردة قاعدة واحدة: <b class="en">Present Perfect</b> · المضارع التام. شرح قصير وتدريبات ونجوم وشهادة باسمك.</div>
+    </div>
+    <div class="row2" style="margin-top:6px">
+      <button class="btn ghost" id="stageP" style="font-size:15px;padding:10px">أنا في المرحلة الابتدائية</button>
+      <button class="btn ghost" id="stageM" style="font-size:15px;padding:10px">أنا في المرحلة الإعدادية</button>
+    </div>
+    <h3>اسمك إيه؟</h3>
+    <p class="small">الاسم ده هو اللي هيتكتب في الشهادة في الآخر.</p>
+    <input class="ans" id="nameIn" placeholder="اكتب اسمك هنا" autocomplete="name" style="text-align:start;direction:rtl;font-size:17px">
+    <button class="btn" id="startBtn" style="margin-top:14px">يلا نبدأ</button>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">الرحلة</h3>
+    <div class="small">الشرح الأول، وبعده خمس محطات تدريب، وفي كل محطة أنواع مختلفة: اختيار من متعدد، توصيل، اختيار صورة، سماع، ترتيب حروف، ترتيب كلمات، صح وغلط، وتصحيح جملة. وفي الآخر الشهادة. نجومك وتقدمك محفوظين على الجهاز، لو قفلت وفتحت تاني هتكمل من مكانك.</div>
+  </div>
+</section>
+
+<!-- ============ LESSON ============ -->
+<section id="s-lesson" class="screen">
+  <div class="card" id="lessonCard">
+    <div class="guideRow">
+      <img id="lessonGuide" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="friendly" alt="مستر محمد">
+      <div class="bubble" id="lessonBubble">خلّينا نفهم القاعدة الأول. ٤ كروت صغيرة وبس.</div>
+    </div>
+    <div class="qmeta"><span id="stepTxt">كارت ١ من ٤</span><span>الشرح</span></div>
+
+    <!-- card 1 -->
+    <div class="lcard" data-card="1">
+      <h2>إيه المضارع التام؟</h2>
+      <p>بنستخدمه لحاجة حصلت في الماضي و<b>ليها علاقة بالحاضر</b>، أو لسه أثرها موجود.</p>
+      <table class="tbl">
+        <tr><td class="subj">التكوين</td><td class="verb"><span class="en">have / has + V3</span></td><td><span class="en">I have finished my homework.</span></td></tr>
+      </table>
+      <div class="vbox noprint">
+        <div class="vph"><span class="ico">▶</span><div><b>فيديو الشرح</b><div class="small">المكان ده محجوز · الفيديو هيتحط هنا أول ما يوصلك من مستر محمد.</div></div></div>
+      </div>
+      <p><b class="hl-t">كلمة السر:</b> التصريف التالت (<span class="en">V3</span>) زي <span class="en">played · gone · eaten · written.</span></p>
+    </div>
+
+    <!-- card 2 -->
+    <div class="lcard" data-card="2" hidden>
+      <h2><span class="en">have</span> ولا <span class="en">has</span>؟</h2>
+      <table class="tbl">
+        <tr><td class="subj"><span class="en">has</span></td><td class="verb">he / she / it</td><td><span class="en">She has finished.</span></td></tr>
+        <tr><td class="subj"><span class="en">have</span></td><td class="verb">I / you / we / they</td><td><span class="en">They have finished.</span></td></tr>
+      </table>
+      <div class="ex"><div class="ex-en">He <span class="hl">has</span> eaten lunch.</div><div class="ex-ar">هو اتغدى (وأنا بتكلم دلوقتي).</div></div>
+      <p><b class="hl-t">خد بالك:</b> <span class="en">has</span> للمفرد الغايب بس، والباقي <span class="en">have.</span></p>
+    </div>
+
+    <!-- card 3 -->
+    <div class="lcard" data-card="3" hidden>
+      <h2>النفي والسؤال</h2>
+      <table class="tbl">
+        <tr><td class="subj">النفي</td><td class="verb"><span class="en">have not / has not + V3</span></td><td><span class="en">I have not finished.</span></td></tr>
+        <tr><td class="subj">السؤال</td><td class="verb"><span class="en">Have / Has + فاعل + V3؟</span></td><td><span class="en">Have you finished?</span></td></tr>
+      </table>
+      <div class="ex"><div class="ex-en"><span class="hl">Has</span> she eaten? Yes, she has.</div><div class="ex-ar">هي أكلت؟ أيوه.</div></div>
+      <p><b class="hl-t">كلمة السر:</b> في السؤال <span class="en">have / has</span> بتيجي قبل الفاعل.</p>
+    </div>
+
+    <!-- card 4 -->
+    <div class="lcard" data-card="4" hidden>
+      <h2>الكلمات الدالة</h2>
+      <div class="chips"><span class="chip t">just</span><span class="chip t">already</span><span class="chip t">yet</span><span class="chip t">ever</span><span class="chip t">never</span><span class="chip t">since</span><span class="chip t">for</span></div>
+      <table class="tbl">
+        <tr><td class="subj"><span class="en">just</span></td><td class="verb">لسه حالًا</td><td><span class="en">I have just arrived.</span></td></tr>
+        <tr><td class="subj"><span class="en">already</span></td><td class="verb">خلاص</td><td><span class="en">She has already left.</span></td></tr>
+        <tr><td class="subj"><span class="en">yet</span></td><td class="verb">لسه (في النفي والسؤال)</td><td><span class="en">I have not finished yet.</span></td></tr>
+        <tr><td class="subj"><span class="en">never</span></td><td class="verb">عمره ما</td><td><span class="en">I have never seen it.</span></td></tr>
+        <tr><td class="subj"><span class="en">since / for</span></td><td class="verb">من / لمدة</td><td><span class="en">since 2019 · for two years</span></td></tr>
+      </table>
+      <p><b class="hl-t">خد بالك:</b> <span class="en">since</span> مع بداية الوقت، و<span class="en">for</span> مع المدة.</p>
+    </div>
+
+    <div class="row2" style="margin-top:16px">
+      <button class="btn ghost" id="lessonPrev">رجوع</button>
+      <button class="btn" id="lessonNext">اللي بعده</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ LEVELS ============ -->
+<section id="s-levels" class="screen">
+  <div class="card">
+    <div class="guideRow">
+      <img id="levelsGuide" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="friendly" alt="مستر محمد">
+      <div class="bubble">اختر محطة وابدأ. الترتيب من الأسهل للأصعب، وكل إجابة صح بتاخد نجمة.</div>
+    </div>
+  </div>
+  <div id="lvlList"></div>
+  <div class="card" id="certBtnCard" hidden>
+    <p style="margin:0 0 10px"><b>خلصت المحطات كلها! </b> شهادتك جاهزة.</p>
+    <button class="btn gold" id="goCert">افتح الشهادة</button>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="s-quiz" class="screen">
+  <div class="card">
+    <div class="qmeta"><span id="qLevelName">·</span><span id="qCounter">١ / ١٠</span></div>
+    <div id="qBody"></div>
+    <div id="hintBox" hidden style="margin-top:12px;background:var(--teal-l);border-radius:14px;padding:10px;display:flex;gap:10px;align-items:center">
+      <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="zizo_happy" alt="زيزو" style="width:42px;height:42px;border-radius:50%;flex:0 0 42px">
+      <div style="font-size:15px" id="hintTxt"></div>
+    </div>
+    <button class="btn" id="checkBtn" style="margin-top:14px">اتأكد من إجابتي</button>
+    <button class="btn ghost" id="hintBtn" style="margin-top:8px;font-size:15px;padding:11px">محتاج مساعدة؟ اسأل زيزو</button>
+    <button class="btn ghost" id="backLevels" style="margin-top:8px;font-size:15px;padding:11px">رجوع للمحطات</button>
+  </div>
+</section>
+
+<!-- ============ CERTIFICATE ============ -->
+<section id="s-cert" class="screen">
+  <div class="cert">
+    <div class="certGuide"><img data-img="face_happy" src="" alt=""><span>خلصت الدرس! شوف نجومك تحت</span></div>
+      <img class="duo" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="duo" alt="مستر محمد وزيزو">
+    <div class="small" style="color:#5C6F72">شهادة إتمام</div>
+    <h2>قاعدة <span class="en">Present Perfect</span></h2>
+    <div class="line"></div>
+    <div class="small">تُمنح هذه الشهادة إلى</div>
+    <div class="nm" id="certName">·</div>
+    <div class="line"></div>
+    <p style="margin:6px 0 0">بعد إتمام تدريبات القاعدة بنتيجة</p>
+    <div class="big" id="certScore">٠ من ٠</div>
+    <p style="margin:4px 0 0"><span id="certStars">٠</span> نجمة ⭐ · نسبة الإجابات الصح <span id="certPct" dir="ltr">٠٪</span></p>
+    <p class="small" id="certDate">·</p>
+    <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>
+  </div>
+  <div class="row2 noprint" style="margin-top:14px">
+    <button class="btn ghost" id="certPrint">اطبع الشهادة</button>
+    <button class="btn" id="certAgain">أعيد التدريب</button>
+  </div>
+  <p class="small noprint" style="text-align:center;margin-top:12px">الشهادة دي على شاشة الموبايل. لو عايز نسخة ورق، دوس «اطبع الشهادة» واختار «حفظ كـ PDF».</p>
+</section>
+
+</div><!-- /wrap -->
+
+<div id="pgSel" hidden>
+  <div class="pbar">
+    <span>اختار الصفحات</span>
+    <span class="pacts"><button id="pgAll" type="button">اختار الكل</button><button id="pgClose" type="button">إغلاق</button></span>
+  </div>
+  <div id="pgGrid"></div>
+  <div class="pgcount" id="pgCount">مفيش صفحة مختارة · علّم على اللي عايزه</div>
+  <div class="pgfoot">
+    <button id="pgPrint" type="button" disabled>🖨 اطبع المحدد</button>
+    <button id="pgPdf" type="button" disabled>⬇ نزّل PDF</button>
+  </div>
+</div>
+
+<div id="pPrev" hidden>
+  <div class="pbar">
+    <span id="pTitle">معاينة الطباعة · A4</span>
+    <span class="pacts"><button id="pDo" type="button">اطبع</button><button id="pClose" type="button">إغلاق</button></span>
+  </div>
+  <div id="pScroll"></div>
+</div>
+
+<div id="sOver" hidden>
+  <div class="sbar">
+    <input id="sInput" type="search" placeholder="دوّر على كلمة أو جملة في القاعدة..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="sClose" type="button">إغلاق</button>
+  </div>
+  <div id="sBody"><p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p></div>
+</div>
+
+<footer class="site">
+  <div class="nm">مستر محمد القزاز</div>
+  <div class="en2">Mr Mohamed Elkzaz · English Teacher</div>
+  <div style="margin-top:6px">تطبيق قواعد الإنجليزي · <span class="en">Present Perfect</span> · قاعدة ١٧</div>
+</footer>
+
+<div class="fb" id="fb">
+  <div class="inner">
+    <img id="fbImg" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="face_happy" alt="">
+    <div class="txt"><b id="fbTitle">تمام</b><span id="fbMsg"></span>
+      <button class="btn next" id="fbNext">اللي بعده</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ================= data ================= */
+var LEVELS = [
+{id:1, name:"الأساسيات", sub:"اختيار من متعدد · توصيل · اختيار صورة", n:"١"},
+ {id:2, name:"الفراغات", sub:"كمّل الفراغ · سماع · ترتيب حروف", n:"٢"},
+ {id:3, name:"صح ولا غلط", sub:"احكم على الجملة · توصيل · سماع", n:"٣"},
+ {id:4, name:"ترتيب الكلمات", sub:"رتّب الكلمات · اختيار صورة · ترتيب حروف", n:"٤"},
+ {id:5, name:"التصحيح", sub:"صحّح الجملة · توصيل · سماع", n:"٥"}
+];
+
+var Q = [
+{l:1,t:"mcq",q:'I ___ finished my homework.',opts:['have','has','am'],a:0,
+ why:'<span class="en">I</span> بتاخد <span class="en">have</span>.'},
+{l:1,t:"mcq",q:'She ___ eaten lunch.',opts:['have','has','is'],a:1,
+ why:'<span class="en">She</span> بتاخد <span class="en">has</span>.'},
+{l:1,t:"mcq",q:'They ___ gone home.',opts:['have','has','are'],a:0,
+ why:'<span class="en">They</span> بتاخد <span class="en">have</span>.'},
+{l:1,t:"mcq",q:'He has ___ his keys.',opts:['lose','lost','losing'],a:1,
+ why:'التصريف التالت <span class="en">lost</span>.'},
+{l:1,t:"mcq",q:'We have ___ that film.',opts:['see','saw','seen'],a:2,
+ why:'التصريف التالت <span class="en">seen</span>.'},
+{l:1,t:"mcq",q:'___ you finished?',opts:['Have','Has','Are'],a:0,
+ why:'السؤال بـ <span class="en">Have you</span>.'},
+{l:1,t:"mcq",q:'She ___ not arrived yet.',opts:['have','has','is'],a:1,
+ why:'النفي مع <span class="en">she</span>: <span class="en">has not</span>.'},
+{l:1,t:"mcq",q:'I have ___ arrived.',opts:['just','yet','since'],a:0,
+ why:'<span class="en">just</span> = لسه حالًا.'},
+{l:1,t:"mcq",q:'Have you ___ been to London?',opts:['ever','yet','since'],a:0,
+ why:'<span class="en">ever</span> في السؤال معناها «في يوم».'},
+{l:1,t:"mcq",q:'I have lived here ___ 2019.',opts:['since','for','from'],a:0,
+ why:'<span class="en">since</span> مع بداية الوقت.'},
+{l:1,t:"match",pairs:[["have","I / you / they"],["has","he / she / it"],["V3","التصريف التالت"]],
+ why:'<span class="en">have</span> للجمع و<span class="en">has</span> للمفرد، ومعاهم <span class="en">V3</span>.'},
+{l:1,t:"pic",q:'Which sentence is present perfect?',pics:[{e:"✅📚",c:"I have finished"},{e:"📚",c:"I finish"},{e:"📚⏳",c:"I finished yesterday"}],a:0,
+ why:'<span class="en">have + V3</span> هو المضارع التام.'},
+
+{l:2,t:"fill",q:'I ___ (finish) my homework.',a:['have finished'],
+ why:'<span class="en">I have finished</span>.'},
+{l:2,t:"fill",q:'She ___ (eat) lunch.',a:['has eaten'],
+ why:'<span class="en">She has eaten</span>.'},
+{l:2,t:"fill",q:'They ___ (go) home.',a:['have gone'],
+ why:'<span class="en">They have gone</span>.'},
+{l:2,t:"fill",q:'He ___ (lose) his keys.',a:['has lost'],
+ why:'<span class="en">He has lost</span>.'},
+{l:2,t:"fill",q:'We ___ (see) that film.',a:['have seen'],
+ why:'<span class="en">We have seen</span>.'},
+{l:2,t:"fill",q:'She ___ (not finish) yet.',a:['has not finished'],
+ why:'النفي مع <span class="en">she</span>: <span class="en">has not finished</span>.'},
+{l:2,t:"fill",q:'I have lived here ___ 2019.',a:['since'],
+ why:'<span class="en">since</span> مع بداية الوقت.'},
+{l:2,t:"fill",q:'I have lived here ___ two years.',a:['for'],
+ why:'<span class="en">for</span> مع المدة.'},
+{l:2,t:"listen",say:'I have finished my homework.',opts:['I have finished my homework.','I has finished my homework.','I have finish my homework.'],a:0,
+ why:'<span class="en">have + V3</span>.'},
+{l:2,t:"letters",word:"already",q:'She has ___ left.',ar:'خلاص',
+ why:'الكلمة <span class="en">already</span>.'},
+
+{l:3,t:"tf",q:'She have eaten lunch.',a:false,fix:'She has eaten lunch.',
+ why:'<span class="en">She</span> بتاخد <span class="en">has</span>.'},
+{l:3,t:"tf",q:'I have finished my homework.',a:true,
+ why:'<span class="en">have + V3</span> صح.'},
+{l:3,t:"tf",q:'He has went home.',a:false,fix:'He has gone home.',
+ why:'التصريف التالت لـ <span class="en">go</span> هو <span class="en">gone</span>.'},
+{l:3,t:"tf",q:'Have you seen this film?',a:true,
+ why:'سؤال صحيح بـ <span class="en">Have</span>. صح.'},
+{l:3,t:"tf",q:'I have never eat sushi.',a:false,fix:'I have never eaten sushi.',
+ why:'بعد <span class="en">have</span> بنستخدم <span class="en">V3</span>.'},
+{l:3,t:"tf",q:'They have just arrived.',a:true,
+ why:'<span class="en">just</span> + <span class="en">V3</span>. صح.'},
+{l:3,t:"tf",q:'She has not finished yet.',a:true,
+ why:'النفي بـ <span class="en">has not</span> + <span class="en">yet</span>. صح.'},
+{l:3,t:"tf",q:'We have lived here for 2019.',a:false,fix:'We have lived here since 2019.',
+ why:'<span class="en">since</span> مع السنة مش <span class="en">for</span>.'},
+{l:3,t:"match",pairs:[["just","لسه حالًا"],["yet","لسه (نفي/سؤال)"],["never","عمره ما"]],
+ why:'كلمات دالة على المضارع التام.'},
+{l:3,t:"listen",say:'She has just arrived.',opts:['She has just arrived.','She have just arrived.','She has just arrive.'],a:0,
+ why:'<span class="en">has</span> + <span class="en">V3</span>.'},
+
+{l:4,t:"order",words:['I','have','finished','my homework'],a:'I have finished my homework.',
+ why:'فاعل + <span class="en">have</span> + <span class="en">V3</span>.'},
+{l:4,t:"order",words:['She','has','eaten','lunch'],a:'She has eaten lunch.',
+ why:'<span class="en">has</span> + <span class="en">V3</span>.'},
+{l:4,t:"order",words:['Have','you','finished','yet'],a:'Have you finished yet?',
+ why:'السؤال: <span class="en">Have</span> + فاعل + <span class="en">V3</span>.'},
+{l:4,t:"order",words:['They','have','gone','home'],a:'They have gone home.',
+ why:'<span class="en">have gone</span>.'},
+{l:4,t:"order",words:['He','has','just','arrived'],a:'He has just arrived.',
+ why:'<span class="en">just</span> بين <span class="en">has</span> و<span class="en">V3</span>.'},
+{l:4,t:"order",words:['We','have','seen','that film'],a:'We have seen that film.',
+ why:'<span class="en">have seen</span>.'},
+{l:4,t:"pic",q:'Which picture is "She has eaten"?',pics:[{e:"🍽️✅",c:"هي أكلت خلاص"},{e:"🍽️",c:"هي بتأكل"},{e:"🍽️⏳",c:"هي هتأكل"}],a:0,
+ why:'<span class="en">has eaten</span> = خلصت الأكل.'},
+{l:4,t:"letters",word:"finished",q:'I have ___ my homework.',ar:'خلصت',
+ why:'الكلمة <span class="en">finished</span>.'},
+
+{l:5,t:"fix",q:'She have eaten lunch.',a:['she has eaten lunch'],
+ why:'<span class="en">She</span> → <span class="en">has</span>.'},
+{l:5,t:"fix",q:'He has went home.',a:['he has gone home'],
+ why:'<span class="en">go</span> → <span class="en">gone</span>.'},
+{l:5,t:"fix",q:'I have never eat sushi.',a:['i have never eaten sushi'],
+ why:'<span class="en">eat</span> → <span class="en">eaten</span>.'},
+{l:5,t:"fix",q:'We have lived here for 2019.',a:['we have lived here since 2019'],
+ why:'<span class="en">since</span> مع السنة.'},
+{l:5,t:"fix",q:'Has you finished?',a:['have you finished'],
+ why:'<span class="en">you</span> → <span class="en">Have</span>.'},
+{l:5,t:"fix",q:'They has gone home.',a:['they have gone home'],
+ why:'<span class="en">They</span> → <span class="en">have</span>.'},
+{l:5,t:"match",pairs:[["since","من (بداية)"],["for","لمدة"],["yet","لسه"]],
+ why:'<span class="en">since</span> بداية · <span class="en">for</span> مدة · <span class="en">yet</span> لسه.'},
+{l:5,t:"listen",say:'They have gone home.',opts:['They have gone home.','They has gone home.','They have go home.'],a:0,
+ why:'<span class="en">have gone</span>.'}
+];
+
+/* ================= helpers ================= */
+var AR="٠١٢٣٤٥٦٧٨٩";
+function ar(n){return String(n).replace(/[0-9]/g,function(d){return AR[+d]});}
+function $(id){return document.getElementById(id);}
+function show(id){["s-home","s-lesson","s-levels","s-quiz","s-cert"].forEach(function(s){$(s).classList.toggle("on",s===id);});window.scrollTo(0,0);try{guideShow(id==="s-quiz");}catch(e){}}
+var IMG={friendly:'../assets/guide/friendly.webp',trainer:'../assets/guide/trainer.webp',face_happy:'../assets/guide/face_happy.webp',face_explaining:'../assets/guide/face_explaining.webp',zizo_happy:'../assets/guide/zizo_happy.webp',zizo_full:'../assets/guide/zizo_full.webp',duo:'../assets/guide/duo.webp'};
+var TOTAL=Q.length;
+var PRAISE=["برافو عليك! كده مظبوط ١٠٠٪","إيدك على القمر! إجابة صح","تمام أوي، انت فهمت القاعدة","شاطر! كمّل كده","صح صح، نجمة زيادة ليك","ماشي زي الصاروخ، إجابة صح"];
+var SOFT=["قربت خالص، خلّينا نشوفها مع بعض","معلش، دي حاجة صغيرة وبتتظبط","مش مشكلة، اسمع السبب وهتثبت في دماغك","خد بالك من حاجة واحدة بس وهتبقى صح"];
+var HINTS={1:"بص على الكلمة اللي قبل الفراغ: I ← am، ومفرد ← is، وجمع أو you/we/they ← are.",
+2:"اكتب الكلمة بالإنجليزي بس: am أو is أو are. شوف الفاعل الأول.",
+3:"اقرأ الجملة بصوت واطي، وشوف الفاعل والفعل بيتفقوا ولا لأ.",
+4:"ابدأ بالفاعل (اللي بنتكلم عنه)، وبعده الفعل، وبعده باقي الجملة.",
+5:"غيّر الفعل بس للصح، وخلي باقي الجملة زي ما هي."};
+
+/* ================= state ================= */
+var ST={name:"",stage:"p",res:{},level:0,qi:0};
+try{var raw=localStorage.getItem("vtb_present-perfect");if(raw){var o=JSON.parse(raw);if(o&&typeof o==="object"){ST.name=o.name||"";ST.stage=o.stage||"p";ST.res=o.res||{};}}}catch(e){}
+function save(){try{localStorage.setItem("vtb_present-perfect",JSON.stringify({name:ST.name,stage:ST.stage,res:ST.res}));}catch(e){}}
+function answered(){var n=0;for(var k in ST.res){if(ST.res[k]!==undefined)n++;}return n;}
+function correct(){var n=0;for(var k in ST.res){if(ST.res[k]===1)n++;}return n;}
+function starsTotal(){var s=correct();LEVELS.forEach(function(L){var all=Q.filter(function(q){return q.l===L.id});var ok=all.every(function(q){return ST.res[Q.indexOf(q)]===1;});if(ok&&all.length)s+=2;});return s;}
+function refreshBar(){
+  var a=answered(),p=Math.round(a*100/TOTAL),s=starsTotal();
+  $("starNum").textContent=s?ar(s):"";
+  $("barFill").style.width=p+"%";
+  $("barPct").textContent=ar(p)+"%";
+  $("barTxt").textContent=a?("خلصت "+ar(a)+" من "+ar(TOTAL)+" سؤال"):"لسه ما بدأناش";
+}
+function guideImg(){return ST.stage==="m"?IMG.trainer:IMG.friendly;}
+
+/* ================= welcome ================= */
+function initHome(){
+  $("nameIn").value=ST.name||"";
+  $("homeGuide").src=guideImg();
+  $("homeBubble").innerHTML=(ST.stage==="m"
+    ? "\u0623\u0647\u0644\u064b\u0627 \u0628\u064a\u0643 \u064a\u0627 \u0628\u0637\u0644! \u0623\u0646\u0627 \u0645\u0633\u062a\u0631 \u0645\u062d\u0645\u062f. \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629 \u0642\u0627\u0639\u062f\u0629 \u0648\u0627\u062d\u062f\u0629: <b class=\"en\">Present Perfect</b> \u00b7 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0627\u0644\u062a\u0627\u0645. \u0634\u0631\u062d \u0642\u0635\u064a\u0631 \u0648\u062a\u062f\u0631\u064a\u0628\u0627\u062a \u0648\u0646\u062c\u0648\u0645 \u0648\u0634\u0647\u0627\u062f\u0629 \u0628\u0627\u0633\u0645\u0643."
+    : "\u0623\u0647\u0644\u064b\u0627 \u0628\u064a\u0643 \u064a\u0627 \u0628\u0637\u0644! \u0623\u0646\u0627 \u0645\u0633\u062a\u0631 \u0645\u062d\u0645\u062f. \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629 \u0642\u0627\u0639\u062f\u0629 \u0648\u0627\u062d\u062f\u0629: <b class=\"en\">Present Perfect</b> \u00b7 \u0627\u0644\u0645\u0636\u0627\u0631\u0639 \u0627\u0644\u062a\u0627\u0645. \u0634\u0631\u062d \u0642\u0635\u064a\u0631 \u0648\u062a\u062f\u0631\u064a\u0628\u0627\u062a \u0648\u0646\u062c\u0648\u0645 \u0648\u0634\u0647\u0627\u062f\u0629 \u0628\u0627\u0633\u0645\u0643.");
+  $("stageP").style.borderColor=ST.stage==="p"?"#0F7A78":"#DCE6E4";
+  $("stageM").style.borderColor=ST.stage==="m"?"#0F7A78":"#DCE6E4";
+  $("stageP").style.background=ST.stage==="p"?"#E6F2F1":"#fff";
+  $("stageM").style.background=ST.stage==="m"?"#E6F2F1":"#fff";
+}
+$("stageP").onclick=function(){ST.stage="p";save();initHome();};
+$("stageM").onclick=function(){ST.stage="m";save();initHome();};
+$("startBtn").onclick=function(){
+  ST.name=($("nameIn").value||"").trim();
+  save();
+  $("lessonGuide").src=guideImg();
+  show("s-lesson");step=1;renderLesson();
+};
+
+/* ================= lesson ================= */
+var step=1;
+var BUBBLES=[
+ "خلّينا نفهم القاعدة الأول. ٤ كروت صغيرة وبس.",
+ "شوف الجدول ده كويس: الكلمة اللي قبل الفراغ هي اللي بتقولك تختار إيه.",
+ "دلوقتي النفي والسؤال. قاعدة واحدة صغيرة بتحكم فيهم كلهم.",
+ "الكلمات الدالة هي أهم حاجة في الدرس ده، ركّز فيها."
+];
+function renderLesson(){
+  document.querySelectorAll(".lcard").forEach(function(c){c.hidden=(+c.dataset.card!==step);});
+  $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(4);
+  $("lessonBubble").innerHTML=BUBBLES[step-1];
+  $("lessonPrev").style.display=step===1?"none":"block";
+  $("lessonNext").textContent=step===4?"يلا نتدرب":"اللي بعده";
+  $("lessonGuide").src=guideImg();
+  window.scrollTo(0,0);
+}
+$("lessonPrev").onclick=function(){if(step>1){step--;renderLesson();}};
+$("lessonNext").onclick=function(){if(step<4){step++;renderLesson();}else{renderLevels();show("s-levels");}};
+
+/* ================= levels list ================= */
+function renderLevels(){
+  var h="";
+  LEVELS.forEach(function(L){
+    var qs=Q.filter(function(q){return q.l===L.id});
+    var done=qs.filter(function(q){return ST.res[Q.indexOf(q)]!==undefined}).length;
+    var ok=qs.filter(function(q){return ST.res[Q.indexOf(q)]===1}).length;
+    var full=done===qs.length;
+    h+='<div class="lvl'+(full?" done":"")+'" data-l="'+L.id+'">'
+      +'<div class="n">'+(full?"✓":L.n)+'</div>'
+      +'<div class="t">'+L.name+'<small>'+L.sub+' · '+ar(qs.length)+' أسئلة</small></div>'
+      +'<div class="s">'+(done?ar(ok)+" من "+ar(qs.length):"⭐")+'</div></div>';
+  });
+  $("lvlList").innerHTML=h;
+  document.querySelectorAll(".lvl").forEach(function(el){el.onclick=function(){startLevel(+el.dataset.l);};});
+  $("certBtnCard").hidden=answered()<TOTAL;
+  $("levelsGuide").src=guideImg();
+  refreshBar();
+}
+function startLevel(l){ST.level=l;ST.qi=0;$("hintBox").hidden=true;show("s-quiz");renderQ();}
+
+/* ================= quiz ================= */
+var cur=null,curIdx=0,answeredThis=false,orderSel=[],mErr=0,mDone={};
+function levelQs(l){return Q.filter(function(q){return q.l===l});}
+function renderQ(){
+  answeredThis=false;orderSel=[];mErr=0;mDone={};
+  var qs=levelQs(ST.level);cur=qs[ST.qi];curIdx=Q.indexOf(cur);
+  $("qLevelName").textContent=LEVELS[ST.level-1].name;
+  $("qCounter").textContent=ar(ST.qi+1)+" من "+ar(qs.length);
+  $("hintBox").hidden=true;
+  $("checkBtn").disabled=false;$("checkBtn").textContent="اتأكد من إجابتي";
+  var b="";
+  if(cur.t==="mcq"){
+    b+='<div class="qtext qen">'+cur.q.replace("___",'<span class="blank">……</span>')+'</div><div class="opts">';
+    cur.opts.forEach(function(o,i){b+='<button class="opt" data-i="'+i+'"><span class="k">'+"ABC"[i]+'</span><span class="val">'+o+'</span></button>';});
+    b+='</div>';
+  }else if(cur.t==="fill"){
+    b+='<div class="qtext qen">'+cur.q.replace("___",'<span class="blank">……</span>')+'</div>'
+      +'<p class="small" style="margin:12px 0 6px">اكتب have أو has + التصريف التالت</p>'
+      +'<input class="ans" id="ansIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="have played">';
+  }else if(cur.t==="tf"){
+    b+='<div class="qtext" style="direction:ltr;text-align:center;font-size:22px;margin:6px 0 4px">'+cur.q+'</div>'
+      +'<div class="opts" style="grid-template-columns:1fr 1fr">'
+      +'<button class="opt" data-i="1" style="justify-content:center"><span class="k">✓</span>صح</button>'
+      +'<button class="opt" data-i="0" style="justify-content:center"><span class="k">✕</span>غلط</button></div>';
+  }else if(cur.t==="order"){
+    var idx=cur.words.map(function(w,i){return i});
+    idx.sort(function(a,b){return (curIdx*7+a*13)%5-(curIdx*7+b*13)%5;});
+    b+='<p class="small" style="margin:0 0 8px">رتّب الكلمات: دوس عليها بالترتيب، ولو غلطت دوس على الكلمة في الصندوق ترجع.</p>'
+      +'<div class="slots ltr" id="slots"></div><div class="pool" id="pool">';
+    idx.forEach(function(i){b+='<button class="w" data-w="'+i+'">'+cur.words[i]+'</button>';});
+    b+='</div>';
+  }else if(cur.t==="fix"){
+    b+='<div class="qtext" style="direction:ltr;text-align:center;font-size:21px;margin:4px 0 8px">'+cur.q+'</div>'
+      +'<p class="small" style="margin:0 0 8px">فيها غلطة واحدة في الفعل. اكتب الجملة صح.</p>'
+      +'<input class="ans" id="ansIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="She is ...">';
+  }else if(cur.t==="match"){
+    var rIdx=cur.pairs.map(function(p,i){return i});
+    rIdx.sort(function(a,b){return (curIdx*5+a*7)%7-(curIdx*5+b*7)%7;});
+    b+='<p class="small" style="margin:0 0 8px">وصّل: دوس على الكلمة اللي في اليمين، وبعدها على اللي يكمّلها في الشمال.</p><div class="mgrid" id="mgrid">';
+    cur.pairs.forEach(function(p,i){b+='<button class="mbtn lft" data-side="l" data-i="'+i+'">'+p[0]+'</button>';});
+    rIdx.forEach(function(j){b+='<button class="mbtn" data-side="r" data-i="'+j+'">'+cur.pairs[j][1]+'</button>';});
+    b+='</div><div class="mnote" id="mNote"></div>';
+  }else if(cur.t==="letters"){
+    cur.words=String(cur.word).split("");
+    var lIdx=cur.words.map(function(w,i){return i});
+    lIdx.sort(function(a,b){return (curIdx*11+a*17)%7-(curIdx*11+b*17)%7;});
+    b+='<div class="lettq">'+cur.q.replace("___",'<span class="blank">……</span>')+'</div>'
+      +'<p class="small" style="margin:0 0 8px;text-align:center">رتّب الحروف وطلّع الكلمة اللي معناها: <b>'+cur.ar+'</b></p>'
+      +'<div class="slots ltr" id="slots"></div><div class="pool" id="pool">';
+    lIdx.forEach(function(i){b+='<button class="w" data-w="'+i+'">'+cur.words[i]+'</button>';});
+    b+='</div>';
+  }else if(cur.t==="pic"){
+    b+='<div class="qtext qen">'+cur.q+'</div><p class="small" style="margin:8px 0 0;text-align:center">اختار الصورة اللي الجملة بتتكلم عنها</p><div class="opts pics">';
+    cur.pics.forEach(function(p,i){b+='<button class="opt pic" data-i="'+i+'"><span class="pe">'+p.e+'</span><span class="pc">'+p.c+'</span></button>';});
+    b+='</div>';
+  }else if(cur.t==="listen"){
+    b+='<div style="text-align:center;margin:4px 0 2px"><button class="btn gold" id="playBtn" type="button" style="max-width:240px;margin:0 auto">🔊 اسمع الجملة</button></div>'
+      +'<p class="small" style="text-align:center;margin:8px 0 0">دوس على الزرار واسمع، وبعدين اختار الجملة اللي سمعتها</p><div class="opts">';
+    cur.opts.forEach(function(o,i){b+='<button class="opt" data-i="'+i+'"><span class="k">'+"ABC"[i]+'</span><span class="val">'+o+'</span></button>';});
+    b+='</div>';
+  }
+  $("qBody").innerHTML=b;
+  var sel=null;
+  document.querySelectorAll("#qBody .opt").forEach(function(el){
+    el.onclick=function(){
+      if(answeredThis)return;
+      document.querySelectorAll("#qBody .opt").forEach(function(x){x.classList.remove("sel")});
+      el.classList.add("sel");sel=+el.dataset.i;
+    };
+  });
+  if(cur.t==="order"||cur.t==="letters"){
+    document.querySelectorAll("#pool .w").forEach(function(el){
+      el.onclick=function(){
+        if(answeredThis||el.classList.contains("used"))return;
+        el.classList.add("used");orderSel.push(+el.dataset.w);drawSlots();
+      };
+    });
+  }
+  if(cur.t==="match"){
+    var mSel=-1;
+    document.querySelectorAll("#mgrid .mbtn").forEach(function(el){
+      el.onclick=function(){
+        if(answeredThis||el.classList.contains("ok"))return;
+        if(el.dataset.side==="l"){
+          document.querySelectorAll('#mgrid .mbtn[data-side="l"]').forEach(function(x){if(!x.classList.contains("ok"))x.classList.remove("sel")});
+          el.classList.add("sel");mSel=+el.dataset.i;$("mNote").textContent="";return;
+        }
+        if(mSel<0){$("mNote").textContent="اختار حاجة من الشمال الأول.";return;}
+        var left=document.querySelector('#mgrid .mbtn[data-side="l"][data-i="'+mSel+'"]');
+        if(+el.dataset.i===mSel){
+          left.classList.add("ok");left.classList.remove("sel");el.classList.add("ok");
+          mDone[mSel]=1;mSel=-1;$("mNote").textContent="";
+          if(Object.keys(mDone).length===cur.pairs.length)check();
+        }else{
+          el.classList.add("bad");left.classList.add("bad");mErr++;
+          $("mNote").textContent="مش دي، بص على الكلمة تاني وجرّب.";
+          setTimeout(function(){el.classList.remove("bad");left.classList.remove("bad","sel");},600);
+          mSel=-1;
+        }
+      };
+    });
+  }
+  if(cur.t==="listen"){
+    var pb=$("playBtn");
+    if(pb)pb.onclick=function(){
+      try{
+        if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw 0;
+        window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(cur.say);u.lang="en-US";u.rate=.85;
+        window.speechSynthesis.speak(u);
+      }catch(e){flash("الصوت مش متاح على المتصفح ده، اختار على حسب الجملة اللي تشوفها صح");}
+    };
+  }
+  var inp=$("ansIn");
+  if(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});}
+  window.scrollTo(0,0);
+}
+function drawSlots(){
+  var s=$("slots");s.innerHTML="";
+  orderSel.forEach(function(i,k){
+    var w=document.createElement("button");w.className="w";w.textContent=cur.words[i];
+    w.onclick=function(){
+      if(answeredThis)return;
+      orderSel.splice(k,1);
+      var pb2=document.querySelector('#pool .w[data-w="'+i+'"]');if(pb2)pb2.classList.remove("used");
+      drawSlots();
+    };
+    s.appendChild(w);
+  });
+}
+function norm(s){
+  return String(s).toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ").trim()
+    .replace(/\s*([.!?])$/,"").replace(/\bi'm\b/g,"i am").replace(/\b(he|she|it|that|this|what|who|there)'s\b/g,"$1 is")
+    .replace(/\b(you|we|they)'re\b/g,"$1 are").replace(/\b(are|is|am)n't\b/g,"$1 not").replace(/n't\b/g," not");
+}
+function check(){
+  if(answeredThis)return;
+  var ok=false,given="";
+  if(cur.t==="mcq"||cur.t==="tf"||cur.t==="pic"||cur.t==="listen"){
+    var sel=document.querySelector("#qBody .opt.sel");
+    if(!sel){flash("اختار إجابة الأول");return;}
+    var i=+sel.dataset.i;
+    ok=(cur.t==="tf")?((i===1)===cur.a):(i===cur.a);
+    given=sel.textContent.trim();
+    document.querySelectorAll("#qBody .opt").forEach(function(el){
+      var j=+el.dataset.i;
+      var right=(cur.t==="tf")?((j===1)===cur.a):(j===cur.a);
+      if(right)el.classList.add("ok");else if(j===i)el.classList.add("bad");else el.classList.add("dim");
+    });
+  }else if(cur.t==="fill"||cur.t==="fix"){
+    var v=($("ansIn")||{}).value||"";
+    if(!v.trim()){flash("اكتب إجابتك الأول");return;}
+    ok=cur.a.some(function(x){return norm(x)===norm(v);});
+    given=v.trim();
+    $("ansIn").style.borderColor=ok?"#1E8E5A":"#C0503A";
+    $("ansIn").style.background=ok?"#E4F5EC":"#FBE9E4";
+  }else if(cur.t==="order"||cur.t==="letters"){
+    if(!orderSel.length){flash("رتّب الكلمات الأول");return;}
+    var built=orderSel.map(function(i){return cur.words[i]}).join(cur.t==="letters"?"":" ");
+    ok=(norm(built)===norm(cur.t==="letters"?cur.word:cur.a));
+    given=built;
+  }else if(cur.t==="match"){
+    if(Object.keys(mDone).length<cur.pairs.length){flash("وصّل كل الكلمات الأول");return;}
+    ok=(mErr===0);given="";
+  }
+  answeredThis=true;$("checkBtn").disabled=true;
+  if(ST.res[curIdx]===undefined)ST.res[curIdx]=ok?1:0;
+  save();refreshBar();
+  if(ok)good();else bad(given);
+}
+
+var streak=0;
+var OKLINES=["برافو! كده صح","تمام أوي، كمّل","إيدك على القمر","شاطر، نجمة ليك","صح صح، كمّل كده","ماشي زي الصاروخ"];
+var NOLINES=["قربت خالص","خد بالك من حاجة واحدة","معلش، بص كده تاني","مش مشكلة، اسمها كده","تعالى نشوفها مع بعض"];
+function pickLine(a){return a[Math.floor(Math.random()*a.length)];}
+function guideShow(on){var g=$("cornerGuide");if(!g)return;g.style.display=on?"block":"none";if(on){if(!g.getAttribute("src"))g.src=IMG.face_happy;}else{var b=$("cornerBubble");if(b)b.classList.remove("on");}}
+function guideReact(ok){
+  var g=$("cornerGuide"),b=$("cornerBubble");
+  if(!g||!b)return;
+  if(ok){streak++;}else{streak=0;}
+  g.src=ok?IMG.face_happy:IMG.face_explaining;
+  b.textContent=ok?pickLine(OKLINES):pickLine(NOLINES);
+  b.classList.remove("party");
+  g.classList.add("pop");b.classList.add("on");
+  setTimeout(function(){g.classList.remove("pop");},600);
+  clearTimeout(window._gT);window._gT=setTimeout(function(){b.classList.remove("on");},3400);
+  if(ok&&streak>0&&streak%3===0){
+    b.textContent="ثلاث إجابات صح على التوالي!";
+    b.classList.add("party");
+    clearTimeout(window._gP);window._gP=setTimeout(function(){b.classList.remove("party");},3000);
+  }
+}
+function flash(t){
+  $("fbTitle").textContent=t;$("fbMsg").textContent="";
+  $("fb").className="fb bad";$("fbImg").src=IMG.face_explaining;
+  $("fbNext").textContent="تمام";$("fbNext").onclick=function(){$("fb").classList.remove("on");};
+  $("fb").classList.add("on");
+}
+function good(){
+  $("fbImg").src=IMG.face_happy;
+  $("fbTitle").textContent=PRAISE[Math.floor(Math.random()*PRAISE.length)];
+  $("fbMsg").innerHTML=cur.why;
+  $("fb").className="fb good on";
+  $("fbNext").textContent=(ST.qi+1<levelQs(ST.level).length)?"اللي بعده":"خلصت المحطة";
+  $("fbNext").onclick=nextQ;
+  guideReact(true);
+}
+function bad(given){ guideReact(false);
+  $("fbImg").src=IMG.face_explaining;
+  $("fbTitle").textContent=SOFT[Math.floor(Math.random()*SOFT.length)];
+  var right="";
+  if(cur.t==="mcq")right=cur.opts[cur.a];
+  else if(cur.t==="pic")right=cur.pics[cur.a].e+" "+cur.pics[cur.a].c;
+  else if(cur.t==="listen")right=cur.opts[cur.a];
+  else if(cur.t==="letters")right=cur.word;
+  else if(cur.t==="fill"||cur.t==="fix")right=cur.a[0];
+  else if(cur.t==="tf")right=cur.a?"صح":"غلط";
+  else if(cur.t==="order")right=cur.a;
+  var fix="";
+  if(cur.t==="tf"&&cur.fix)fix=' والصح: <b class="en">'+cur.fix+'</b>';
+  else if(cur.t==="fix")fix=' والصح: <b class="en">'+cur.a[0]+'</b>';
+  else if(cur.t==="order")fix=' والترتيب الصح: <b class="en">'+cur.a+'</b>';
+  else if(cur.t==="letters")fix=' والكلمة الصح: <b class="en">'+cur.word+'</b>';
+  else if(cur.t==="listen")fix=' والجملة الصح: <b class="en">'+cur.opts[cur.a]+'</b>';
+  else if(cur.t==="pic")fix=' والإجابة الصح: '+cur.pics[cur.a].e+' '+cur.pics[cur.a].c;
+  else if(cur.t==="match")fix=' والوصلات الصح: '+cur.pairs.map(function(p){return '<b class="en">'+p[0]+'</b> ← <b class="en">'+p[1]+'</b>';}).join(" · ");
+  else fix=' والإجابة الصح: <b class="en">'+right+'</b>';
+  $("fbMsg").innerHTML=fix+"<br>"+cur.why;
+  $("fb").className="fb bad on";
+  $("fbNext").textContent=(ST.qi+1<levelQs(ST.level).length)?"اللي بعده":"خلصت المحطة";
+  $("fbNext").onclick=nextQ;
+}
+function nextQ(){
+  $("fb").classList.remove("on");
+  var qs=levelQs(ST.level);
+  if(ST.qi+1<qs.length){ST.qi++;renderQ();}
+  else{
+    var ok=qs.filter(function(q){return ST.res[Q.indexOf(q)]===1}).length;
+    $("fbImg").src=IMG.face_happy;
+    $("fbTitle").textContent="خلصت "+LEVELS[ST.level-1].name+"!";
+    $("fbMsg").innerHTML="جبت <b>"+ar(ok)+"</b> من <b>"+ar(qs.length)+"</b> صح في المحطة دي."
+      +(answered()>=TOTAL?"<br>كل المحطات خلصت. شهادتك مستنياك.":"<br>نكمّل المحطة اللي بعدها؟");
+    $("fb").className="fb good on";
+    $("fbNext").textContent=answered()>=TOTAL?"افتح الشهادة":"رجوع للمحطات";
+    $("fbNext").onclick=function(){
+      $("fb").classList.remove("on");
+      renderLevels();
+      if(answered()>=TOTAL){openCert();}else{show("s-levels");}
+    };
+  }
+}
+$("checkBtn").onclick=check;
+$("hintBtn").onclick=function(){$("hintTxt").innerHTML=HINTS[ST.level]||"";$("hintBox").hidden=false;};
+$("backLevels").onclick=function(){renderLevels();show("s-levels");};
+
+/* ================= certificate ================= */
+function openCert(){
+  var c=correct(),s=starsTotal(),p=Math.round(c*100/TOTAL);
+  $("certName").textContent=ST.name||"بطل القاعدة";
+  $("certScore").textContent=ar(c)+" من "+ar(TOTAL);
+  $("certStars").textContent=ar(s);
+  $("certPct").textContent=ar(p)+"%";
+  try{$("certDate").textContent=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});}catch(e){$("certDate").textContent="";}
+  refreshBar();
+  show("s-cert");
+}
+$("goCert").onclick=openCert;
+$("certPrint").onclick=function(){window.print();};
+$("certAgain").onclick=function(){ST.res={};save();renderLevels();show("s-levels");};
+
+
+/* ================= print (A4) ================= */
+function pEl(html,cls){var d=document.createElement("div");if(cls)d.className=cls;d.innerHTML=html;return d;}
+function buildPrintDoc(){
+  var old=document.getElementById("printDoc"); if(old) old.parentNode.removeChild(old);
+  var doc=document.createElement("div"); doc.id="printDoc"; doc.className="kdoc";
+  document.body.appendChild(doc);
+  var pages=[], cur=null;
+  function newPage(){
+    var p=document.createElement("div"); p.className="ppage";
+    p.innerHTML='<div class="phead"><span>Present Perfect · قاعدة ١٧</span><span>مستر محمد القزاز · Mr Mohamed Elkzaz</span></div>'
+      +'<div class="pcontent"></div>'
+      +'<div class="pfoot"><span>اسم الطالب: ....................................</span><span class="pnum"></span></div>';
+    doc.appendChild(p); pages.push(p); cur=p.querySelector(".pcontent"); return cur;
+  }
+  function add(el){
+    cur.appendChild(el);
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    if(eb.bottom-cb.top+mb > cb.height-2){
+      cur.removeChild(el); newPage(); cur.appendChild(el);
+    }
+  }
+  newPage();
+  add(pEl('<div class="ptitle">قاعدة ١٧: <span class="en">Present Perfect</span></div>'
+    +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkzaz</div>'));
+  function fitsIn(el){
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    return !(eb.bottom-cb.top+mb > cb.height-2);
+  }
+  function flowCard(c){
+    var cl=c.cloneNode(true); cl.hidden=false;
+    cl.querySelectorAll(".vbox,.noprint").forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});
+    var blocks=[].slice.call(cl.children);
+    var idx=0, first=true;
+    while(idx<blocks.length){
+      if(!first) newPage();
+      first=false;
+      var shell=document.createElement("div"); shell.className="pcard";
+      shell.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+      cur.appendChild(shell);
+      var added=0;
+      while(idx<blocks.length){
+        var blk=blocks[idx];
+        shell.appendChild(blk);
+        if(!fitsIn(shell)){ shell.removeChild(blk); break; }
+        if(/^(H2|H3|H4)$/.test(blk.tagName) && idx+1<blocks.length){
+          shell.appendChild(blocks[idx+1]);
+          var okNext=fitsIn(shell);
+          shell.removeChild(blocks[idx+1]);
+          if(!okNext){ shell.removeChild(blk); break; }
+        }
+        idx++; added++;
+      }
+      if(added===0){
+        cur.removeChild(shell);
+        newPage();
+        if(cur.children.length===0 && idx<blocks.length){
+          var shell2=document.createElement("div"); shell2.className="pcard";
+          shell2.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+          cur.appendChild(shell2);
+          shell2.appendChild(blocks[idx]); idx++; added=1;
+          while(idx<blocks.length){ shell2.appendChild(blocks[idx]); if(!fitsIn(shell2)){ shell2.removeChild(blocks[idx]); break; } idx++; }
+        }
+        continue;
+      }
+      if(idx<blocks.length){ shell.setAttribute("data-cont","1"); }
+    }
+  }
+  document.querySelectorAll(".lcard").forEach(flowCard);
+  add(pEl('<div class="psect">التدريبات</div>'));
+  var n=0;
+  LEVELS.forEach(function(L){
+    add(pEl('<div class="psect">المحطة '+L.n+' · '+L.name
+      +'<div style="font-size:10pt;color:#555;font-weight:400;margin-top:1mm">'+L.sub+'</div></div>'));
+    Q.filter(function(q){return q.l===L.id}).forEach(function(q){
+      n++;
+      var num='<span class="n">'+ar(n)+' -</span> ', h="";
+      if(q.t==="mcq"){
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div>'
+         +'<div class="opts">'+q.opts.map(function(o,i){return "("+"ABC"[i]+") "+o;}).join("      ")+'</div>';
+      }else if(q.t==="fill"){
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div><div class="wline"></div>';
+      }else if(q.t==="tf"){
+        h='<div class="stem">'+q.q+'</div><div class="tf">صح ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; غلط ( &nbsp;&nbsp; )</div>';
+      }else if(q.t==="order"){
+        h='<div class="opts">'+q.words.join(" / ")+'</div><div class="wline"></div><div class="wline"></div>';
+      }else if(q.t==="fix"){
+        h='<div class="stem">'+q.q+'</div><div class="wline"></div><div class="wline"></div>';
+      }else if(q.t==="match"){
+        var rr=q.pairs.map(function(p,i){return i});
+        rr.sort(function(a,b){return (n*3+a*5)%5-(n*3+b*5)%5;});
+        h='<div class="stem">وصّل: اكتب حرف الإجابة في الفراغ</div><div class="pmatch"><div>'
+          +q.pairs.map(function(p){return '<div class="pi"><span class="bl">( &nbsp;&nbsp; )</span>'+p[0]+'</div>';}).join("")
+          +'</div><div>'
+          +rr.map(function(j,k){return '<div class="pi" dir="auto"><b>'+["أ","ب","ج","د"][k]+')</b> '+q.pairs[j][1]+'</div>';}).join("")
+          +'</div></div>';
+      }else if(q.t==="letters"){
+        var ls=String(q.word).split("");
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div>'
+          +'<div class="opts">'+ls.join(" / ")+'</div>'
+          +'<div class="tf">رتّب الحروف واكتب الكلمة اللي معناها: <b>'+q.ar+'</b></div><div class="wline"></div>';
+      }else if(q.t==="pic"){
+        h='<div class="stem">'+q.q+'</div><div class="pics">'
+          +q.pics.map(function(p,i){return '<div><div class="em">'+p.e+'</div><div>'+["أ","ب","ج"][i]+') '+p.c+'</div></div>';}).join("")
+          +'</div>';
+      }else if(q.t==="listen"){
+        h='<div class="tf">يقرأ المدرس: <b class="en">'+q.say+'</b></div><div class="opts">'
+          +q.opts.map(function(o,i){return "("+"ABC"[i]+") "+o;}).join("      ")+'</div>';
+      }
+      var item=pEl(num+h,"pq"); item.setAttribute("data-qn",n); item.setAttribute("data-st",L.name); add(item);
+    });
+  });
+  newPage();
+  add(pEl('<div class="pcert">'
+    +'<div class="t1">شهادة إتمام</div>'
+    +'<div class="t2">قاعدة ١٧: <span class="en">Present Perfect</span></div>'
+    +'<div class="ln">تُمنح هذه الشهادة إلى</div>'
+    +'<div class="nml">&nbsp;</div>'
+    +'<div class="row">النتيجة: ......... من ......... &nbsp;&nbsp;·&nbsp;&nbsp; النجوم: ......... ⭐</div>'
+    +'<div class="row">التاريخ: ...............................</div>'
+    +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>'
+    +'</div>'));
+  /* balance exercise pages: move items down a page at a time until each is at least half full */
+  (function(){
+    var exStart=-1;
+    pages.forEach(function(p,i){ if(exStart<0 && p.querySelector(".pq")) exStart=i; });
+    if(exStart<0) return;
+    function pcOf(p){ return p.querySelector(".pcontent"); }
+    function fillOf(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return 0; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)/cb.height; }
+    function over(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return false; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)>cb.height+1; }
+    for(var qi=exStart; qi<pages.length-2; qi++){
+      if(fillOf(pages[qi])>=0.62) continue;
+      var g2=0;
+      while(fillOf(pages[qi])<0.62 && g2++<8){
+        var nc2=pcOf(pages[qi+1]), blk2=nc2.firstElementChild;
+        if(!blk2 || nc2.children.length<2) break;
+        if(!(blk2.classList && blk2.classList.contains("pq"))) break;
+        nc2.removeChild(blk2);
+        var cc2=pcOf(pages[qi]); cc2.appendChild(blk2);
+        if(over(pages[qi])){ cc2.removeChild(blk2); nc2.insertBefore(blk2, nc2.firstElementChild); break; }
+      }
+    }
+    for(var pass=0; pass<3; pass++)
+    for(var pi=pages.length-2; pi>exStart; pi--){
+      var cur=pages[pi], guard=0;
+      while(fillOf(cur)<0.62 && guard++<25){
+        var prev=pages[pi-1], pc=pcOf(prev), cc=pcOf(cur);
+        var blk=pc.lastElementChild;
+        if(!blk) break;
+        if(!(blk.classList&&blk.classList.contains("pq"))) break;
+        var ph=pc.getBoundingClientRect().height||1;
+        var bh=blk.getBoundingClientRect().height+(parseFloat(getComputedStyle(blk).marginBottom)||0);
+        if(fillOf(prev)-bh/ph < 0.59) break;
+        pc.removeChild(blk);
+        cc.insertBefore(blk, cc.firstElementChild);
+        if(over(cur)){ cc.removeChild(blk); pc.appendChild(blk); break; }
+      }
+    }
+    var lx=pages[pages.length-2];
+    if(lx && fillOf(lx)<0.80){
+      var lc=pcOf(lx), Hh=lc.getBoundingClientRect().height;
+      var need=Math.min((0.90-fillOf(lx))*Hh, 260);
+      if(need>40){
+        var bx=document.createElement("div"); bx.className="pq";
+        bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس فيها الصوت اللي اتعلمته.<div style="height:'+Math.round(need-30)+'px"></div>';
+        lc.appendChild(bx);
+        if(over(lx)){ lc.removeChild(bx);
+          bx=document.createElement("div"); bx.className="pq";
+          bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس.';
+          lc.appendChild(bx);
+          if(over(lx)) lc.removeChild(bx);
+        }
+      }
+    }
+  })();
+  /* a card that carries only a heading must move with its content */
+  for(var qi=0; qi<pages.length-1; qi++){
+    var qc=pages[qi].querySelector(".pcontent"), qn=pages[qi+1].querySelector(".pcontent");
+    if(!qc||!qn) continue;
+    var lc=qc.lastElementChild;
+    if(!lc||!lc.classList||!lc.classList.contains("pcard")) continue;
+    var onlyHead=lc.children.length===1 && /^(H2|H3|H4)$/.test(lc.children[0].tagName);
+    if(!onlyHead) continue;
+    qn.insertBefore(lc, qn.firstChild);
+    if(qn.scrollHeight>qn.clientHeight+2){ qc.appendChild(lc); } else { lc.removeAttribute("data-cont"); }
+  }
+  for(var pi=0; pi<pages.length-1; pi++){
+    var pc=pages[pi].querySelector(".pcontent"), nx=pages[pi+1].querySelector(".pcontent");
+    var guard=0;
+    while(pc && nx && pc.lastElementChild && guard++<4){
+      var last=pc.lastElementChild;
+      if(!(last.classList && last.classList.contains("psect"))) break;
+      nx.insertBefore(last, nx.firstChild);
+      if(nx.scrollHeight>nx.clientHeight+2){ pc.appendChild(last); break; }
+    }
+  }
+  var T=pages.length;
+  pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
+  return T;
+}
+/* ================= teacher answer key ================= */
+function keyAnswer(q){
+  if(q.t==="mcq"||q.t==="listen")return q.opts[q.a];
+  if(q.t==="pic")return q.pics[q.a].c;
+  if(q.t==="fill"||q.t==="fix")return q.a[0];
+  if(q.t==="tf")return q.a?"صح":"غلط";
+  if(q.t==="order")return q.a;
+  if(q.t==="letters")return q.word;
+  if(q.t==="match")return q.pairs.map(function(p){return p[0]+" = "+p[1]}).join(" · ");
+  return "";
+}
+function buildKeyDoc(){
+  var old=document.getElementById("printDoc"); if(old) old.parentNode.removeChild(old);
+  var doc=document.createElement("div"); doc.id="printDoc"; doc.className="kdoc";
+  document.body.appendChild(doc);
+  var pages=[], cur=null;
+  function newPage(){
+    var p=document.createElement("div"); p.className="ppage";
+    p.innerHTML='<div class="phead"><span>مفتاح الإجابة · Present Perfect</span><span>نسخة المدرس · مستر محمد القزاز</span></div>'
+      +'<div class="pcontent"></div>'
+      +'<div class="pfoot"><span>نسخة المدرس · متسلّمهاش للطالب</span><span class="pnum"></span></div>';
+    doc.appendChild(p); pages.push(p); cur=p.querySelector(".pcontent"); return cur;
+  }
+  function add(el){
+    cur.appendChild(el);
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    if(eb.bottom-cb.top+mb > cb.height-2){
+      cur.removeChild(el); newPage(); cur.appendChild(el);
+    }
+  }
+  newPage();
+  add(pEl('<div class="ptitle">مفتاح الإجابة · قاعدة ١٧: <span class="en">Present Perfect</span></div>'
+    +'<div class="psub">نسخة المدرس · مستر محمد القزاز · Mr Mohamed Elkzaz</div>'));
+  add(pEl('<div class="khead">نسخة المدرس فقط · متسلّمهاش للطالب.<br>الأرقام دي نفس أرقام ورقة الطالب بالظبط · إجمالي الأسئلة: '+ar(Q.length)+' · لو الطالب كتب صيغة مختصرة (مثل <span class="en">I\'m</span>) تعتبر صح.</div>'));
+  var n=0;
+  LEVELS.forEach(function(L){
+    var qs=Q.filter(function(q){return q.l===L.id});
+    var h='<div class="psect">المحطة '+L.n+' · '+L.name+'</div><div class="kline">';
+    h+=qs.map(function(q){
+      n++;
+      var v=keyAnswer(q), isEn=/[A-Za-z]/.test(v);
+      return '<span class="kone"><b class="kn">'+ar(n)+' -</b> '+(isEn?'<span class="en">'+v+'</span>':v)+'</span>';
+    }).join("");
+    h+='</div>';
+    add(pEl(h));
+  });
+  var T=pages.length;
+  pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
+  return T;
+}
+function openKeyPreview(){
+  buildKeyDoc();
+  var d=document.getElementById("printDoc");
+  $("pScroll").appendChild(d);
+  $("pTitle").textContent="معاينة مفتاح الإجابة · A4";
+  $("pPrev").hidden=false;
+  $("pScroll").scrollTop=0;
+}
+function openPrintPreview(){
+  buildPrintDoc();
+  var d=document.getElementById("printDoc");
+  $("pScroll").appendChild(d);
+  $("pTitle").textContent="معاينة الطباعة · A4";
+  $("pPrev").hidden=false;
+  $("pScroll").scrollTop=0;
+}
+function closePrintPreview(){
+  $("pPrev").hidden=true;
+  var d=document.getElementById("printDoc"); if(d&&d.parentNode) d.parentNode.removeChild(d);
+}
+function doPrint(){
+  var d=document.getElementById("printDoc");
+  $("pPrev").hidden=true;
+  if(d) document.body.appendChild(d);
+  document.body.classList.add("pdoc");
+  var clean=function(){document.body.classList.remove("pdoc");window.removeEventListener("afterprint",clean);
+    if(d&&d.parentNode) d.parentNode.removeChild(d);};
+  window.addEventListener("afterprint",clean);
+  window.print();
+  setTimeout(clean,900);
+}
+$("printBtn").onclick=openPageSelector;
+$("keyBtn").onclick=openKeyPreview;
+$("pDo").onclick=doPrint;
+$("pClose").onclick=closePrintPreview;
+
+/* ================= search (كل القواعد والتمارين) ================= */
+var SIDX=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function snorm(s){
+  return String(s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+    .replace(/[أإآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+}
+function qPlain(q){
+  if(q.t==="match")return q.pairs.map(function(p){return p[0]+" "+p[1]}).join(" · ");
+  if(q.t==="letters")return q.q+" "+q.word+" "+q.ar;
+  if(q.t==="listen")return q.say+" "+q.opts.join(" ");
+  if(q.t==="pic")return q.q+" "+q.pics.map(function(p){return p.c}).join(" ");
+  if(q.t==="order")return q.words.join(" ")+" "+q.a;
+  return q.q+(q.opts?" "+q.opts.join(" "):"");
+}
+function cardText(c){
+  var cl=c.cloneNode(true);
+  cl.querySelectorAll(".chip").forEach(function(x){x.parentNode.insertBefore(document.createTextNode(" "+x.textContent+" · "),x);x.parentNode.removeChild(x);});
+  cl.querySelectorAll("br").forEach(function(x){x.parentNode.insertBefore(document.createTextNode(" "),x);x.parentNode.removeChild(x);});
+  return cl.textContent.replace(/\s+/g," ").trim();
+}
+function buildSearchIndex(){
+  SIDX=[];
+  document.querySelectorAll(".lcard").forEach(function(c){
+    var n=+c.dataset.card, h=(c.querySelector("h2")||{}).textContent||"";
+    SIDX.push({kind:"card",card:n,title:"الشرح · كارت "+ar(n)+" · "+h,text:"كارت "+ar(n)+" "+h+" · "+cardText(c)});
+  });
+  Q.forEach(function(q,i){
+    SIDX.push({kind:"q",qi:i,level:q.l,title:"سؤال "+ar(i+1)+" · "+LEVELS[q.l-1].name,text:qPlain(q)+" · "+q.why.replace(/<[^>]+>/g," ")});
+  });
+  SIDX.push({kind:"cert",title:"الشهادة",text:"الشهادة شهادة إتمام القاعدة باسم الطالب والنجوم والنتيجة"});
+}
+function hlText(s,toks){
+  var out=esc(s);
+  toks.forEach(function(tk){
+    if(!tk||tk.length<1)return;
+    var re=new RegExp("("+tk.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    out=out.replace(re,"<mark>$1</mark>");
+  });
+  return out;
+}
+function fmtDir(raw,toks){
+  raw=String(raw).replace(/([\u0600-\u06FF][.,:;!?]?)([A-Za-z0-9])/g,"$1\u00A0$2").replace(/([A-Za-z0-9][.,:;!?]?)([\u0600-\u06FF])/g,"$1\u00A0$2");
+  var re=/[A-Za-z0-9][A-Za-z0-9'’.,!?;:()\-\/&+=]*(\s+[A-Za-z0-9'’.,!?;:()\-\/&+=]+)*/g, parts=[], last=0, m;
+  while((m=re.exec(raw))){
+    if(m.index>last)parts.push({t:raw.slice(last,m.index),ltr:false});
+    parts.push({t:m[0],ltr:true});
+    last=m.index+m[0].length;
+  }
+  if(last<raw.length)parts.push({t:raw.slice(last),ltr:false});
+  return parts.map(function(p){var s=hlText(p.t,toks);return p.ltr?'<span class="en">'+s+'</span>':s;}).join("");
+}
+function snippet(raw,toks){
+  var low=raw.toLowerCase(), pos=-1;
+  for(var i=0;i<toks.length;i++){var p=low.indexOf(toks[i].toLowerCase());if(p>=0){pos=p;break;}}
+  if(pos<0)return raw.slice(0,150)+(raw.length>150?"…":"");
+  var st=Math.max(0,pos-55), en=Math.min(raw.length,st+165);
+  if(st>0){var s1=raw.indexOf(" ",st);if(s1>0&&s1<pos)st=s1+1;}
+  if(en<raw.length){var s2=raw.lastIndexOf(" ",en);if(s2>st+70)en=s2;}
+  return (st>0?"…":"")+raw.slice(st,en)+(en<raw.length?"…":"");
+}
+function runSearch(term){
+  var body=$("sBody"), t=snorm(term);
+  if(!t){body.innerHTML='<p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p>';return;}
+  var toks=t.split(" ").filter(function(x){return x});
+  var rawToks=String(term).trim().split(/\s+/).filter(function(x){return x});
+  var hits=[];
+  SIDX.forEach(function(it){
+    var hay=snorm(it.text), ht=snorm(it.title), score=0, all=true;
+    toks.forEach(function(tk){
+      var a=hay.indexOf(tk)>=0, b2=ht.indexOf(tk)>=0;
+      if(!a&&!b2){all=false;return;}
+      score+=(a?1:0)+(b2?4:0);
+    });
+    if(all)hits.push({it:it,score:score});
+  });
+  hits.sort(function(a,b){return b.score-a.score});
+  if(!hits.length){
+    body.innerHTML='<p class="sempty">مفيش نتيجة لكلمة «'+esc(term)+'».<br>جرّب كلمة أقصر، أو كلمة إنجليزي زي <span class="en">is</span> أو <span class="en">happy.</span></p>';
+    return;
+  }
+  var h='<p class="small" style="margin:0 0 10px">لقيت <b>'+ar(hits.length)+'</b> نتيجة · دوس على اللي يعجبك</p>';
+  hits.slice(0,30).forEach(function(o,k){
+    var it=o.it;
+    h+='<div class="sres" data-k="'+k+'"><div class="st"><span class="skind'+(it.kind==="q"?" q":"")+'">'
+      +(it.kind==="q"?"تمرين":(it.kind==="card"?"شرح":"شهادة"))+'</span>'+fmtDir(it.title,rawToks)+'</div>'
+      +'<div class="sx">'+fmtDir(snippet(it.text,rawToks),rawToks)+'</div></div>';
+  });
+  body.innerHTML=h;
+  body.querySelectorAll(".sres").forEach(function(el){
+    el.onclick=function(){gotoResult(hits[+el.dataset.k].it);};
+  });
+}
+function gotoResult(it){
+  $("sOver").hidden=true;
+  if(it.kind==="card"){step=it.card;show("s-lesson");renderLesson();}
+  else if(it.kind==="q"){ST.level=it.level;ST.qi=levelQs(it.level).indexOf(Q[it.qi]);$("hintBox").hidden=true;show("s-quiz");renderQ();}
+  else{openCert();}
+}
+function openSearch(){
+  buildSearchIndex();
+  $("sInput").value="";
+  $("sBody").innerHTML='<p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p>';
+  $("sOver").hidden=false;
+  setTimeout(function(){try{$("sInput").focus();}catch(e){}},80);
+}
+$("searchBtn").onclick=openSearch;
+$("sClose").onclick=function(){$("sOver").hidden=true;};
+$("sInput").addEventListener("input",function(){runSearch(this.value);});
+$("sInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();runSearch(this.value);}});
+
+/* ================= page picker + PDF download ================= */
+function pageLabel(pg){
+  if(pg.querySelector(".pcert"))return "الشهادة";
+  var qs=pg.querySelectorAll(".pq");
+  if(qs.length){
+    var a=+qs[0].getAttribute("data-qn"), b=+qs[qs.length-1].getAttribute("data-qn");
+    var st=qs[0].getAttribute("data-st")||"";
+    return "الأسئلة "+(a===b?ar(a):ar(a)+"–"+ar(b))+(st?" · "+st:"");
+  }
+  var cs=pg.querySelectorAll(".pcard");
+  if(cs.length){
+    var ca=+cs[0].getAttribute("data-pcard"), cb2=+cs[cs.length-1].getAttribute("data-pcard");
+    return "الشرح · "+(ca===cb2?"كارت "+ar(ca):"كروت "+ar(ca)+"–"+ar(cb2));
+  }
+  return "غلاف";
+}
+function pgPages(){var d=document.getElementById("printDoc");return d?[].slice.call(d.querySelectorAll(".ppage")):[];}
+function selectedIdx(){
+  var out=[];
+  document.querySelectorAll("#pgGrid input[type=checkbox]").forEach(function(cb){if(cb.checked)out.push(+cb.dataset.i)});
+  return out;
+}
+function pgRefresh(){
+  var sel=selectedIdx(), all=document.querySelectorAll("#pgGrid input[type=checkbox]").length;
+  document.querySelectorAll("#pgGrid .pgc").forEach(function(el){
+    var cb=el.querySelector("input");
+    el.classList.toggle("on",cb.checked);
+  });
+  $("pgCount").textContent=sel.length?(ar(sel.length)+" صفحة مختارة من "+ar(all)):"مفيش صفحة مختارة · علّم على اللي عايزه";
+  $("pgPrint").disabled=!sel.length;
+  $("pgPdf").disabled=!sel.length;
+  $("pgAll").textContent=(sel.length===all&&all)?"شيل الكل":"اختار الكل";
+}
+function openPageSelector(){
+  buildPrintDoc();
+  var pages=pgPages();
+  var grid=$("pgGrid"); grid.innerHTML="";
+  pages.forEach(function(pg,i){
+    var lab=pageLabel(pg);
+    var wrap=document.createElement("label"); wrap.className="pgc";
+    wrap.innerHTML='<input type="checkbox" data-i="'+i+'"><div class="pgthumb"><div class="pgin"></div></div>'
+      +'<div class="pglab">صفحة '+ar(i+1)+'<small>'+lab+'</small></div>';
+    var inner=wrap.querySelector(".pgin");
+    var cl=pg.cloneNode(true);
+    cl.style.margin="0"; cl.style.boxShadow="none";
+    inner.appendChild(cl);
+    grid.appendChild(wrap);
+    wrap.querySelector("input").addEventListener("change",pgRefresh);
+  });
+  $("pgSel").hidden=false;
+  grid.scrollTop=0;
+  requestAnimationFrame(function(){
+    document.querySelectorAll("#pgGrid .pgthumb").forEach(function(th){
+      var inr=th.querySelector(".pgin");
+      var w=th.clientWidth||170;
+      inr.style.transform="scale("+(w/793.7)+")";
+    });
+  });
+  pgRefresh();
+}
+function closePageSelector(){
+  $("pgSel").hidden=true;
+  var d=document.getElementById("printDoc"); if(d&&d.parentNode)d.parentNode.removeChild(d);
+}
+function printSelected(){
+  var sel=selectedIdx(); if(!sel.length)return;
+  var doc=document.getElementById("printDoc"); if(!doc)return;
+  var pages=pgPages();
+  pages.forEach(function(pg,i){ pg.style.display=(sel.indexOf(i)>=0)?"":"none"; });
+  $("pgSel").hidden=true;
+  document.body.appendChild(doc);
+  document.body.classList.add("pdoc");
+  var done=false;
+  var clean=function(){
+    if(done)return; done=true;
+    document.body.classList.remove("pdoc");
+    pages.forEach(function(pg){ pg.style.display=""; });
+    window.removeEventListener("afterprint",clean);
+    if(doc.parentNode)doc.parentNode.removeChild(doc);
+  };
+  window.addEventListener("afterprint",clean);
+  window.print();
+  setTimeout(clean,1500);
+}
+function b64ToBytes(b64){
+  var bin=atob(b64), a=new Uint8Array(bin.length);
+  for(var i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);
+  return a;
+}
+function rasterPage(pg){
+  return new Promise(function(res,rej){
+    var W=793.7,H=1122.5,S=2.2;
+    var cssEl=document.querySelector("style");
+    var css=cssEl?cssEl.textContent:"";
+    var cl=pg.cloneNode(true); cl.style.display="";
+    var svg='<svg xmlns="http://www.w3.org/2000/svg" width="'+Math.round(W*S)+'" height="'+Math.round(H*S)+'" viewBox="0 0 '+W+' '+H+'">'
+      +'<foreignObject x="0" y="0" width="'+W+'" height="'+H+'">'
+      +'<div xmlns="http://www.w3.org/1999/xhtml" style="width:'+W+'px;height:'+H+'px;background:#fff">'
+      +'<style>'+css+'</style>'
+      +'<div id="printDoc" dir="rtl" style="position:static;left:auto;top:auto;width:'+W+'px;z-index:auto;background:#fff">'
+      +cl.outerHTML
+      +'</div></div></foreignObject></svg>';
+    var img=new Image();
+    img.onload=function(){
+      try{
+        var c=document.createElement("canvas");
+        c.width=Math.round(W*S); c.height=Math.round(H*S);
+        var x=c.getContext("2d");
+        x.fillStyle="#fff"; x.fillRect(0,0,c.width,c.height);
+        x.drawImage(img,0,0,c.width,c.height);
+        var du=c.toDataURL("image/jpeg",0.86);
+        res({jpeg:b64ToBytes(du.split(",")[1]),w:c.width,h:c.height});
+      }catch(e){rej(e);}
+    };
+    img.onerror=function(){rej(new Error("raster"));};
+    svg=svg.replace(/&nbsp;/g,"&#160;").replace(/&(?!(#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)/g,"&amp;")
+      .replace(/<(br|hr|img|input|meta|link|col|area|base|source|wbr)([^>]*[^\/])?>/gi,function(m,t,a){return "<"+t+(a||"")+"/>";});
+    img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+  });
+}
+function buildPDF(pages){
+  var enc=new TextEncoder(), chunks=[], pos=0, off={};
+  function w(x){ if(typeof x==="string")x=enc.encode(x); chunks.push(x); pos+=x.length; }
+  var n=pages.length, pageO=[], contO=[], imgO=[];
+  for(var i=0;i<n;i++){ pageO[i]=3+i*3; contO[i]=4+i*3; imgO[i]=5+i*3; }
+  w("%PDF-1.4\n");
+  off[1]=pos; w("1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n");
+  off[2]=pos;
+  w("2 0 obj\n<< /Type /Pages /Count "+n+" /Kids ["+pageO.map(function(o){return o+" 0 R"}).join(" ")+"] >>\nendobj\n");
+  for(var j=0;j<n;j++){
+    var pg=pages[j];
+    off[pageO[j]]=pos;
+    w(pageO[j]+" 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 "+imgO[j]+" 0 R >> >> /Contents "+contO[j]+" 0 R >>\nendobj\n");
+    var cs="q 595.28 0 0 841.89 0 0 cm /Im0 Do Q";
+    off[contO[j]]=pos;
+    w(contO[j]+" 0 obj\n<< /Length "+cs.length+" >>\nstream\n"+cs+"\nendstream\nendobj\n");
+    off[imgO[j]]=pos;
+    w(imgO[j]+" 0 obj\n<< /Type /XObject /Subtype /Image /Width "+pg.w+" /Height "+pg.h+" /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length "+pg.jpeg.length+" >>\nstream\n");
+    w(pg.jpeg);
+    w("\nendstream\nendobj\n");
+  }
+  var xref=pos, total=3*n+3;
+  var x="xref\n0 "+total+"\n0000000000 65535 f \n";
+  for(var k=1;k<total;k++){ x+=("0000000000"+String(off[k]||0)).slice(-10)+" 00000 n \n"; }
+  w(x);
+  w("trailer\n<< /Size "+total+" /Root 1 0 R >>\nstartxref\n"+xref+"\n%%EOF\n");
+  var len=0; chunks.forEach(function(c){len+=c.length;});
+  var out=new Uint8Array(len), o=0;
+  chunks.forEach(function(c){out.set(c,o);o+=c.length;});
+  return out;
+}
+var pdfBusy=false;
+function downloadSelected(){
+  var sel=selectedIdx();
+  if(!sel.length||pdfBusy)return;
+  var pages=pgPages().filter(function(pg,i){return sel.indexOf(i)>=0});
+  var btn=$("pgPdf");
+  pdfBusy=true;
+  var old=btn.textContent;
+  btn.disabled=true; $("pgPrint").disabled=true;
+  var k=0;
+  var step=function(){
+    if(k>=pages.length){
+      try{
+        var bytes=buildPDF(window.__pdfPages||[]);
+        var blob=new Blob([bytes],{type:"application/pdf"});
+        var url=URL.createObjectURL(blob);
+        var a=document.createElement("a");
+        a.href=url; a.download="Present-Perfect-"+pages.length+"-pages.pdf";
+        a.rel="noopener";
+        document.body.appendChild(a); a.click();
+        setTimeout(function(){URL.revokeObjectURL(url);if(a.parentNode)a.parentNode.removeChild(a);},6000);
+        btn.textContent=old; btn.disabled=false; $("pgPrint").disabled=false; pdfBusy=false;
+      }catch(e){
+        btn.textContent=old; btn.disabled=false; $("pgPrint").disabled=false; pdfBusy=false;
+        flash("مش قادر أعمل PDF على المتصفح ده · استخدم «اطبع المحدد» واختار حفظ كـ PDF");
+      }
+      return;
+    }
+    btn.textContent="جاري التحضير "+ar(k+1)+"/"+ar(pages.length);
+    rasterPage(pages[k]).then(function(img){
+      (window.__pdfPages=window.__pdfPages||[]).push(img);
+      k++; setTimeout(step,10);
+    }).catch(function(){
+      window.__pdfPages=[];
+      btn.textContent=old; btn.disabled=false; $("pgPrint").disabled=false; pdfBusy=false;
+      flash("مش قادر أعمل PDF على المتصفح ده · استخدم «اطبع المحدد» واختار حفظ كـ PDF");
+    });
+  };
+  window.__pdfPages=[];
+  step();
+}
+$("pgAll").onclick=function(){
+  var cbs=document.querySelectorAll("#pgGrid input[type=checkbox]");
+  var all=selectedIdx().length===cbs.length&&cbs.length;
+  cbs.forEach(function(cb){cb.checked=!all});
+  pgRefresh();
+};
+$("pgClose").onclick=closePageSelector;
+$("pgPrint").onclick=printSelected;
+$("pgPdf").onclick=downloadSelected;
+
+/* ================= lesson video ================= */
+(function(){
+  var v=document.getElementById("lessonVideo"),b=document.getElementById("vPlay");
+  if(!v||!b)return;
+  function hide(){b.hidden=true;}
+  function show(){b.hidden=false;}
+  b.addEventListener("click",function(e){
+    e.preventDefault();
+    v.controls=true;
+    hide();
+    var r=v.play();
+    if(r&&r.catch)r.catch(function(){show();});
+  });
+  v.addEventListener("play",hide);
+  v.addEventListener("playing",hide);
+  v.addEventListener("pause",function(){if(!v.ended)show();});
+  v.addEventListener("ended",show);
+})();
+
+/* ================= boot ================= */
+document.querySelectorAll("img[data-img]").forEach(function(el){el.src=IMG[el.dataset.img]||"";});
+initHome();refreshBar();
+$("certScore").textContent=ar(0)+" من "+ar(TOTAL);
+if(answered()>0){$("startBtn").textContent="كمّل من مكانك";}
+</script>
+<img id="cornerGuide" class="noprint" src="" alt="مستر محمد">
+<div id="cornerBubble" class="noprint"></div>
+</body>
+</html>
