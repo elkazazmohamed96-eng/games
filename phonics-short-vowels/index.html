@@ -1112,14 +1112,29 @@ function buildPrintDoc(){
     function pcOf(p){ return p.querySelector(".pcontent"); }
     function fillOf(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return 0; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)/cb.height; }
     function over(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return false; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)>cb.height+1; }
+    for(var qi=exStart; qi<pages.length-2; qi++){
+      if(fillOf(pages[qi])>=0.62) continue;
+      var g2=0;
+      while(fillOf(pages[qi])<0.62 && g2++<8){
+        var nc2=pcOf(pages[qi+1]), blk2=nc2.firstElementChild;
+        if(!blk2 || nc2.children.length<2) break;
+        if(!(blk2.classList && blk2.classList.contains("pq"))) break;
+        nc2.removeChild(blk2);
+        var cc2=pcOf(pages[qi]); cc2.appendChild(blk2);
+        if(over(pages[qi])){ cc2.removeChild(blk2); nc2.insertBefore(blk2, nc2.firstElementChild); break; }
+      }
+    }
+    for(var pass=0; pass<3; pass++)
     for(var pi=pages.length-2; pi>exStart; pi--){
       var cur=pages[pi], guard=0;
-      while(fillOf(cur)<0.55 && guard++<25){
+      while(fillOf(cur)<0.62 && guard++<25){
         var prev=pages[pi-1], pc=pcOf(prev), cc=pcOf(cur);
         var blk=pc.lastElementChild;
         if(!blk) break;
-        if(!(blk.classList&&(blk.classList.contains("pq")||blk.classList.contains("psect")))) break;
-        if(blk.classList.contains("psect")) break;
+        if(!(blk.classList&&blk.classList.contains("pq"))) break;
+        var ph=pc.getBoundingClientRect().height||1;
+        var bh=blk.getBoundingClientRect().height+(parseFloat(getComputedStyle(blk).marginBottom)||0);
+        if(fillOf(prev)-bh/ph < 0.59) break;
         pc.removeChild(blk);
         cc.insertBefore(blk, cc.firstElementChild);
         if(over(cur)){ cc.removeChild(blk); pc.appendChild(blk); break; }
