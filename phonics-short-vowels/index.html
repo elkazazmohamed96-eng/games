@@ -1143,12 +1143,17 @@ function buildPrintDoc(){
     var lx=pages[pages.length-2];
     if(lx && fillOf(lx)<0.62){
       var lc=pcOf(lx), Hh=lc.getBoundingClientRect().height;
-      var need=(0.88-fillOf(lx))*Hh;
-      if(need>50){
+      var need=Math.min((0.90-fillOf(lx))*Hh, 260);
+      if(need>40){
         var bx=document.createElement("div"); bx.className="pq";
-        bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس فيها الصوت اللي اتعلمته.<div style="height:'+Math.round(need-34)+'px"></div>';
+        bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس فيها الصوت اللي اتعلمته.<div style="height:'+Math.round(need-30)+'px"></div>';
         lc.appendChild(bx);
-        if(over(lx)) lc.removeChild(bx);
+        if(over(lx)){ lc.removeChild(bx);
+          bx=document.createElement("div"); bx.className="pq";
+          bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس.';
+          lc.appendChild(bx);
+          if(over(lx)) lc.removeChild(bx);
+        }
       }
     }
   })();
