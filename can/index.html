@@ -418,6 +418,21 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <p><b class="hl-t">خد بالك:</b> <span class="en">can</span> ليها معنى تاني للطلب: <span class="en">Can I open the window?</span> يعني «ممكن أفتح الشباك؟».</p>
     </div>
 
+    <!-- card 5 -->
+    <div class="lcard" data-card="5" hidden>
+      <h2>وإزاي نحكي عن القدرة في الماضي؟ <span class="en">could</span> و<span class="en">was able to</span></h2>
+      <table class="tbl">
+        <tr><td class="subj"><span class="en">could</span></td><td class="verb">كان يعرف / كان يقدر</td><td><span class="en">He could swim at five.</span></td></tr>
+        <tr><td class="subj"><span class="en">couldn't</span></td><td class="verb">ما كانش يقدر</td><td><span class="en">I couldn't open the door.</span></td></tr>
+        <tr><td class="subj"><span class="en">was / were able to</span></td><td class="verb">قدر يعملها في موقف معين</td><td><span class="en">We were able to get out.</span></td></tr>
+      </table>
+      <p><b class="hl-t">الفرق ببساطة:</b> <span class="en">could</span> قدرة عامة زمان، و<span class="en">was able to</span> حاجة صعبة قدرت تعملها في مرة معينة.</p>
+      <div class="ex"><div class="ex-en">He <span class="hl">could</span> swim at five.</div><div class="ex-ar">كان يعرف يعوم وعنده ٥ سنين.</div></div>
+      <div class="ex"><div class="ex-en">I <span class="hl">couldn't</span> open the door.</div><div class="ex-ar">ما قدرتش أفتح الباب.</div></div>
+      <div class="ex"><div class="ex-en">The fire was big, but we <span class="hl">were able to</span> get out.</div><div class="ex-ar">الحريقة كانت كبيرة، بس قدرنا نخرج.</div></div>
+      <p><b class="hl-t">خد بالك:</b> <span class="en">could</span> بتستخدم كمان في الطلب المؤدب: <span class="en">Could you help me, please?</span> يعني «ممكن تساعدني؟» · أدب أكتر من <span class="en">can.</span></p>
+    </div>
+
     <div class="row2" style="margin-top:16px">
       <button class="btn ghost" id="lessonPrev">رجوع</button>
       <button class="btn" id="lessonNext">اللي بعده</button>
@@ -705,7 +720,7 @@ var BUBBLES=[
 ];
 function renderLesson(){
   document.querySelectorAll(".lcard").forEach(function(c){c.hidden=(+c.dataset.card!==step);});
-  $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(4);
+  $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(5);
   $("lessonBubble").innerHTML=BUBBLES[step-1];
   $("lessonPrev").style.display=step===1?"none":"block";
   $("lessonNext").textContent=step===4?"يلا نتدرب":"اللي بعده";
