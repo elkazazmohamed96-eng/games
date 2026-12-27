@@ -402,6 +402,35 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <p><b class="hl-t">خد بالك:</b> <span class="en">should</span> نصيحة، لكن <span class="en">must</span> إجبار. <span class="en">You must stop</span> غير <span class="en">You should stop.</span></p>
     </div>
 
+    <!-- card 5 -->
+    <div class="lcard" data-card="5" hidden>
+      <h2>وإزاي نلوم على حاجة حصلت؟ <span class="en">should have</span> و<span class="en">could have</span></h2>
+      <table class="tbl">
+        <tr><td class="subj"><span class="en">should have + p.p.</span></td><td class="verb">كان المفروض تعملها</td><td><span class="en">You should have told me.</span></td></tr>
+        <tr><td class="subj"><span class="en">shouldn't have + p.p.</span></td><td class="verb">كان المفروض متعملهاش</td><td><span class="en">I shouldn't have eaten it all.</span></td></tr>
+        <tr><td class="subj"><span class="en">could have + p.p.</span></td><td class="verb">كان ممكن تعملها</td><td><span class="en">We could have won.</span></td></tr>
+      </table>
+      <p>كلهم عن حاجة <b>حصلت خلاص</b>، فبنحط بعد <span class="en">have</span> التصريف التالت مش المصدر.</p>
+      <div class="ex"><div class="ex-en">You <span class="hl">should have told</span> me.</div><div class="ex-ar">كان المفروض تقولّي.</div></div>
+      <div class="ex"><div class="ex-en">I <span class="hl">shouldn't have eaten</span> all the cake.</div><div class="ex-ar">كان المفروض ماكلش الكيكة كلها.</div></div>
+      <div class="ex"><div class="ex-en">We <span class="hl">could have won</span>, but we didn't play well.</div><div class="ex-ar">كان ممكن نكسب، بس ملعبناش كويس.</div></div>
+      <p><b class="hl-t">خد بالك:</b> <span class="en">should have gone</span> صح، و<span class="en">should have go</span> غلط خالص.</p>
+    </div>
+
+    <!-- card 6 -->
+    <div class="lcard" data-card="6" hidden>
+      <h2><span class="en">would rather</span> و<span class="en">had better</span></h2>
+      <table class="tbl">
+        <tr><td class="subj"><span class="en">would rather</span></td><td class="verb">أنا أفضل (تفضيل شخصي)</td><td><span class="en">I would rather stay at home.</span></td></tr>
+        <tr><td class="subj"><span class="en">had better</span></td><td class="verb">أحسن تعمل كذا (تحذير)</td><td><span class="en">You had better see a doctor.</span></td></tr>
+      </table>
+      <p>بعدهم الاتنين بنحط <b>المصدر من غير to</b>.</p>
+      <div class="ex"><div class="ex-en">I <span class="hl">would rather</span> drink tea <span class="hl">than</span> coffee.</div><div class="ex-ar">أنا أفضل أشرب شاي عن قهوة.</div></div>
+      <div class="ex"><div class="ex-en">You <span class="hl">had better</span> see a doctor.</div><div class="ex-ar">أحسن تروح لدكتور.</div></div>
+      <div class="ex"><div class="ex-en">You<span class="hl">'d better not</span> be late.</div><div class="ex-ar">أحسن متتأخرش.</div></div>
+      <p><b class="hl-t">الفرق:</b> <span class="en">should</span> نصيحة عادية · <span class="en">had better</span> نصيحة قوية فيها تحذير · <span class="en">would rather</span> تفضيل بين حاجتين.</p>
+    </div>
+
     <div class="row2" style="margin-top:16px">
       <button class="btn ghost" id="lessonPrev">رجوع</button>
       <button class="btn" id="lessonNext">اللي بعده</button>
@@ -684,7 +713,7 @@ var BUBBLES=[
 ];
 function renderLesson(){
   document.querySelectorAll(".lcard").forEach(function(c){c.hidden=(+c.dataset.card!==step);});
-  $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(4);
+  $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(6);
   $("lessonBubble").innerHTML=BUBBLES[step-1];
   $("lessonPrev").style.display=step===1?"none":"block";
   $("lessonNext").textContent=step===4?"يلا نتدرب":"اللي بعده";
