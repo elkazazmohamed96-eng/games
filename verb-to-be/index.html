@@ -108,6 +108,36 @@ input.ans:focus{outline:none;border-color:var(--teal)}
 .pool .w{background:#fff;border:2px solid var(--line);border-radius:12px;padding:8px 13px;font-weight:700;
  font-size:17px;cursor:pointer}
 .pool .w.used{opacity:.35}
+/* ---------- new exercise types ---------- */
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.mbtn{background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 10px;font-family:inherit;
+ font-size:16px;font-weight:700;color:var(--ink);cursor:pointer;text-align:center;min-height:48px;line-height:1.4}
+.mbtn.lft{direction:ltr;unicode-bidi:isolate}
+.mbtn.sel{border-color:var(--teal);background:var(--teal-l)}
+.mbtn.ok{border-color:var(--ok);background:var(--ok-l);opacity:.8}
+.mbtn.bad{border-color:var(--bad);background:var(--bad-l)}
+.mnote{font-size:13.5px;color:var(--bad);margin-top:8px;min-height:20px}
+.opts.pics{grid-template-columns:repeat(3,1fr)}
+.opt.pic{flex-direction:column;justify-content:center;text-align:center;gap:2px;padding:10px 6px}
+.opt.pic .pe{font-size:44px;line-height:1.1}
+.opt.pic .pc{font-size:12.5px;color:var(--muted);font-weight:600;direction:rtl}
+.lettq{font-size:19px;font-weight:700;direction:ltr;text-align:center;unicode-bidi:isolate;margin:2px 0 6px}
+.lettq .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--gold)}
+/* ---------- search overlay ---------- */
+#sOver{position:fixed;inset:0;background:var(--cream);z-index:98;display:flex;flex-direction:column}
+#sOver .sbar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-top));background:var(--teal);align-items:center}
+#sOver .sbar input{flex:1;border:0;border-radius:12px;padding:11px 14px;font-family:inherit;font-size:16px;color:var(--ink);direction:rtl}
+#sOver .sbar input:focus{outline:2px solid var(--gold)}
+#sOver .sbar button{background:#fff;color:var(--teal-d);border:0;border-radius:10px;padding:10px 14px;font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#sBody{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 12px 40px;max-width:640px;margin:0 auto;width:100%}
+.sres{background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:9px;cursor:pointer}
+.sres:active{background:var(--teal-l)}
+.sres .st{font-size:12.5px;color:var(--teal-d);font-weight:800;margin-bottom:3px}
+.sres .sx{font-size:15px;line-height:1.65;color:var(--ink)}
+.sres mark{background:var(--gold-l);border-bottom:2px solid var(--gold);border-radius:3px;padding:0 2px}
+.sempty{color:var(--muted);font-size:15px;text-align:center;margin-top:24px;line-height:1.9}
+.skind{display:inline-block;font-size:11px;font-weight:800;background:var(--teal-l);color:var(--teal-d);border-radius:999px;padding:1px 8px;margin-inline-end:6px}
+.skind.q{background:var(--gold-l);color:#7A5A12}
 /* ---------- feedback ---------- */
 .fb{position:fixed;left:0;right:0;bottom:0;z-index:30;transform:translateY(105%);transition:transform .25s ease;
  background:#fff;border-top:1px solid var(--line);box-shadow:0 -8px 24px rgba(23,40,43,.14);
@@ -191,6 +221,20 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 #printDoc .pq .wline{border-bottom:.35mm dashed #888;height:8.5mm;margin-top:2mm}
 #printDoc .pq .wline+.wline{margin-top:1mm}
 #printDoc .pblank{display:inline-block;min-width:20mm;border-bottom:.4mm solid #333}
+#printDoc .pmatch{display:flex;gap:8mm;margin:1mm 0}
+#printDoc .pmatch>div{flex:1;font-size:11pt;line-height:1.9}
+#printDoc .pmatch .pi{direction:ltr;text-align:left;unicode-bidi:isolate}#printDoc .pmatch .bl{display:inline-block;width:10mm;border-bottom:.35mm solid #555;margin-inline-end:2mm}
+#printDoc .pq .pics{display:flex;gap:4mm;font-size:10.5pt;margin:1mm 0}
+#printDoc .pq .pics>div{flex:1;border:.3mm solid #999;border-radius:2mm;padding:1.5mm;text-align:center}
+#printDoc .pq .pics .em{font-size:17pt;line-height:1.25}
+#printDoc .pcert{border:.7mm double #D9A63C;border-radius:3mm;padding:9mm 8mm;text-align:center;margin-top:4mm}
+#printDoc .pcert .t1{font-size:12pt;color:#5C6F72}
+#printDoc .pcert .t2{font-size:19pt;font-weight:800;color:#0F7A78;margin:1.5mm 0 3mm}
+#printDoc .pcert .ln{font-size:10.5pt;color:#444;margin:3mm 0 1.5mm}
+#printDoc .pcert .nml{font-size:15pt;font-weight:800;border-bottom:.4mm solid #333;display:inline-block;min-width:95mm;padding:0 4mm 1mm}
+#printDoc .pcert .row{font-size:11.5pt;margin:4mm 0}
+#printDoc .pcert .sg{margin-top:10mm;font-size:12pt;font-weight:800;color:#0F7A78}
+#printDoc .pcert .sg small{display:block;font-weight:400;color:#555;font-size:9.5pt;direction:ltr}
 
 @media print{
  @page{size:A4;margin:0}
@@ -209,6 +253,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   <div class="row">
     <div class="brand">Verb to be · قاعدة ١</div>
     <div class="spacer"></div>
+    <button class="pbtn" id="searchBtn" type="button" aria-label="بحث في القاعدة"><span>🔍</span> بحث</button>
     <button class="pbtn" id="printBtn" type="button" aria-label="طباعة الدرس"><span>🖨</span> طباعة</button>
     <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
   </div>
@@ -236,7 +281,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   </div>
   <div class="card">
     <h3 style="margin-top:0">الرحلة</h3>
-    <div class="small">الشرح الأول، وبعده خمس محطات تدريب: اختيار من متعدد ← كمّل الفراغ ← صح ولا غلط ← رتّب الكلمات ← صحّح الجملة، وفي الآخر الشهادة. نجومك وتقدمك محفوظين على الجهاز، لو قفلت وفتحت تاني هتكمل من مكانك.</div>
+    <div class="small">الشرح الأول، وبعده خمس محطات تدريب، وفي كل محطة أنواع مختلفة: اختيار من متعدد، توصيل، اختيار صورة، سماع، ترتيب حروف، ترتيب كلمات، صح وغلط، وتصحيح جملة. وفي الآخر الشهادة. نجومك وتقدمك محفوظين على الجهاز، لو قفلت وفتحت تاني هتكمل من مكانك.</div>
   </div>
 </section>
 
@@ -360,7 +405,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
     <div class="nm" id="certName">—</div>
     <div class="line"></div>
     <p style="margin:6px 0 0">بعد إتمام تدريبات القاعدة بنتيجة</p>
-    <div class="big" id="certScore">٠ من ٣٨</div>
+    <div class="big" id="certScore">٠ من ٠</div>
     <p style="margin:4px 0 0"><span id="certStars">٠</span> نجمة ⭐ · نسبة الإجابات الصح <span id="certPct" dir="ltr">٠٪</span></p>
     <p class="small" id="certDate">—</p>
     <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkazaz · English Teacher</small></div>
@@ -382,6 +427,14 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   <div id="pScroll"></div>
 </div>
 
+<div id="sOver" hidden>
+  <div class="sbar">
+    <input id="sInput" type="search" placeholder="دوّر على كلمة أو جملة في القاعدة..." autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="sClose" type="button">إغلاق</button>
+  </div>
+  <div id="sBody"><p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p></div>
+</div>
+
 <footer class="site">
   <div class="nm">مستر محمد القزاز</div>
   <div class="en2">Mr Mohamed Elkazaz · English Teacher</div>
@@ -400,11 +453,11 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 <script>
 /* ================= data ================= */
 var LEVELS = [
- {id:1, name:"اختار من متعدد", sub:"اختار الكلمة الصح للفراغ", n:"١"},
- {id:2, name:"كمّل الفراغ", sub:"اكتب am أو is أو are", n:"٢"},
- {id:3, name:"صح ولا غلط", sub:"شوف الجملة وقول صح أو غلط", n:"٣"},
- {id:4, name:"رتّب الكلمات", sub:"دوس على الكلمات بالترتيب الصح", n:"٤"},
- {id:5, name:"صحّح الجملة", sub:"اكتب الجملة بعد التصحيح", n:"٥"}
+ {id:1, name:"الأساسيات", sub:"اختيار من متعدد · توصيل · اختيار صورة", n:"١"},
+ {id:2, name:"الفراغات", sub:"كمّل الفراغ · ترتيب حروف · سماع", n:"٢"},
+ {id:3, name:"صح ولا غلط", sub:"احكم على الجملة · توصيل · سماع", n:"٣"},
+ {id:4, name:"ترتيب الكلمات", sub:"رتّب الكلمات · اختيار صورة · ترتيب حروف", n:"٤"},
+ {id:5, name:"التصحيح", sub:"صحّح الجملة · توصيل · سماع", n:"٥"}
 ];
 
 var Q = [
@@ -492,8 +545,55 @@ var Q = [
 {l:5,t:"fix",q:'It are a small cat.',a:['it is a small cat','it\'s a small cat'],
  why:'<span class="en">It</span> مفرد، فبتاخد <span class="en">is</span>. الصح <span class="en">It is a small cat</span>.'},
 {l:5,t:"fix",q:'You am my teacher.',a:['you are my teacher','you\'re my teacher'],
- why:'<span class="en">You</span> بتاخد <span class="en">are</span>. الصح <span class="en">You are my teacher</span>.'}
+ why:'<span class="en">You</span> بتاخد <span class="en">are</span>. الصح <span class="en">You are my teacher</span>.'},
+
+/* ---- أنواع جديدة: توصيل / ترتيب حروف / اختيار صورة / سماع ---- */
+{l:1,t:"match",pairs:[["I","am"],["She","is"],["They","are"]],
+ why:'<span class="en">I</span> لوحدها بتاخد <span class="en">am</span>، و<span class="en">She</span> مفرد فبتاخد <span class="en">is</span>، و<span class="en">They</span> جمع فبتاخد <span class="en">are</span>.'},
+{l:1,t:"pic",q:'The boy is happy.',pics:[{e:"😄",c:"ولد مبسوط"},{e:"😾",c:"قطة زعلانة"},{e:"📚",c:"كتب على الترابيزة"}],a:0,
+ why:'<span class="en">The boy is happy</span> معناها الولد مبسوط، يعني الصورة اللي فيها ولد بيضحك. و<span class="en">is</span> جت لأن <span class="en">the boy</span> اسم مفرد.'},
+
+{l:2,t:"listen",say:'My mother is in the kitchen.',opts:['My mother is in the kitchen.','My mother is in the garden.','My father is in the kitchen.'],a:0,
+ why:'اللي اتقال <span class="en">My mother is in the kitchen</span>. الفرق كان في كلمة واحدة: <span class="en">kitchen</span> مش <span class="en">garden</span>، و<span class="en">mother</span> مش <span class="en">father</span>.'},
+{l:2,t:"letters",word:"happy",q:'I am ___ today.',ar:'مبسوط',
+ why:'الكلمة هي <span class="en">happy</span> ومعناها مبسوط، والجملة <span class="en">I am happy today</span> فيها <span class="en">am</span> لأن <span class="en">I</span> بتاخدها دايماً.'},
+
+{l:3,t:"match",pairs:[["She am my sister.","She is my sister."],["They is at home.","They are at home."],["I are a pupil.","I am a pupil."]],
+ why:'<span class="en">She</span> بتاخد <span class="en">is</span>، و<span class="en">They</span> بتاخد <span class="en">are</span>، و<span class="en">I</span> بتاخد <span class="en">am</span>. الجملة الغلط بتتصحح بتغيير الفعل بس.'},
+{l:3,t:"listen",say:'They are not at school today.',opts:['They are not at school today.','They are at school today.','They is not at school today.'],a:0,
+ why:'اللي اتقال فيه <span class="en">not</span>، يعني نفي: <span class="en">They are not at school today</span>. لو شلت <span class="en">not</span> يبقى المعنى اتقلب.'},
+
+{l:4,t:"pic",q:'They are at school.',pics:[{e:"🏫",c:"هم في المدرسة"},{e:"🏠",c:"هم في البيت"},{e:"🚗",c:"هم في العربية"}],a:0,
+ why:'<span class="en">at school</span> معناها في المدرسة، و<span class="en">they</span> جمع فبتاخد <span class="en">are</span>.'},
+{l:4,t:"letters",word:"teacher",q:'She is a ___.',ar:'مدرّسة',
+ why:'الكلمة <span class="en">teacher</span> ومعناها مدرّس أو مدرّسة، و<span class="en">she</span> مفرد فبتاخد <span class="en">is</span>.'},
+
+{l:5,t:"match",pairs:[["I am tired.","أنا تعبان"],["She isn\'t late.","هي مش متأخرة"],["Are you ready?","انت جاهز؟"]],
+ why:'<span class="en">I am tired</span> = أنا تعبان، و<span class="en">She isn\'t late</span> = هي مش متأخرة، و<span class="en">Are you ready?</span> = انت جاهز؟ السؤال بيبدأ بالفعل.'},
+{l:5,t:"listen",say:'Is she your teacher?',opts:['Is she your teacher?','She is your teacher.','Are she your teacher?'],a:0,
+ why:'اللي اتقال سؤال: <span class="en">Is she your teacher?</span> الفعل جه في الأول عشان نسأل، و<span class="en">she</span> بتاخد <span class="en">is</span> مش <span class="en">are</span>.'}
 ];
+
+/* نوزّع الأنواع الجديدة على المحطات الخمسة، عشان كل محطة يبقى فيها مزيج */
+(function(){
+  var varied=["match","letters","pic","listen"], byL={};
+  Q.forEach(function(q){(byL[q.l]=byL[q.l]||[]).push(q);});
+  var out=[];
+  [1,2,3,4,5].forEach(function(l){
+    var list=byL[l]||[];
+    var base=list.filter(function(q){return varied.indexOf(q.t)<0});
+    var extra=list.filter(function(q){return varied.indexOf(q.t)>=0});
+    var res=[],ei=0;
+    base.forEach(function(q,i){
+      res.push(q);
+      if((i+1)%4===0 && ei<extra.length)res.push(extra[ei++]);
+    });
+    while(ei<extra.length)res.push(extra[ei++]);
+    out=out.concat(res);
+  });
+  Q.length=0;
+  out.forEach(function(q){Q.push(q)});
+})();
 
 /* ================= helpers ================= */
 var AR="٠١٢٣٤٥٦٧٨٩";
@@ -589,10 +689,10 @@ function renderLevels(){
 function startLevel(l){ST.level=l;ST.qi=0;$("hintBox").hidden=true;show("s-quiz");renderQ();}
 
 /* ================= quiz ================= */
-var cur=null,curIdx=0,answeredThis=false,orderSel=[];
+var cur=null,curIdx=0,answeredThis=false,orderSel=[],mErr=0,mDone={};
 function levelQs(l){return Q.filter(function(q){return q.l===l});}
 function renderQ(){
-  answeredThis=false;orderSel=[];
+  answeredThis=false;orderSel=[];mErr=0;mDone={};
   var qs=levelQs(ST.level);cur=qs[ST.qi];curIdx=Q.indexOf(cur);
   $("qLevelName").textContent=LEVELS[ST.level-1].name;
   $("qCounter").textContent=ar(ST.qi+1)+" من "+ar(qs.length);
@@ -623,6 +723,31 @@ function renderQ(){
     b+='<div class="qtext" style="direction:ltr;text-align:center;font-size:21px;margin:4px 0 8px">'+cur.q+'</div>'
       +'<p class="small" style="margin:0 0 8px">فيها غلطة واحدة في <span class="en">am / is / are</span>. اكتب الجملة صح.</p>'
       +'<input class="ans" id="ansIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="She is ...">';
+  }else if(cur.t==="match"){
+    var rIdx=cur.pairs.map(function(p,i){return i});
+    rIdx.sort(function(a,b){return (curIdx*5+a*7)%7-(curIdx*5+b*7)%7;});
+    b+='<p class="small" style="margin:0 0 8px">وصّل: دوس على الكلمة اللي في اليمين، وبعدها على اللي يكمّلها في الشمال.</p><div class="mgrid" id="mgrid">';
+    cur.pairs.forEach(function(p,i){b+='<button class="mbtn lft" data-side="l" data-i="'+i+'">'+p[0]+'</button>';});
+    rIdx.forEach(function(j){b+='<button class="mbtn" data-side="r" data-i="'+j+'">'+cur.pairs[j][1]+'</button>';});
+    b+='</div><div class="mnote" id="mNote"></div>';
+  }else if(cur.t==="letters"){
+    cur.words=String(cur.word).split("");
+    var lIdx=cur.words.map(function(w,i){return i});
+    lIdx.sort(function(a,b){return (curIdx*11+a*17)%7-(curIdx*11+b*17)%7;});
+    b+='<div class="lettq">'+cur.q.replace("___",'<span class="blank">……</span>')+'</div>'
+      +'<p class="small" style="margin:0 0 8px;text-align:center">رتّب الحروف وطلّع الكلمة اللي معناها: <b>'+cur.ar+'</b></p>'
+      +'<div class="slots ltr" id="slots"></div><div class="pool" id="pool">';
+    lIdx.forEach(function(i){b+='<button class="w" data-w="'+i+'">'+cur.words[i]+'</button>';});
+    b+='</div>';
+  }else if(cur.t==="pic"){
+    b+='<div class="qtext qen">'+cur.q+'</div><p class="small" style="margin:8px 0 0;text-align:center">اختار الصورة اللي الجملة بتتكلم عنها</p><div class="opts pics">';
+    cur.pics.forEach(function(p,i){b+='<button class="opt pic" data-i="'+i+'"><span class="pe">'+p.e+'</span><span class="pc">'+p.c+'</span></button>';});
+    b+='</div>';
+  }else if(cur.t==="listen"){
+    b+='<div style="text-align:center;margin:4px 0 2px"><button class="btn gold" id="playBtn" type="button" style="max-width:240px;margin:0 auto">🔊 اسمع الجملة</button></div>'
+      +'<p class="small" style="text-align:center;margin:8px 0 0">دوس على الزرار واسمع، وبعدين اختار الجملة اللي سمعتها</p><div class="opts">';
+    cur.opts.forEach(function(o,i){b+='<button class="opt" data-i="'+i+'"><span class="k">'+"ABC"[i]+'</span><span class="val">'+o+'</span></button>';});
+    b+='</div>';
   }
   $("qBody").innerHTML=b;
   var sel=null;
@@ -633,13 +758,48 @@ function renderQ(){
       el.classList.add("sel");sel=+el.dataset.i;
     };
   });
-  if(cur.t==="order"){
+  if(cur.t==="order"||cur.t==="letters"){
     document.querySelectorAll("#pool .w").forEach(function(el){
       el.onclick=function(){
         if(answeredThis||el.classList.contains("used"))return;
         el.classList.add("used");orderSel.push(+el.dataset.w);drawSlots();
       };
     });
+  }
+  if(cur.t==="match"){
+    var mSel=-1;
+    document.querySelectorAll("#mgrid .mbtn").forEach(function(el){
+      el.onclick=function(){
+        if(answeredThis||el.classList.contains("ok"))return;
+        if(el.dataset.side==="l"){
+          document.querySelectorAll('#mgrid .mbtn[data-side="l"]').forEach(function(x){if(!x.classList.contains("ok"))x.classList.remove("sel")});
+          el.classList.add("sel");mSel=+el.dataset.i;$("mNote").textContent="";return;
+        }
+        if(mSel<0){$("mNote").textContent="اختار حاجة من الشمال الأول.";return;}
+        var left=document.querySelector('#mgrid .mbtn[data-side="l"][data-i="'+mSel+'"]');
+        if(+el.dataset.i===mSel){
+          left.classList.add("ok");left.classList.remove("sel");el.classList.add("ok");
+          mDone[mSel]=1;mSel=-1;$("mNote").textContent="";
+          if(Object.keys(mDone).length===cur.pairs.length)check();
+        }else{
+          el.classList.add("bad");left.classList.add("bad");mErr++;
+          $("mNote").textContent="مش دي، بص على الكلمة تاني وجرّب.";
+          setTimeout(function(){el.classList.remove("bad");left.classList.remove("bad","sel");},600);
+          mSel=-1;
+        }
+      };
+    });
+  }
+  if(cur.t==="listen"){
+    var pb=$("playBtn");
+    if(pb)pb.onclick=function(){
+      try{
+        if(!window.speechSynthesis||!window.SpeechSynthesisUtterance)throw 0;
+        window.speechSynthesis.cancel();
+        var u=new SpeechSynthesisUtterance(cur.say);u.lang="en-US";u.rate=.85;
+        window.speechSynthesis.speak(u);
+      }catch(e){flash("الصوت مش متاح على المتصفح ده، اختار على حسب الجملة اللي تشوفها صح");}
+    };
   }
   var inp=$("ansIn");
   if(inp){inp.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check();}});}
@@ -652,7 +812,7 @@ function drawSlots(){
     w.onclick=function(){
       if(answeredThis)return;
       orderSel.splice(k,1);
-      document.querySelectorAll("#pool .w")[i].classList.remove("used");
+      var pb2=document.querySelector('#pool .w[data-w="'+i+'"]');if(pb2)pb2.classList.remove("used");
       drawSlots();
     };
     s.appendChild(w);
@@ -666,16 +826,16 @@ function norm(s){
 function check(){
   if(answeredThis)return;
   var ok=false,given="";
-  if(cur.t==="mcq"||cur.t==="tf"){
+  if(cur.t==="mcq"||cur.t==="tf"||cur.t==="pic"||cur.t==="listen"){
     var sel=document.querySelector("#qBody .opt.sel");
     if(!sel){flash("اختار إجابة الأول");return;}
     var i=+sel.dataset.i;
-    ok=(cur.t==="mcq")?(i===cur.a):((i===1)===cur.a);
+    ok=(cur.t==="tf")?((i===1)===cur.a):(i===cur.a);
     given=sel.textContent.trim();
     document.querySelectorAll("#qBody .opt").forEach(function(el){
       var j=+el.dataset.i;
-      if(cur.t==="mcq"){if(j===cur.a)el.classList.add("ok");else if(j===i)el.classList.add("bad");else el.classList.add("dim");}
-      else{var right=((j===1)===cur.a);if(right)el.classList.add("ok");else if(j===i)el.classList.add("bad");else el.classList.add("dim");}
+      var right=(cur.t==="tf")?((j===1)===cur.a):(j===cur.a);
+      if(right)el.classList.add("ok");else if(j===i)el.classList.add("bad");else el.classList.add("dim");
     });
   }else if(cur.t==="fill"||cur.t==="fix"){
     var v=($("ansIn")||{}).value||"";
@@ -684,11 +844,14 @@ function check(){
     given=v.trim();
     $("ansIn").style.borderColor=ok?"#1E8E5A":"#C0503A";
     $("ansIn").style.background=ok?"#E4F5EC":"#FBE9E4";
-  }else if(cur.t==="order"){
+  }else if(cur.t==="order"||cur.t==="letters"){
     if(!orderSel.length){flash("رتّب الكلمات الأول");return;}
-    var built=orderSel.map(function(i){return cur.words[i]}).join(" ");
-    ok=(norm(built)===norm(cur.a));
+    var built=orderSel.map(function(i){return cur.words[i]}).join(cur.t==="letters"?"":" ");
+    ok=(norm(built)===norm(cur.t==="letters"?cur.word:cur.a));
     given=built;
+  }else if(cur.t==="match"){
+    if(Object.keys(mDone).length<cur.pairs.length){flash("وصّل كل الكلمات الأول");return;}
+    ok=(mErr===0);given="";
   }
   answeredThis=true;$("checkBtn").disabled=true;
   if(ST.res[curIdx]===undefined)ST.res[curIdx]=ok?1:0;
@@ -714,6 +877,9 @@ function bad(given){
   $("fbTitle").textContent=SOFT[Math.floor(Math.random()*SOFT.length)];
   var right="";
   if(cur.t==="mcq")right=cur.opts[cur.a];
+  else if(cur.t==="pic")right=cur.pics[cur.a].e+" "+cur.pics[cur.a].c;
+  else if(cur.t==="listen")right=cur.opts[cur.a];
+  else if(cur.t==="letters")right=cur.word;
   else if(cur.t==="fill"||cur.t==="fix")right=cur.a[0];
   else if(cur.t==="tf")right=cur.a?"صح":"غلط";
   else if(cur.t==="order")right=cur.a;
@@ -721,7 +887,11 @@ function bad(given){
   if(cur.t==="tf"&&cur.fix)fix=' والصح: <b class="en">'+cur.fix+'</b>';
   else if(cur.t==="fix")fix=' والصح: <b class="en">'+cur.a[0]+'</b>';
   else if(cur.t==="order")fix=' والترتيب الصح: <b class="en">'+cur.a+'</b>';
-  else if(cur.t==="fill"||cur.t==="mcq")fix=' والإجابة الصح: <b class="en">'+right+'</b>';
+  else if(cur.t==="letters")fix=' والكلمة الصح: <b class="en">'+cur.word+'</b>';
+  else if(cur.t==="listen")fix=' والجملة الصح: <b class="en">'+cur.opts[cur.a]+'</b>';
+  else if(cur.t==="pic")fix=' والإجابة الصح: '+cur.pics[cur.a].e+' '+cur.pics[cur.a].c;
+  else if(cur.t==="match")fix=' والوصلات الصح: '+cur.pairs.map(function(p){return '<b class="en">'+p[0]+'</b> ← <b class="en">'+p[1]+'</b>';}).join(" · ");
+  else fix=' والإجابة الصح: <b class="en">'+right+'</b>';
   $("fbMsg").innerHTML=fix+"<br>"+cur.why;
   $("fb").className="fb bad on";
   $("fbNext").textContent=(ST.qi+1<levelQs(ST.level).length)?"اللي بعده":"خلصت المحطة";
@@ -783,7 +953,8 @@ function buildPrintDoc(){
   function add(el){
     cur.appendChild(el);
     var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
-    if(eb.bottom-cb.top > cb.height+0.5){
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    if(eb.bottom-cb.top+mb > cb.height-2){
       cur.removeChild(el); newPage(); cur.appendChild(el);
     }
   }
@@ -813,10 +984,40 @@ function buildPrintDoc(){
         h='<div class="opts">'+q.words.join(" / ")+'</div><div class="wline"></div><div class="wline"></div>';
       }else if(q.t==="fix"){
         h='<div class="stem">'+q.q+'</div><div class="wline"></div><div class="wline"></div>';
+      }else if(q.t==="match"){
+        var rr=q.pairs.map(function(p,i){return i});
+        rr.sort(function(a,b){return (n*3+a*5)%5-(n*3+b*5)%5;});
+        h='<div class="stem">وصّل: اكتب حرف الإجابة في الفراغ</div><div class="pmatch"><div>'
+          +q.pairs.map(function(p){return '<div class="pi"><span class="bl">( &nbsp;&nbsp; )</span>'+p[0]+'</div>';}).join("")
+          +'</div><div>'
+          +rr.map(function(j,k){return '<div class="pi" dir="auto"><b>'+["أ","ب","ج","د"][k]+')</b> '+q.pairs[j][1]+'</div>';}).join("")
+          +'</div></div>';
+      }else if(q.t==="letters"){
+        var ls=String(q.word).split("");
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div>'
+          +'<div class="opts">'+ls.join(" / ")+'</div>'
+          +'<div class="tf">رتّب الحروف واكتب الكلمة اللي معناها: <b>'+q.ar+'</b></div><div class="wline"></div>';
+      }else if(q.t==="pic"){
+        h='<div class="stem">'+q.q+'</div><div class="pics">'
+          +q.pics.map(function(p,i){return '<div><div class="em">'+p.e+'</div><div>'+["أ","ب","ج"][i]+') '+p.c+'</div></div>';}).join("")
+          +'</div>';
+      }else if(q.t==="listen"){
+        h='<div class="tf">يقرأ المدرس: <b class="en">'+q.say+'</b></div><div class="opts">'
+          +q.opts.map(function(o,i){return "("+"ABC"[i]+") "+o;}).join("      ")+'</div>';
       }
       add(pEl(num+h,"pq"));
     });
   });
+  newPage();
+  add(pEl('<div class="pcert">'
+    +'<div class="t1">شهادة إتمام</div>'
+    +'<div class="t2">قاعدة <span class="en">Verb to be</span> — <span class="en">am / is / are</span></div>'
+    +'<div class="ln">تُمنح هذه الشهادة إلى</div>'
+    +'<div class="nml">&nbsp;</div>'
+    +'<div class="row">النتيجة: ......... من ......... &nbsp;&nbsp;·&nbsp;&nbsp; النجوم: ......... ⭐</div>'
+    +'<div class="row">التاريخ: ...............................</div>'
+    +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkazaz · English Teacher</small></div>'
+    +'</div>'));
   var T=pages.length;
   pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
   return T;
@@ -847,9 +1048,123 @@ $("printBtn").onclick=openPrintPreview;
 $("pDo").onclick=doPrint;
 $("pClose").onclick=closePrintPreview;
 
+/* ================= search (كل القواعد والتمارين) ================= */
+var SIDX=[];
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function snorm(s){
+  return String(s).toLowerCase()
+    .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+    .replace(/[أإآا]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه")
+    .replace(/[’‘]/g,"'").replace(/\s+/g," ").trim();
+}
+function qPlain(q){
+  if(q.t==="match")return q.pairs.map(function(p){return p[0]+" "+p[1]}).join(" · ");
+  if(q.t==="letters")return q.q+" "+q.word+" "+q.ar;
+  if(q.t==="listen")return q.say+" "+q.opts.join(" ");
+  if(q.t==="pic")return q.q+" "+q.pics.map(function(p){return p.c}).join(" ");
+  if(q.t==="order")return q.words.join(" ")+" "+q.a;
+  return q.q+(q.opts?" "+q.opts.join(" "):"");
+}
+function cardText(c){
+  var cl=c.cloneNode(true);
+  cl.querySelectorAll(".chip").forEach(function(x){x.parentNode.insertBefore(document.createTextNode(" "+x.textContent+" · "),x);x.parentNode.removeChild(x);});
+  cl.querySelectorAll("br").forEach(function(x){x.parentNode.insertBefore(document.createTextNode(" "),x);x.parentNode.removeChild(x);});
+  return cl.textContent.replace(/\s+/g," ").trim();
+}
+function buildSearchIndex(){
+  SIDX=[];
+  document.querySelectorAll(".lcard").forEach(function(c){
+    var n=+c.dataset.card, h=(c.querySelector("h2")||{}).textContent||"";
+    SIDX.push({kind:"card",card:n,title:"الشرح · كارت "+ar(n)+" · "+h,text:"كارت "+ar(n)+" "+h+" — "+cardText(c)});
+  });
+  Q.forEach(function(q,i){
+    SIDX.push({kind:"q",qi:i,level:q.l,title:"سؤال "+ar(i+1)+" · "+LEVELS[q.l-1].name,text:qPlain(q)+" — "+q.why.replace(/<[^>]+>/g," ")});
+  });
+  SIDX.push({kind:"cert",title:"الشهادة",text:"الشهادة شهادة إتمام القاعدة باسم الطالب والنجوم والنتيجة"});
+}
+function hlText(s,toks){
+  var out=esc(s);
+  toks.forEach(function(tk){
+    if(!tk||tk.length<1)return;
+    var re=new RegExp("("+tk.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+")","gi");
+    out=out.replace(re,"<mark>$1</mark>");
+  });
+  return out;
+}
+function fmtDir(raw,toks){
+  raw=String(raw).replace(/([^\s])([A-Za-z])/g,"$1 $2").replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,"$1 $2");
+  var re=/[A-Za-z0-9][A-Za-z0-9'’.,!?;:()\-\/&+=]*(\s+[A-Za-z0-9'’.,!?;:()\-\/&+=]+)*/g, parts=[], last=0, m;
+  while((m=re.exec(raw))){
+    if(m.index>last)parts.push({t:raw.slice(last,m.index),ltr:false});
+    parts.push({t:m[0],ltr:true});
+    last=m.index+m[0].length;
+  }
+  if(last<raw.length)parts.push({t:raw.slice(last),ltr:false});
+  return parts.map(function(p){var s=hlText(p.t,toks);return p.ltr?'<span class="en">'+s+'</span>':s;}).join("");
+}
+function snippet(raw,toks){
+  var low=raw.toLowerCase(), pos=-1;
+  for(var i=0;i<toks.length;i++){var p=low.indexOf(toks[i].toLowerCase());if(p>=0){pos=p;break;}}
+  if(pos<0)return raw.slice(0,150)+(raw.length>150?"…":"");
+  var st=Math.max(0,pos-55), en=Math.min(raw.length,st+165);
+  if(st>0){var s1=raw.indexOf(" ",st);if(s1>0&&s1<pos)st=s1+1;}
+  if(en<raw.length){var s2=raw.lastIndexOf(" ",en);if(s2>st+70)en=s2;}
+  return (st>0?"…":"")+raw.slice(st,en)+(en<raw.length?"…":"");
+}
+function runSearch(term){
+  var body=$("sBody"), t=snorm(term);
+  if(!t){body.innerHTML='<p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p>';return;}
+  var toks=t.split(" ").filter(function(x){return x});
+  var rawToks=String(term).trim().split(/\s+/).filter(function(x){return x});
+  var hits=[];
+  SIDX.forEach(function(it){
+    var hay=snorm(it.text), ht=snorm(it.title), score=0, all=true;
+    toks.forEach(function(tk){
+      var a=hay.indexOf(tk)>=0, b2=ht.indexOf(tk)>=0;
+      if(!a&&!b2){all=false;return;}
+      score+=(a?1:0)+(b2?4:0);
+    });
+    if(all)hits.push({it:it,score:score});
+  });
+  hits.sort(function(a,b){return b.score-a.score});
+  if(!hits.length){
+    body.innerHTML='<p class="sempty">مفيش نتيجة لكلمة «'+esc(term)+'».<br>جرّب كلمة أقصر، أو كلمة إنجليزي زي <span class="en">is</span> أو <span class="en">happy</span>.</p>';
+    return;
+  }
+  var h='<p class="small" style="margin:0 0 10px">لقيت <b>'+ar(hits.length)+'</b> نتيجة — دوس على اللي يعجبك</p>';
+  hits.slice(0,30).forEach(function(o,k){
+    var it=o.it;
+    h+='<div class="sres" data-k="'+k+'"><div class="st"><span class="skind'+(it.kind==="q"?" q":"")+'">'
+      +(it.kind==="q"?"تمرين":(it.kind==="card"?"شرح":"شهادة"))+'</span>'+fmtDir(it.title,rawToks)+'</div>'
+      +'<div class="sx">'+fmtDir(snippet(it.text,rawToks),rawToks)+'</div></div>';
+  });
+  body.innerHTML=h;
+  body.querySelectorAll(".sres").forEach(function(el){
+    el.onclick=function(){gotoResult(hits[+el.dataset.k].it);};
+  });
+}
+function gotoResult(it){
+  $("sOver").hidden=true;
+  if(it.kind==="card"){step=it.card;show("s-lesson");renderLesson();}
+  else if(it.kind==="q"){ST.level=it.level;ST.qi=levelQs(it.level).indexOf(Q[it.qi]);$("hintBox").hidden=true;show("s-quiz");renderQ();}
+  else{openCert();}
+}
+function openSearch(){
+  buildSearchIndex();
+  $("sInput").value="";
+  $("sBody").innerHTML='<p class="sempty">اكتب أي كلمة وهتلاقيها في الشرح أو في الأسئلة.<br>اضغط على النتيجة وهتوديك مكانها على طول.</p>';
+  $("sOver").hidden=false;
+  setTimeout(function(){try{$("sInput").focus();}catch(e){}},80);
+}
+$("searchBtn").onclick=openSearch;
+$("sClose").onclick=function(){$("sOver").hidden=true;};
+$("sInput").addEventListener("input",function(){runSearch(this.value);});
+$("sInput").addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();runSearch(this.value);}});
+
 /* ================= boot ================= */
 document.querySelectorAll("img[data-img]").forEach(function(el){el.src=IMG[el.dataset.img]||"";});
 initHome();refreshBar();
+$("certScore").textContent=ar(0)+" من "+ar(TOTAL);
 if(answered()>0){$("startBtn").textContent="كمّل من مكانك";}
 </script>
 </body>
