@@ -1130,7 +1130,7 @@ function buildPrintDoc(){
       }
     }
     var lx=pages[pages.length-2];
-    if(lx && fillOf(lx)<0.62){
+    if(lx && fillOf(lx)<0.80){
       var lc=pcOf(lx), Hh=lc.getBoundingClientRect().height;
       var need=Math.min((0.90-fillOf(lx))*Hh, 260);
       if(need>40){
