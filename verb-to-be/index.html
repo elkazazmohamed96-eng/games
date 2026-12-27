@@ -34,7 +34,7 @@ b,strong{font-weight:700}
  border-radius:999px;padding:3px 10px;font-size:15px;font-weight:700}
 .bar{height:8px;border-radius:999px;background:rgba(255,255,255,.25);margin-top:8px;overflow:hidden}
 .bar>i{display:block;height:100%;width:0%;background:var(--gold);border-radius:999px;transition:width .35s ease}
-.pct{font-size:12px;opacity:.9;margin-top:4px;display:flex;justify-content:space-between}
+.pct{font-size:13px;font-weight:600;opacity:.95;margin-top:4px;display:flex;justify-content:space-between}
 /* ---------- shells ---------- */
 .wrap{max-width:640px;margin:0 auto;padding:14px}
 .screen{display:none}
@@ -158,7 +158,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
     <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
   </div>
   <div class="bar"><i id="barFill"></i></div>
-  <div class="pct"><span id="barTxt">لسه ما بدأناش</span><span id="barPct">0%</span></div>
+  <div class="pct"><span id="barTxt">لسه ما بدأناش</span><span id="barPct" dir="ltr">0%</span></div>
 </div>
 
 <div class="wrap">
@@ -190,7 +190,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   <div class="card" id="lessonCard">
     <div class="guideRow">
       <img id="lessonGuide" src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" data-img="friendly" alt="مستر محمد">
-      <div class="bubble">خلّينا نفهم القاعدة الأول. ٤ كروت صغيرة وبس.</div>
+      <div class="bubble" id="lessonBubble">خلّينا نفهم القاعدة الأول. ٤ كروت صغيرة وبس.</div>
     </div>
     <div class="qmeta"><span id="stepTxt">كارت ١ من ٤</span><span>الشرح</span></div>
 
@@ -254,7 +254,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <h3>٤) وقت حالي</h3>
       <div class="chips"><span class="chip t">now</span><span class="chip t">today</span><span class="chip t">at the moment</span><span class="chip t">right now</span></div>
       <div class="ex"><div class="ex-en">She <span class="hl">is</span> busy now.</div><div class="ex-ar">هي مشغولة دلوقتي.</div></div>
-      <p><b class="hl-t">خد بالك:</b> لو بعد الفراغ فعل زي <span class="en">play</span> أو <span class="en">go</span> أو <span class="en">eat</span>، يبقى الفراغ مش محتاج <span class="en">am</span> أو <span class="en">is</span> أو <span class="en">are</span> لوحده. القاعدة دي للوصف والحالة والمكان والعمر.</p>
+      <p><b class="hl-t">خد بالك:</b> لو بعد الفراغ فعل زي <span class="en">play</span> أو <span class="en">go</span> أو <span class="en">eat</span> يبقى الفراغ مش محتاج <span class="en">am</span> أو <span class="en">is</span> أو <span class="en">are</span> لوحده. القاعدة دي للوصف والحالة والمكان والعمر.</p>
     </div>
 
     <div class="row2" style="margin-top:16px">
@@ -306,9 +306,9 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
     <div class="line"></div>
     <p style="margin:6px 0 0">بعد إتمام تدريبات القاعدة بنتيجة</p>
     <div class="big" id="certScore">٠ من ٣٨</div>
-    <p style="margin:4px 0 0"><span id="certStars">٠</span> نجمة ⭐ · نسبة الإجابات الصح <span id="certPct">٠٪</span></p>
+    <p style="margin:4px 0 0"><span id="certStars">٠</span> نجمة ⭐ · نسبة الإجابات الصح <span id="certPct" dir="ltr">٠٪</span></p>
     <p class="small" id="certDate">—</p>
-    <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>
+    <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkazaz · English Teacher</small></div>
   </div>
   <div class="row2 noprint" style="margin-top:14px">
     <button class="btn ghost" id="certPrint">اطبع الشهادة</button>
@@ -321,7 +321,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 
 <footer class="site">
   <div class="nm">مستر محمد القزاز</div>
-  <div class="en2">Mr Mohamed Elkzaz · English Teacher</div>
+  <div class="en2">Mr Mohamed Elkazaz · English Teacher</div>
   <div style="margin-top:6px">تطبيق قواعد الإنجليزي — نسخة تجريبية لقاعدة <span class="en">Verb to be</span></div>
 </footer>
 
@@ -347,9 +347,9 @@ var LEVELS = [
 var Q = [
 /* ---- level 1 : MCQ ---- */
 {l:1,t:"mcq",q:'I ___ a student.',opts:['am','is','are'],a:0,
- why:'مع <span class="en">I</span> بنستخدم <span class="en">am</span> دايماً، مهما كانت الجملة. وبعدها اسم <span class="en">a student</span>، فالمكان محتاج فعل <span class="en">be</span>.'},
+ why:'مع <span class="en">I</span> بنستخدم <span class="en">am</span> دايماً، مهما كانت الجملة. وبعدها اسم <span class="en">a student</span> يعني الفراغ محتاج فعل <span class="en">be</span>.'},
 {l:1,t:"mcq",q:'She ___ my sister.',opts:['am','is','are'],a:1,
- why:'<span class="en">She</span> مفرد (هي)، فبتاخد <span class="en">is</span>. وبعدها اسم <span class="en">my sister</span>، يبقى محتاجة فعل <span class="en">be</span>.'},
+ why:'<span class="en">She</span> مفرد (هي)، فبتاخد <span class="en">is</span>. وبعدها اسم <span class="en">my sister</span> يبقى محتاجة فعل <span class="en">be</span>.'},
 {l:1,t:"mcq",q:'They ___ at school.',opts:['am','is','are'],a:2,
  why:'<span class="en">They</span> جمع، فبتاخد <span class="en">are</span>. و<span class="en">at school</span> مكان، والمكان بياخد <span class="en">be</span>.'},
 {l:1,t:"mcq",q:'It ___ a big dog.',opts:['am','is','are'],a:1,
@@ -373,13 +373,13 @@ var Q = [
 {l:2,t:"fill",q:'The cats ___ hungry.',a:['are'],
  why:'<span class="en">The cats</span> جمع (أكتر من واحد)، فبتاخد <span class="en">are</span>. و<span class="en">hungry</span> صفة.'},
 {l:2,t:"fill",q:'I ___ very tired now.',a:['am'],
- why:'<span class="en">I</span> دايماً <span class="en">am</span>، و<span class="en">tired</span> صفة و<span class="en">now</span> وقت حالي.'},
+ why:'<span class="en">I</span> دايماً <span class="en">am</span> على طول، وكلمة <span class="en">tired</span> صفة و<span class="en">now</span> وقت حالي.'},
 {l:2,t:"fill",q:'My mother ___ in the kitchen.',a:['is'],
  why:'<span class="en">My mother</span> مفرد، فبتاخد <span class="en">is</span>. و<span class="en">in the kitchen</span> مكان.'},
 {l:2,t:"fill",q:'We ___ best friends.',a:['are'],
  why:'<span class="en">We</span> بتاخد <span class="en">are</span>. و<span class="en">friends</span> جمع كمان، فالاتنين متفقين.'},
 {l:2,t:"fill",q:'You ___ late today.',a:['are'],
- why:'<span class="en">You</span> بتاخد <span class="en">are</span>، و<span class="en">late</span> صفة و<span class="en">today</span> وقت حالي.'},
+ why:'<span class="en">You</span> بتاخد <span class="en">are</span> على طول، وكلمة <span class="en">late</span> صفة و<span class="en">today</span> وقت حالي.'},
 {l:2,t:"fill",q:'It ___ cold today.',a:['is'],
  why:'<span class="en">It</span> بنتكلم بيها عن الطقس، وبتاخد <span class="en">is</span>. زي <span class="en">It is hot</span>.'},
 {l:2,t:"fill",q:'Sara and Mona ___ sisters.',a:['are'],
@@ -387,35 +387,35 @@ var Q = [
 
 /* ---- level 3 : true / false ---- */
 {l:3,t:"tf",q:'I is happy.',a:false,fix:'I am happy.',
- why:'<span class="en">I</span> مش بتاخد <span class="en">is</span> خالص. الصح <span class="en">I am happy</span>، لأن <span class="en">I</span> دايماً معاها <span class="en">am</span>.'},
+ why:'<span class="en">I</span> مش بتاخد <span class="en">is</span> خالص. الصح <span class="en">I am happy</span> لأن <span class="en">I</span> دايماً معاها <span class="en">am</span>.'},
 {l:3,t:"tf",q:'They are at home.',a:true,
- why:'<span class="en">They</span> جمع + <span class="en">are</span>، و<span class="en">at home</span> مكان. الجملة مظبوطة.'},
+ why:'<span class="en">They</span> جمع وبتاخد <span class="en">are</span> على طول، وكلمة <span class="en">at home</span> معناها مكان. الجملة مظبوطة.'},
 {l:3,t:"tf",q:'She are a teacher.',a:false,fix:'She is a teacher.',
  why:'<span class="en">She</span> مفرد، فبتاخد <span class="en">is</span> مش <span class="en">are</span>. الصح <span class="en">She is a teacher</span>.'},
 {l:3,t:"tf",q:'It is a small cat.',a:true,
  why:'<span class="en">It</span> مفرد غير عاقل + <span class="en">is</span> + اسم واحد <span class="en">a small cat</span>. مظبوطة.'},
 {l:3,t:"tf",q:'We am friends.',a:false,fix:'We are friends.',
- why:'<span class="en">am</span> للـ <span class="en">I</span> بس. <span class="en">We</span> بتاخد <span class="en">are</span>، فالصح <span class="en">We are friends</span>.'},
+ why:'<span class="en">am</span> للـ <span class="en">I</span> بس. <span class="en">We</span> بتاخد <span class="en">are</span> على طول، فالصح <span class="en">We are friends</span>.'},
 {l:3,t:"tf",q:'You is my friend.',a:false,fix:'You are my friend.',
  why:'<span class="en">You</span> بتاخد <span class="en">are</span> دايماً. الصح <span class="en">You are my friend</span>.'},
 {l:3,t:"tf",q:'My brother is tall.',a:true,
- why:'<span class="en">My brother</span> اسم مفرد + صفة <span class="en">tall</span>، فـ <span class="en">is</span> صح.'},
+ why:'<span class="en">My brother</span> اسم مفرد + صفة <span class="en">tall</span> يعني <span class="en">is</span> صح.'},
 {l:3,t:"tf",q:'The books is new.',a:false,fix:'The books are new.',
  why:'<span class="en">The books</span> جمع (أكتر من كتاب)، فبتاخد <span class="en">are</span>. الصح <span class="en">The books are new</span>.'},
 
 /* ---- level 4 : order ---- */
 {l:4,t:"order",words:['am','I','a student'],a:'I am a student.',
- why:'الجملة بتبدأ بالفاعل <span class="en">I</span>، وبعده الفعل <span class="en">am</span>، وبعده الاسم <span class="en">a student</span>.'},
+ why:'الجملة بتبدأ بالفاعل <span class="en">I</span> وبعده الفعل <span class="en">am</span> وبعده الاسم <span class="en">a student</span>.'},
 {l:4,t:"order",words:['is','my sister','clever'],a:'My sister is clever.',
- why:'<span class="en">My sister</span> الأول (الفاعل)، وبعده <span class="en">is</span>، وبعده الصفة <span class="en">clever</span>.'},
+ why:'الجملة بتبدأ بالفاعل <span class="en">My sister</span> وبعده الفعل <span class="en">is</span> وبعده الصفة <span class="en">clever</span>.'},
 {l:4,t:"order",words:['are','they','from Egypt'],a:'They are from Egypt.',
- why:'<span class="en">They</span> فاعل جمع، وبعده <span class="en">are</span>، وبعده المكان <span class="en">from Egypt</span>.'},
+ why:'<span class="en">They</span> فاعل جمع وبعده الفعل <span class="en">are</span> وبعده المكان <span class="en">from Egypt</span>.'},
 {l:4,t:"order",words:['is','the weather','hot today'],a:'The weather is hot today.',
- why:'<span class="en">The weather</span> مفرد، فبياخد <span class="en">is</span>، وبعده الصفة <span class="en">hot</span> وبعدها <span class="en">today</span>.'},
+ why:'<span class="en">The weather</span> مفرد فبياخد <span class="en">is</span> وبعده الصفة <span class="en">hot</span> وبعدها <span class="en">today</span>.'},
 {l:4,t:"order",words:['are','we','in the classroom'],a:'We are in the classroom.',
  why:'<span class="en">We</span> + <span class="en">are</span> + المكان <span class="en">in the classroom</span>. كده الترتيب صح.'},
 {l:4,t:"order",words:['is','Ahmed','my best friend'],a:'Ahmed is my best friend.',
- why:'<span class="en">Ahmed</span> اسم واحد، فبياخد <span class="en">is</span>، وبعده <span class="en">my best friend</span>.'},
+ why:'<span class="en">Ahmed</span> اسم واحد فبياخد <span class="en">is</span> وبعده <span class="en">my best friend</span>.'},
 
 /* ---- level 5 : correct the sentence ---- */
 {l:5,t:"fix",q:'She am my sister.',a:['she is my sister','she\'s my sister'],
@@ -486,9 +486,16 @@ $("startBtn").onclick=function(){
 
 /* ================= lesson ================= */
 var step=1;
+var BUBBLES=[
+ "خلّينا نفهم القاعدة الأول. ٤ كروت صغيرة وبس.",
+ "شوف الجدول ده كويس: الكلمة اللي قبل الفراغ هي اللي بتقولك تختار إيه.",
+ "دلوقتي النفي والسؤال. قاعدة واحدة صغيرة بتحكم فيهم كلهم.",
+ "الكلمات الدالة هي أهم حاجة في الدرس ده، ركّز فيها."
+];
 function renderLesson(){
   document.querySelectorAll(".lcard").forEach(function(c){c.hidden=(+c.dataset.card!==step);});
   $("stepTxt").textContent="كارت "+ar(step)+" من "+ar(4);
+  $("lessonBubble").innerHTML=BUBBLES[step-1];
   $("lessonPrev").style.display=step===1?"none":"block";
   $("lessonNext").textContent=step===4?"يلا نتدرب":"اللي بعده";
   $("lessonGuide").src=guideImg();
@@ -688,6 +695,7 @@ function openCert(){
   $("certStars").textContent=ar(s);
   $("certPct").textContent=ar(p)+"%";
   try{$("certDate").textContent=new Date().toLocaleDateString("ar-EG",{day:"numeric",month:"long",year:"numeric"});}catch(e){$("certDate").textContent="";}
+  refreshBar();
   show("s-cert");
 }
 $("goCert").onclick=openCert;
