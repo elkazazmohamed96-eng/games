@@ -393,7 +393,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <h2>من <span class="en">S</span> لـ <span class="en">Z</span></h2>
       <table class="tbl">
         <tr><td class="subj"><span class="en">S</span></td><td class="verb">سْ</td><td><span class="en">sun</span></td></tr>
-        <tr><td class="subj"><span class="en">T</span></td><td class="verb">تْ</td><td><span class="en">tree</span></td></tr>
+        <tr><td class="subj"><span class="en">T</span></td><td class="verb">تْ</td><td><span class="en">top</span></td></tr>
         <tr><td class="subj"><span class="en">U</span></td><td class="verb">أَ</td><td><span class="en">umbrella</span></td></tr>
         <tr><td class="subj"><span class="en">V</span></td><td class="verb">ڤْ</td><td><span class="en">van</span></td></tr>
         <tr><td class="subj"><span class="en">W</span></td><td class="verb">وْ</td><td><span class="en">water</span></td></tr>
@@ -409,12 +409,12 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <h2>حروف ليها أكتر من صوت</h2>
       <table class="tbl">
         <tr><td class="subj"><span class="en">c</span></td><td class="verb">كْ / سْ</td><td><span class="en">cat · city</span></td></tr>
-        <tr><td class="subj"><span class="en">g</span></td><td class="verb">جْ / جْ خفيفة</td><td><span class="en">go · giraffe</span></td></tr>
-        <tr><td class="subj"><span class="en">y</span></td><td class="verb">يْ / اِي / آي</td><td><span class="en">yes · happy · my</span></td></tr>
+        <tr><td class="subj"><span class="en">g</span></td><td class="verb">جْ / جْ خفيفة</td><td><span class="en">goat · giraffe</span></td></tr>
+        <tr><td class="subj"><span class="en">y</span></td><td class="verb">يْ / اِي / آي</td><td><span class="en">yes · my</span></td></tr>
       </table>
       <h3>الكلمات الدالة</h3>
       <p>أول صوت في الكلمة هو مفتاح القراءة. بص على أول حرف واسمع صوته:</p>
-      <div class="chips"><span class="chip t">b → ball</span><span class="chip t">m → moon</span><span class="chip t">s → sun</span><span class="chip t">t → tree</span><span class="chip t">f → fish</span></div>
+      <div class="chips"><span class="chip t">b → ball</span><span class="chip t">m → moon</span><span class="chip t">s → sun</span><span class="chip t">t → top</span><span class="chip t">f → fish</span></div>
       <div class="ex"><div class="ex-en"><span class="hl">c</span>at starts with <span class="hl">/k/</span></div><div class="ex-ar">كلمة cat بتبدأ بصوت «كْ».</div></div>
       <p><b class="hl-t">كلمة السر:</b> الحرف الكبير والصغير نفس الصوت: <span class="en">B b</span> الاتنين «بْ».</p>
     </div>
@@ -547,8 +547,8 @@ var Q = [
  why:'<span class="en">moon</span> بتبدأ بصوت «مْ».'},
 {l:1,t:"mcq",q:'Which letter starts the word "apple"?',opts:['a','e','i'],a:0,
  why:'<span class="en">apple</span> بتبدأ بحرف <span class="en">a</span>.',},
-{l:1,t:"mcq",q:'Which word starts with /t/?',opts:['door','tree','book'],a:1,
- why:'<span class="en">tree</span> بتبدأ بصوت «تْ».'},
+{l:1,t:"mcq",q:'Which word starts with /t/?',opts:['door','top','book'],a:1,
+ why:'<span class="en">top</span> بتبدأ بصوت «تْ».'},
 {l:1,t:"mcq",q:'Which letter starts the word "kite"?',opts:['k','c','g'],a:0,
  why:'<span class="en">kite</span> مكتوبة بـ <span class="en">k</span> وصوتها «كْ».'},
 {l:1,t:"mcq",q:'Which word starts with /r/?',opts:['bed','red','led'],a:1,
@@ -594,14 +594,14 @@ var Q = [
 {l:3,t:"tf",q:'The word "apple" starts with /a/.',a:true,
  why:'<span class="en">apple</span> بتبدأ بحرف <span class="en">a</span>. صح.'},
 {l:3,t:"tf",q:'The letter Y has only one sound.',a:false,fix:'The letter Y has more than one sound.',
- why:'<span class="en">y</span> ليها أكتر من صوت: <span class="en">yes · happy · my</span>.'},
+ why:'<span class="en">y</span> ليها أكتر من صوت: <span class="en">yes · my</span>.'},
 {l:3,t:"tf",q:'The word "giraffe" starts with /j/.',a:true,
  why:'<span class="en">g</span> قبل <span class="en">i</span> بتتنطق «جْ» خفيفة. صح.'},
 {l:3,t:"tf",q:'The word "moon" starts with /n/.',a:false,fix:'The word "moon" starts with /m/.',
  why:'<span class="en">moon</span> بتبدأ بصوت «مْ».'},
 {l:3,t:"tf",q:'The word "fish" starts with f.',a:true,
  why:'<span class="en">fish</span> بتبدأ بحرف <span class="en">f</span>. صح.'},
-{l:3,t:"match",pairs:[["c","cat / city"],["g","go / giraffe"],["y","yes / happy"]],
+{l:3,t:"match",pairs:[["c","cat / city"],["g","goat / giraffe"],["y","yes / my"]],
  why:'الحروف دي ليها أكتر من صوت حسب الكلمة.'},
 {l:3,t:"listen",say:'Sun starts with S.',opts:['Sun starts with S.','Sun starts with C.','Sun starts with Z.'],a:0,
  why:'<span class="en">sun</span> بتبدأ بحرف <span class="en">s</span>.'},
