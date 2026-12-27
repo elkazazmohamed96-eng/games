@@ -359,7 +359,11 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
         <tr><td class="subj"><span class="en">make</span></td><td class="verb">made</td><td class="subj"><span class="en">take</span></td><td class="verb">took</td></tr>
       </table>
       <div class="vbox noprint">
-        <div class="vph"><span class="ico">▶</span><div><b>فيديو الشرح</b><div class="small">المكان ده محجوز · الفيديو هيتحط هنا أول ما يوصلك من مستر محمد.</div></div></div>
+        <div class="vwrap">
+          <video id="lessonVideo" playsinline preload="none" poster="poster.jpg" src="past-simple.mp4" width="720" height="1280"></video>
+          <button class="vplay" id="vPlay" type="button" aria-label="شغّل الفيديو"><i></i></button>
+        </div>
+        <div class="vcap">فيديو الشرح · <b>٧٢ ثانية</b> · دوس على ▶ عشان يشتغل</div>
       </div>
       <p><b class="hl-t">خد بالك:</b> الفعل المنتظم اللي آخره <span class="en">e</span> بنزوّد <span class="en">d</span> بس: <span class="en">like → liked.</span></p>
     </div>
@@ -1088,6 +1092,28 @@ function buildPrintDoc(){
     +'<div class="row">التاريخ: ...............................</div>'
     +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>'
     +'</div>'));
+  /* balance exercise pages: move items down a page at a time until each is at least half full */
+  (function(){
+    var exStart=-1;
+    pages.forEach(function(p,i){ if(exStart<0 && p.querySelector(".pq")) exStart=i; });
+    if(exStart<0) return;
+    function pcOf(p){ return p.querySelector(".pcontent"); }
+    function fillOf(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return 0; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)/cb.height; }
+    function over(p){ var c=pcOf(p), l=c.lastElementChild; if(!l) return false; var cb=c.getBoundingClientRect(), lb=l.getBoundingClientRect(); var mb=parseFloat(getComputedStyle(l).marginBottom)||0; return (lb.bottom-cb.top+mb)>cb.height+1; }
+    for(var pi=pages.length-2; pi>exStart; pi--){
+      var cur=pages[pi], guard=0;
+      while(fillOf(cur)<0.55 && guard++<25){
+        var prev=pages[pi-1], pc=pcOf(prev), cc=pcOf(cur);
+        var blk=pc.lastElementChild;
+        if(!blk) break;
+        if(!(blk.classList&&(blk.classList.contains("pq")||blk.classList.contains("psect")))) break;
+        if(blk.classList.contains("psect")) break;
+        pc.removeChild(blk);
+        cc.insertBefore(blk, cc.firstElementChild);
+        if(over(cur)){ cc.removeChild(blk); pc.appendChild(blk); break; }
+      }
+    }
+  })();
   /* a card that carries only a heading must move with its content */
   for(var qi=0; qi<pages.length-1; qi++){
     var qc=pages[qi].querySelector(".pcontent"), qn=pages[qi+1].querySelector(".pcontent");
