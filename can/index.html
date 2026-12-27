@@ -1017,8 +1017,15 @@ function buildPrintDoc(){
       cur.appendChild(shell);
       var added=0;
       while(idx<blocks.length){
-        shell.appendChild(blocks[idx]);
-        if(!fitsIn(shell)){ shell.removeChild(blocks[idx]); break; }
+        var blk=blocks[idx];
+        shell.appendChild(blk);
+        if(!fitsIn(shell)){ shell.removeChild(blk); break; }
+        if(/^(H2|H3|H4)$/.test(blk.tagName) && idx+1<blocks.length){
+          shell.appendChild(blocks[idx+1]);
+          var okNext=fitsIn(shell);
+          shell.removeChild(blocks[idx+1]);
+          if(!okNext){ shell.removeChild(blk); break; }
+        }
         idx++; added++;
       }
       if(added===0){
@@ -1090,6 +1097,16 @@ function buildPrintDoc(){
     +'<div class="row">التاريخ: ...............................</div>'
     +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>'
     +'</div>'));
+  for(var pi=0; pi<pages.length-1; pi++){
+    var pc=pages[pi].querySelector(".pcontent"), nx=pages[pi+1].querySelector(".pcontent");
+    var guard=0;
+    while(pc && nx && pc.lastElementChild && guard++<4){
+      var last=pc.lastElementChild;
+      if(!(last.classList && last.classList.contains("psect"))) break;
+      nx.insertBefore(last, nx.firstChild);
+      if(nx.scrollHeight>nx.clientHeight+2){ pc.appendChild(last); break; }
+    }
+  }
   var T=pages.length;
   pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
   return T;
