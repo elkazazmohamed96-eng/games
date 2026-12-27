@@ -410,7 +410,6 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
         <tr><td class="subj">نفي + موافقة</td><td><span class="en">Neither do I</span></td></tr>
         <tr><td class="subj">الاتنين</td><td><span class="en">both … and</span></td></tr>
         <tr><td class="subj">واحد من الاتنين</td><td><span class="en">either … or</span></td></tr>
-        <tr><td class="subj">ولا واحد</td><td><span class="en">neither … nor</span></td></tr>
       </table>
       <div class="ex"><div class="ex-en">I love football. · <span class="hl">So do I.</span></div><div class="ex-ar">بحب الكورة. · وأنا كمان.</div></div>
       <div class="ex"><div class="ex-en">I have not seen it. · <span class="hl">Neither have I.</span></div><div class="ex-ar">ماشفتوش. · وأنا كمان.</div></div>
@@ -549,13 +548,11 @@ var Q = [
  why:"الاتنين: Both … and."},
 {l:1,t:"mcq",q:"You can have ___ tea or juice.",opts:["either","both","neither"],a:0,
  why:"واحد من الاتنين: either … or."},
-{l:1,t:"mcq",q:"___ Ali nor Sara came.",opts:["Neither","Either","Both"],a:0,
- why:"ولا واحد: Neither … nor."},
 {l:1,t:"mcq",q:"I am not hungry. · ___ am I.",opts:["Neither","So","Either"],a:0,
  why:"نفي → Neither am I."},
 {l:1,t:"mcq",q:"I did not go. · Neither ___ I.",opts:["did","do","was"],a:0,
  why:"ماضي منفي → Neither did I."},
-{l:1,t:"match",pairs:[["So do I","وأنا كمان (إثبات)"],["Neither do I","وأنا كمان (نفي)"],["both … and","الاتنين"],["neither … nor","ولا واحد"]],
+{l:1,t:"match",pairs:[["So do I","وأنا كمان (إثبات)"],["Neither do I","وأنا كمان (نفي)"],["both … and","الاتنين"]],
  why:"التراكيب بمعانيها."},
 {l:1,t:"pic",q:"Which reply agrees with: I like football.",pics:[{e:"⚽",c:"So do I."},{e:"⚽",c:"Neither do I."},{e:"⚽",c:"So am I."}],a:0,
  why:"إثبات → So do I."},
@@ -607,8 +604,6 @@ var Q = [
  why:"Both … and."},
 {l:4,t:"order",words:["You","can","have","either","tea","or","juice"],a:"You can have either tea or juice",
  why:"either … or."},
-{l:4,t:"order",words:["Neither","Ali","nor","Sara","came"],a:"Neither Ali nor Sara came",
- why:"Neither … nor."},
 {l:4,t:"order",words:["I","am","tired","so","am","I"],a:"I am tired so am I",
  why:"am → So am I."},
 {l:4,t:"pic",q:"Which reply agrees with: I cannot swim.",pics:[{e:"🏊",c:"Neither can I."},{e:"🏊",c:"So can I."},{e:"🏊",c:"So do I."}],a:0,
@@ -619,8 +614,6 @@ var Q = [
  why:"نفي → Neither do I."},
 {l:5,t:"fix",q:"I like tea. Neither do I.",a:["i like tea so do i"],
  why:"إثبات → So do I."},
-{l:5,t:"fix",q:"Neither Ali or Sara came.",a:["neither ali nor sara came"],
- why:"neither … nor."},
 {l:5,t:"fix",q:"Both Ali or Sara are here.",a:["both ali and sara are here"],
  why:"both … and."},
 {l:5,t:"fix",q:"I am tired. So do I.",a:["i am tired so am i"],
