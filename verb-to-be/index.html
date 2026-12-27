@@ -123,6 +123,12 @@ input.ans:focus{outline:none;border-color:var(--teal)}
 .opt.pic .pc{font-size:12.5px;color:var(--muted);font-weight:600;direction:rtl}
 .lettq{font-size:19px;font-weight:700;direction:ltr;text-align:center;unicode-bidi:isolate;margin:2px 0 6px}
 .lettq .blank{display:inline-block;min-width:80px;border-bottom:3px solid var(--gold)}
+/* ---------- lesson video ---------- */
+.vbox{margin:12px 0 6px}
+.vbox video{display:block;margin:0 auto;height:62vh;width:auto;max-width:100%;aspect-ratio:9/16;background:#0b1b1d;border-radius:14px;object-fit:contain}
+.vcap{font-size:12.5px;color:var(--muted);text-align:center;margin-top:6px}
+.vcap b{color:var(--teal-d)}
+
 /* ---------- search overlay ---------- */
 #sOver{position:fixed;inset:0;background:var(--cream);z-index:98;display:flex;flex-direction:column}
 #sOver .sbar{display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-top));background:var(--teal);align-items:center}
@@ -335,6 +341,10 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
       <p>في الإنجليزي فيه فعل اسمه <b class="en">be</b>، معناه «يكون». في المضارع بيتصرّف على ٣ صور بس، وخلاص:</p>
       <div class="chips" style="justify-content:center">
         <span class="chip">am</span><span class="chip">is</span><span class="chip">are</span>
+      </div>
+      <div class="vbox noprint">
+        <video id="lessonVideo" controls playsinline preload="none" poster="poster.jpg" src="verb-to-be.mp4" width="720" height="1280"></video>
+        <div class="vcap">فيديو الشرح · <b>٧٢ ثانية</b> — دوس على ▶ عشان يشتغل</div>
       </div>
       <p>بتحتاجه لما تتكلم عن <b>حالة</b> أو <b>وصف</b> أو <b>مكان</b> أو <b>عمر</b>، مش عن فعل بتعمله.</p>
       <p class="small">أمثلة:</p>
@@ -1011,6 +1021,7 @@ function buildPrintDoc(){
     +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
   document.querySelectorAll(".lcard").forEach(function(c){
     var cl=c.cloneNode(true); cl.hidden=false; cl.className="pcard"; cl.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+    cl.querySelectorAll(".vbox,.noprint").forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});
     add(cl);
   });
   add(pEl('<div class="psect">التدريبات</div>'));
