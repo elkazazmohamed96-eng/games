@@ -229,7 +229,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 #printDoc table.tbl{width:100%;border-collapse:collapse;margin:2mm 0}
 #printDoc table.tbl td{border:.3mm solid #999;padding:1.4mm;font-size:10pt;background:#fff!important;color:#111!important}
 #printDoc .psect{font-size:13.5pt;font-weight:800;margin:4mm 0 2.5mm;border-bottom:.4mm solid #0F7A78;padding-bottom:1.5mm}
-#printDoc .pq{break-inside:avoid;margin:0 0 4.5mm;font-size:11.5pt}
+#printDoc .pq{break-inside:avoid;margin:0 0 3.4mm;font-size:11.5pt}
 #printDoc .pq .n{font-weight:800;color:#0F7A78}
 #printDoc .pq .stem{direction:ltr;text-align:left;font-size:12.5pt;font-weight:700;margin:.5mm 0}
 #printDoc .pq .opts{direction:ltr;text-align:left;font-size:11pt;color:#222;margin:.5mm 0}
@@ -281,6 +281,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 #printDoc.kdoc .khead{padding:2.4mm 3.5mm;margin:0 0 3mm;font-size:11pt}
 #printDoc.kdoc .ptitle{font-size:17pt;margin:0 0 1.5mm}
 #printDoc.kdoc .psub{margin:0 0 2.5mm}
+#printDoc .pcard[data-cont]{border-bottom-style:dashed}
 
 @media print{
  @page{size:A4;margin:0}
@@ -1002,11 +1003,44 @@ function buildPrintDoc(){
   newPage();
   add(pEl('<div class="ptitle">قاعدة ٢: <span class="en">Present Simple</span> · <span class="en">do / does</span></div>'
     +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
-  document.querySelectorAll(".lcard").forEach(function(c){
-    var cl=c.cloneNode(true); cl.hidden=false; cl.className="pcard"; cl.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+  function fitsIn(el){
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    return !(eb.bottom-cb.top+mb > cb.height-2);
+  }
+  function flowCard(c){
+    var cl=c.cloneNode(true); cl.hidden=false;
     cl.querySelectorAll(".vbox,.noprint").forEach(function(x){if(x.parentNode)x.parentNode.removeChild(x)});
-    add(cl);
-  });
+    var blocks=[].slice.call(cl.children);
+    var idx=0, first=true;
+    while(idx<blocks.length){
+      if(!first) newPage();
+      first=false;
+      var shell=document.createElement("div"); shell.className="pcard";
+      shell.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+      cur.appendChild(shell);
+      var added=0;
+      while(idx<blocks.length){
+        shell.appendChild(blocks[idx]);
+        if(!fitsIn(shell)){ shell.removeChild(blocks[idx]); break; }
+        idx++; added++;
+      }
+      if(added===0){
+        cur.removeChild(shell);
+        newPage();
+        if(cur.children.length===0 && idx<blocks.length){
+          var shell2=document.createElement("div"); shell2.className="pcard";
+          shell2.setAttribute("data-pcard",c.getAttribute("data-card")||"");
+          cur.appendChild(shell2);
+          shell2.appendChild(blocks[idx]); idx++; added=1;
+          while(idx<blocks.length){ shell2.appendChild(blocks[idx]); if(!fitsIn(shell2)){ shell2.removeChild(blocks[idx]); break; } idx++; }
+        }
+        continue;
+      }
+      if(idx<blocks.length){ shell.setAttribute("data-cont","1"); }
+    }
+  }
+  document.querySelectorAll(".lcard").forEach(flowCard);
   add(pEl('<div class="psect">التدريبات</div>'));
   var n=0;
   LEVELS.forEach(function(L){
