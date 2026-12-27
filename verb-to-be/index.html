@@ -142,10 +142,64 @@ input.ans:focus{outline:none;border-color:var(--teal)}
 footer.site{padding:22px 14px 30px;text-align:center;color:var(--muted);font-size:13px}
 footer.site .nm{font-weight:800;color:var(--teal-d);font-size:15px}
 footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
+/* ---------- print button ---------- */
+.pbtn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
+ border-radius:10px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-inline-end:10px}
+.pbtn:active{transform:scale(.97)}
+
+/* ---------- print preview overlay ---------- */
+#pPrev{position:fixed;inset:0;background:#2b2b2b;z-index:99;display:flex;flex-direction:column}
+#pPrev .pbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;
+ background:var(--teal);color:#fff;font-weight:800;font-size:14px}
+#pPrev .pacts{display:flex;gap:8px}
+#pPrev .pbar button{background:#fff;color:var(--teal-d);border:0;border-radius:9px;padding:8px 14px;
+ font-family:inherit;font-weight:800;font-size:13px;cursor:pointer}
+#pScroll{flex:1;overflow:auto;padding:14px 0 34px;-webkit-overflow-scrolling:touch}
+#pPrev #printDoc{position:static!important;left:auto!important;z-index:auto!important;zoom:.44;margin:0 auto}
+#pPrev .ppage{margin:0 auto 14px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+
+/* ---------- print document (A4) ---------- */
+#printDoc{position:fixed;left:-12000px;top:0;width:210mm;background:#fff;color:#111;direction:rtl;
+ font-family:inherit;z-index:-1}
+.ppage{width:210mm;height:297mm;box-sizing:border-box;padding:12mm 12mm 14mm;position:relative;background:#fff;
+ page-break-after:always;overflow:hidden}
+.ppage:last-child{page-break-after:auto}
+.phead{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1.2mm solid #0F7A78;
+ padding-bottom:2mm;margin-bottom:5mm;font-size:10.5pt;color:#0F7A78;font-weight:800}
+.pcontent{height:252mm;overflow:hidden}
+.pfoot{position:absolute;left:12mm;right:12mm;bottom:6mm;display:flex;justify-content:space-between;
+ font-size:9pt;color:#555;border-top:.3mm solid #bbb;padding-top:2.5mm}
+#printDoc .ptitle{font-size:19pt;font-weight:800;margin:0 0 2mm}
+#printDoc .psub{font-size:10.5pt;color:#444;margin:0 0 3.5mm}
+#printDoc .pcard{border:.35mm solid #999;border-radius:2.5mm;padding:2.2mm 3mm;margin:0 0 2.2mm;break-inside:avoid}
+#printDoc .pcard h2{font-size:13pt;margin:0 0 1.5mm;line-height:1.45}
+#printDoc .pcard h3{font-size:11pt;margin:1.8mm 0 .8mm}
+#printDoc .pcard p{margin:0 0 1mm;font-size:10.5pt;line-height:1.5}
+#printDoc .pcard .small{font-size:10pt;color:#555}
+#printDoc .pcard .ex{margin:0 0 .9mm;padding:0;border:0;background:none;box-shadow:none}
+#printDoc .pcard .ex-en{font-size:11pt;font-weight:700;line-height:1.35}
+#printDoc .pcard .ex-ar{font-size:9.5pt;color:#444;line-height:1.35}
+#printDoc .pcard .chip{display:inline-block;border:.3mm solid #999;border-radius:2mm;padding:0 2.4mm;margin:0 .7mm;font-weight:700;font-size:10pt;line-height:1.5}
+#printDoc table.tbl{width:100%;border-collapse:collapse;margin:2mm 0}
+#printDoc table.tbl td{border:.3mm solid #999;padding:1.4mm;font-size:10pt;background:#fff!important;color:#111!important}
+#printDoc .psect{font-size:13.5pt;font-weight:800;margin:4mm 0 2.5mm;border-bottom:.4mm solid #0F7A78;padding-bottom:1.5mm}
+#printDoc .pq{break-inside:avoid;margin:0 0 4.5mm;font-size:11.5pt}
+#printDoc .pq .n{font-weight:800;color:#0F7A78}
+#printDoc .pq .stem{direction:ltr;text-align:left;font-size:12.5pt;font-weight:700;margin:.5mm 0}
+#printDoc .pq .opts{direction:ltr;text-align:left;font-size:11pt;color:#222;margin:.5mm 0}
+#printDoc .pq .tf{direction:rtl;text-align:right;font-size:11pt;margin:.5mm 0}
+#printDoc .pq .wline{border-bottom:.35mm dashed #888;height:8.5mm;margin-top:2mm}
+#printDoc .pq .wline+.wline{margin-top:1mm}
+#printDoc .pblank{display:inline-block;min-width:20mm;border-bottom:.4mm solid #333}
+
 @media print{
+ @page{size:A4;margin:0}
  body{background:#fff;padding:0}
  .topbar,.fb,footer.site,.noprint{display:none!important}
  .cert{border-width:2px}
+ body.pdoc>*{display:none!important}
+ body.pdoc>#printDoc{display:block!important;position:static!important;left:auto!important;width:auto!important;z-index:auto}
+ body.pdoc #printDoc .ppage{box-shadow:none}
 }
 </style>
 </head>
@@ -155,6 +209,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   <div class="row">
     <div class="brand">Verb to be · قاعدة ١</div>
     <div class="spacer"></div>
+    <button class="pbtn" id="printBtn" type="button" aria-label="طباعة الدرس"><span>🖨</span> طباعة</button>
     <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
   </div>
   <div class="bar"><i id="barFill"></i></div>
@@ -318,6 +373,14 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 </section>
 
 </div><!-- /wrap -->
+
+<div id="pPrev" hidden>
+  <div class="pbar">
+    <span>معاينة الطباعة · A4</span>
+    <span class="pacts"><button id="pDo" type="button">اطبع</button><button id="pClose" type="button">إغلاق</button></span>
+  </div>
+  <div id="pScroll"></div>
+</div>
 
 <footer class="site">
   <div class="nm">مستر محمد القزاز</div>
@@ -701,6 +764,88 @@ function openCert(){
 $("goCert").onclick=openCert;
 $("certPrint").onclick=function(){window.print();};
 $("certAgain").onclick=function(){ST.res={};save();renderLevels();show("s-levels");};
+
+
+/* ================= print (A4) ================= */
+function pEl(html,cls){var d=document.createElement("div");if(cls)d.className=cls;d.innerHTML=html;return d;}
+function buildPrintDoc(){
+  var old=document.getElementById("printDoc"); if(old) old.parentNode.removeChild(old);
+  var doc=document.createElement("div"); doc.id="printDoc";
+  document.body.appendChild(doc);
+  var pages=[], cur=null;
+  function newPage(){
+    var p=document.createElement("div"); p.className="ppage";
+    p.innerHTML='<div class="phead"><span>Verb to be — قاعدة ١</span><span>مستر محمد القزاز · Mr Mohamed Elkazaz</span></div>'
+      +'<div class="pcontent"></div>'
+      +'<div class="pfoot"><span>اسم الطالب: ....................................</span><span class="pnum"></span></div>';
+    doc.appendChild(p); pages.push(p); cur=p.querySelector(".pcontent"); return cur;
+  }
+  function add(el){
+    cur.appendChild(el);
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    if(eb.bottom-cb.top > cb.height+0.5){
+      cur.removeChild(el); newPage(); cur.appendChild(el);
+    }
+  }
+  newPage();
+  add(pEl('<div class="ptitle">قاعدة ١: فعل <span class="en">Verb to be</span> — <span class="en">am / is / are</span></div>'
+    +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
+  document.querySelectorAll(".lcard").forEach(function(c){
+    var cl=c.cloneNode(true); cl.hidden=false; cl.removeAttribute("data-card"); cl.className="pcard";
+    add(cl);
+  });
+  add(pEl('<div class="psect">التدريبات</div>'));
+  var n=0;
+  LEVELS.forEach(function(L){
+    add(pEl('<div class="psect">المحطة '+L.n+' — '+L.name
+      +'<div style="font-size:10pt;color:#555;font-weight:400;margin-top:1mm">'+L.sub+'</div></div>'));
+    Q.filter(function(q){return q.l===L.id}).forEach(function(q){
+      n++;
+      var num='<span class="n">'+ar(n)+' -</span> ', h="";
+      if(q.t==="mcq"){
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div>'
+         +'<div class="opts">'+q.opts.map(function(o,i){return "("+"ABC"[i]+") "+o;}).join("      ")+'</div>';
+      }else if(q.t==="fill"){
+        h='<div class="stem">'+q.q.replace("___",'<span class="pblank">………</span>')+'</div><div class="wline"></div>';
+      }else if(q.t==="tf"){
+        h='<div class="stem">'+q.q+'</div><div class="tf">صح ( &nbsp;&nbsp; ) &nbsp;&nbsp;&nbsp;&nbsp; غلط ( &nbsp;&nbsp; )</div>';
+      }else if(q.t==="order"){
+        h='<div class="opts">'+q.words.join(" / ")+'</div><div class="wline"></div><div class="wline"></div>';
+      }else if(q.t==="fix"){
+        h='<div class="stem">'+q.q+'</div><div class="wline"></div><div class="wline"></div>';
+      }
+      add(pEl(num+h,"pq"));
+    });
+  });
+  var T=pages.length;
+  pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
+  return T;
+}
+function openPrintPreview(){
+  buildPrintDoc();
+  var d=document.getElementById("printDoc");
+  $("pScroll").appendChild(d);
+  $("pPrev").hidden=false;
+  $("pScroll").scrollTop=0;
+}
+function closePrintPreview(){
+  $("pPrev").hidden=true;
+  var d=document.getElementById("printDoc"); if(d&&d.parentNode) d.parentNode.removeChild(d);
+}
+function doPrint(){
+  var d=document.getElementById("printDoc");
+  $("pPrev").hidden=true;
+  if(d) document.body.appendChild(d);
+  document.body.classList.add("pdoc");
+  var clean=function(){document.body.classList.remove("pdoc");window.removeEventListener("afterprint",clean);
+    if(d&&d.parentNode) d.parentNode.removeChild(d);};
+  window.addEventListener("afterprint",clean);
+  window.print();
+  setTimeout(clean,900);
+}
+$("printBtn").onclick=openPrintPreview;
+$("pDo").onclick=doPrint;
+$("pClose").onclick=closePrintPreview;
 
 /* ================= boot ================= */
 document.querySelectorAll("img[data-img]").forEach(function(el){el.src=IMG[el.dataset.img]||"";});
