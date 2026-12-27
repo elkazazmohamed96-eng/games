@@ -464,7 +464,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
     <div class="big" id="certScore">٠ من ٠</div>
     <p style="margin:4px 0 0"><span id="certStars">٠</span> نجمة ⭐ · نسبة الإجابات الصح <span id="certPct" dir="ltr">٠٪</span></p>
     <p class="small" id="certDate">·</p>
-    <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkazaz · English Teacher</small></div>
+    <div class="sig">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>
   </div>
   <div class="row2 noprint" style="margin-top:14px">
     <button class="btn ghost" id="certPrint">اطبع الشهادة</button>
@@ -506,7 +506,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 
 <footer class="site">
   <div class="nm">مستر محمد القزاز</div>
-  <div class="en2">Mr Mohamed Elkazaz · English Teacher</div>
+  <div class="en2">Mr Mohamed Elkzaz · English Teacher</div>
   <div style="margin-top:6px">تطبيق قواعد الإنجليزي · نسخة تجريبية لقاعدة <span class="en">Verb to be</span></div>
 </footer>
 
@@ -1014,7 +1014,7 @@ function buildPrintDoc(){
   var pages=[], cur=null;
   function newPage(){
     var p=document.createElement("div"); p.className="ppage";
-    p.innerHTML='<div class="phead"><span>Verb to be · قاعدة ١</span><span>مستر محمد القزاز · Mr Mohamed Elkazaz</span></div>'
+    p.innerHTML='<div class="phead"><span>Verb to be · قاعدة ١</span><span>مستر محمد القزاز · Mr Mohamed Elkzaz</span></div>'
       +'<div class="pcontent"></div>'
       +'<div class="pfoot"><span>اسم الطالب: ....................................</span><span class="pnum"></span></div>';
     doc.appendChild(p); pages.push(p); cur=p.querySelector(".pcontent"); return cur;
@@ -1029,7 +1029,7 @@ function buildPrintDoc(){
   }
   newPage();
   add(pEl('<div class="ptitle">قاعدة ١: فعل <span class="en">Verb to be</span> · <span class="en">am / is / are</span></div>'
-    +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
+    +'<div class="psub">شرح مبسّط وتدريبات متدرجة · مستر محمد القزاز · Mr Mohamed Elkzaz</div>'));
   function fitsIn(el){
     var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
     var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
@@ -1119,7 +1119,7 @@ function buildPrintDoc(){
     +'<div class="nml">&nbsp;</div>'
     +'<div class="row">النتيجة: ......... من ......... &nbsp;&nbsp;·&nbsp;&nbsp; النجوم: ......... ⭐</div>'
     +'<div class="row">التاريخ: ...............................</div>'
-    +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkazaz · English Teacher</small></div>'
+    +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>'
     +'</div>'));
   var T=pages.length;
   pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
@@ -1158,7 +1158,7 @@ function buildKeyDoc(){
   }
   newPage();
   add(pEl('<div class="ptitle">مفتاح الإجابة · قاعدة <span class="en">Verb to be</span></div>'
-    +'<div class="psub">نسخة المدرس · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
+    +'<div class="psub">نسخة المدرس · مستر محمد القزاز · Mr Mohamed Elkzaz</div>'));
   add(pEl('<div class="khead">نسخة المدرس فقط · متسلّمهاش للطالب.<br>الأرقام دي نفس أرقام ورقة الطالب بالظبط · إجمالي الأسئلة: '+ar(Q.length)+' · لو الطالب كتب صيغة مختصرة (مثل <span class="en">I\'m</span>) تعتبر صح.</div>'));
   var n=0;
   LEVELS.forEach(function(L){
@@ -1292,7 +1292,7 @@ function runSearch(term){
   });
   hits.sort(function(a,b){return b.score-a.score});
   if(!hits.length){
-    body.innerHTML='<p class="sempty">مفيش نتيجة لكلمة «'+esc(term)+'».<br>جرّب كلمة أقصر، أو كلمة إنجليزي زي <span class="en">is</span> أو <span class="en">happy</span>.</p>';
+    body.innerHTML='<p class="sempty">مفيش نتيجة لكلمة «'+esc(term)+'».<br>جرّب كلمة أقصر، أو كلمة إنجليزي زي <span class="en">is</span> أو <span class="en">happy.</span></p>';
     return;
   }
   var h='<p class="small" style="margin:0 0 10px">لقيت <b>'+ar(hits.length)+'</b> نتيجة · دوس على اللي يعجبك</p>';
