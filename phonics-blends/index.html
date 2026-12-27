@@ -1129,6 +1129,17 @@ function buildPrintDoc(){
         if(over(cur)){ cc.removeChild(blk); pc.appendChild(blk); break; }
       }
     }
+    var lx=pages[pages.length-2];
+    if(lx && fillOf(lx)<0.62){
+      var lc=pcOf(lx), Hh=lc.getBoundingClientRect().height;
+      var need=(0.88-fillOf(lx))*Hh;
+      if(need>50){
+        var bx=document.createElement("div"); bx.className="pq";
+        bx.innerHTML='<b>مساحة للمراجعة:</b> اكتب ٣ كلمات من الدرس فيها الصوت اللي اتعلمته.<div style="height:'+Math.round(need-34)+'px"></div>';
+        lc.appendChild(bx);
+        if(over(lx)) lc.removeChild(bx);
+      }
+    }
   })();
   /* a card that carries only a heading must move with its content */
   for(var qi=0; qi<pages.length-1; qi++){
