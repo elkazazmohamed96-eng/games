@@ -1092,7 +1092,7 @@ function hlText(s,toks){
   return out;
 }
 function fmtDir(raw,toks){
-  raw=String(raw).replace(/([^\s])([A-Za-z])/g,"$1 $2").replace(/([A-Za-z0-9])([\u0600-\u06FF])/g,"$1 $2");
+  raw=String(raw).replace(/([\u0600-\u06FF][.,:;!?]?)([A-Za-z0-9])/g,"$1\u00A0$2").replace(/([A-Za-z0-9][.,:;!?]?)([\u0600-\u06FF])/g,"$1\u00A0$2");
   var re=/[A-Za-z0-9][A-Za-z0-9'’.,!?;:()\-\/&+=]*(\s+[A-Za-z0-9'’.,!?;:()\-\/&+=]+)*/g, parts=[], last=0, m;
   while((m=re.exec(raw))){
     if(m.index>last)parts.push({t:raw.slice(last,m.index),ltr:false});
