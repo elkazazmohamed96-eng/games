@@ -1097,6 +1097,17 @@ function buildPrintDoc(){
     +'<div class="row">التاريخ: ...............................</div>'
     +'<div class="sg">مستر محمد القزاز<small>Mr Mohamed Elkzaz · English Teacher</small></div>'
     +'</div>'));
+  /* a card that carries only a heading must move with its content */
+  for(var qi=0; qi<pages.length-1; qi++){
+    var qc=pages[qi].querySelector(".pcontent"), qn=pages[qi+1].querySelector(".pcontent");
+    if(!qc||!qn) continue;
+    var lc=qc.lastElementChild;
+    if(!lc||!lc.classList||!lc.classList.contains("pcard")) continue;
+    var onlyHead=lc.children.length===1 && /^(H2|H3|H4)$/.test(lc.children[0].tagName);
+    if(!onlyHead) continue;
+    qn.insertBefore(lc, qn.firstChild);
+    if(qn.scrollHeight>qn.clientHeight+2){ qc.appendChild(lc); } else { lc.removeAttribute("data-cont"); }
+  }
   for(var pi=0; pi<pages.length-1; pi++){
     var pc=pages[pi].querySelector(".pcontent"), nx=pages[pi+1].querySelector(".pcontent");
     var guard=0;
