@@ -1404,6 +1404,8 @@ function rasterPage(pg){
       }catch(e){rej(e);}
     };
     img.onerror=function(){rej(new Error("raster"));};
+    svg=svg.replace(/&nbsp;/g,"&#160;").replace(/&(?!(#\d+|#x[0-9a-fA-F]+|[a-zA-Z][a-zA-Z0-9]*);)/g,"&amp;")
+      .replace(/<(br|hr|img|input|meta|link|col|area|base|source|wbr)([^>]*[^\/])?>/gi,function(m,t,a){return "<"+t+(a||"")+"/>";});
     img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
   });
 }
