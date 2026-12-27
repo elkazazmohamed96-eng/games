@@ -173,9 +173,11 @@ footer.site{padding:22px 14px 30px;text-align:center;color:var(--muted);font-siz
 footer.site .nm{font-weight:800;color:var(--teal-d);font-size:15px}
 footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 /* ---------- print button ---------- */
-.pbtn{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
- border-radius:10px;padding:6px 10px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer;margin-inline-end:10px}
+.pbtn{display:flex;align-items:center;justify-content:center;gap:5px;background:rgba(255,255,255,.18);color:#fff;border:1px solid rgba(255,255,255,.35);
+ border-radius:10px;padding:6px 8px;font-family:inherit;font-size:12.5px;font-weight:800;cursor:pointer}
 .pbtn:active{transform:scale(.97)}
+.topbar .tools{display:flex;gap:8px;margin-top:9px}
+.topbar .tools .pbtn{flex:1;white-space:nowrap}
 
 /* ---------- print preview overlay ---------- */
 #pPrev{position:fixed;inset:0;background:#2b2b2b;z-index:99;display:flex;flex-direction:column}
@@ -235,6 +237,15 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 #printDoc .pcert .row{font-size:11.5pt;margin:4mm 0}
 #printDoc .pcert .sg{margin-top:10mm;font-size:12pt;font-weight:800;color:#0F7A78}
 #printDoc .pcert .sg small{display:block;font-weight:400;color:#555;font-size:9.5pt;direction:ltr}
+#printDoc .khead{background:#FBF1DC;border:.45mm solid #D9A63C;border-radius:2.5mm;padding:3mm 4mm;margin:0 0 4mm;font-size:11.5pt;font-weight:800;color:#7A5A12;line-height:1.6}
+#printDoc .kline{font-size:11.5pt;line-height:2.2;margin:0 0 3mm}
+#printDoc .kone{display:inline-block;margin-inline-end:5mm;max-width:100%}
+#printDoc .kn{color:#0F7A78;font-weight:800;margin-inline-end:1mm}
+#printDoc.kdoc .psect{margin:2.5mm 0 1mm;font-size:12.5pt;padding-bottom:1mm}
+#printDoc.kdoc .kline{line-height:1.95;margin:0 0 1.5mm;font-size:11pt}
+#printDoc.kdoc .khead{padding:2.4mm 3.5mm;margin:0 0 3mm;font-size:11pt}
+#printDoc.kdoc .ptitle{font-size:17pt;margin:0 0 1.5mm}
+#printDoc.kdoc .psub{margin:0 0 2.5mm}
 
 @media print{
  @page{size:A4;margin:0}
@@ -253,9 +264,12 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
   <div class="row">
     <div class="brand">Verb to be · قاعدة ١</div>
     <div class="spacer"></div>
+    <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
+  </div>
+  <div class="tools">
     <button class="pbtn" id="searchBtn" type="button" aria-label="بحث في القاعدة"><span>🔍</span> بحث</button>
     <button class="pbtn" id="printBtn" type="button" aria-label="طباعة الدرس"><span>🖨</span> طباعة</button>
-    <div class="stars"><span>⭐</span><span id="starNum">0</span></div>
+    <button class="pbtn" id="keyBtn" type="button" aria-label="مفتاح الإجابة للمدرس"><span>🗝</span> مفتاح الإجابة</button>
   </div>
   <div class="bar"><i id="barFill"></i></div>
   <div class="pct"><span id="barTxt">لسه ما بدأناش</span><span id="barPct" dir="ltr">0%</span></div>
@@ -421,7 +435,7 @@ footer.site .en2{direction:ltr;font-size:12px;letter-spacing:.3px}
 
 <div id="pPrev" hidden>
   <div class="pbar">
-    <span>معاينة الطباعة · A4</span>
+    <span id="pTitle">معاينة الطباعة · A4</span>
     <span class="pacts"><button id="pDo" type="button">اطبع</button><button id="pClose" type="button">إغلاق</button></span>
   </div>
   <div id="pScroll"></div>
@@ -940,7 +954,7 @@ $("certAgain").onclick=function(){ST.res={};save();renderLevels();show("s-levels
 function pEl(html,cls){var d=document.createElement("div");if(cls)d.className=cls;d.innerHTML=html;return d;}
 function buildPrintDoc(){
   var old=document.getElementById("printDoc"); if(old) old.parentNode.removeChild(old);
-  var doc=document.createElement("div"); doc.id="printDoc";
+  var doc=document.createElement("div"); doc.id="printDoc"; doc.className="kdoc";
   document.body.appendChild(doc);
   var pages=[], cur=null;
   function newPage(){
@@ -1022,10 +1036,70 @@ function buildPrintDoc(){
   pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
   return T;
 }
+/* ================= teacher answer key ================= */
+function keyAnswer(q){
+  if(q.t==="mcq"||q.t==="listen")return q.opts[q.a];
+  if(q.t==="pic")return q.pics[q.a].c;
+  if(q.t==="fill"||q.t==="fix")return q.a[0];
+  if(q.t==="tf")return q.a?"صح":"غلط";
+  if(q.t==="order")return q.a;
+  if(q.t==="letters")return q.word;
+  if(q.t==="match")return q.pairs.map(function(p){return p[0]+" = "+p[1]}).join(" · ");
+  return "";
+}
+function buildKeyDoc(){
+  var old=document.getElementById("printDoc"); if(old) old.parentNode.removeChild(old);
+  var doc=document.createElement("div"); doc.id="printDoc"; doc.className="kdoc";
+  document.body.appendChild(doc);
+  var pages=[], cur=null;
+  function newPage(){
+    var p=document.createElement("div"); p.className="ppage";
+    p.innerHTML='<div class="phead"><span>مفتاح الإجابة — Verb to be</span><span>نسخة المدرس · مستر محمد القزاز</span></div>'
+      +'<div class="pcontent"></div>'
+      +'<div class="pfoot"><span>نسخة المدرس — متسلّمهاش للطالب</span><span class="pnum"></span></div>';
+    doc.appendChild(p); pages.push(p); cur=p.querySelector(".pcontent"); return cur;
+  }
+  function add(el){
+    cur.appendChild(el);
+    var cb=cur.getBoundingClientRect(), eb=el.getBoundingClientRect();
+    var mb=parseFloat(getComputedStyle(el).marginBottom)||0;
+    if(eb.bottom-cb.top+mb > cb.height-2){
+      cur.removeChild(el); newPage(); cur.appendChild(el);
+    }
+  }
+  newPage();
+  add(pEl('<div class="ptitle">مفتاح الإجابة — قاعدة <span class="en">Verb to be</span></div>'
+    +'<div class="psub">نسخة المدرس · مستر محمد القزاز · Mr Mohamed Elkazaz</div>'));
+  add(pEl('<div class="khead">نسخة المدرس فقط — متسلّمهاش للطالب.<br>الأرقام دي نفس أرقام ورقة الطالب بالظبط · إجمالي الأسئلة: '+ar(Q.length)+' · لو الطالب كتب صيغة مختصرة (مثل <span class="en">I\'m</span>) تعتبر صح.</div>'));
+  var n=0;
+  LEVELS.forEach(function(L){
+    var qs=Q.filter(function(q){return q.l===L.id});
+    var h='<div class="psect">المحطة '+L.n+' — '+L.name+'</div><div class="kline">';
+    h+=qs.map(function(q){
+      n++;
+      var v=keyAnswer(q), isEn=/[A-Za-z]/.test(v);
+      return '<span class="kone"><b class="kn">'+ar(n)+' -</b> '+(isEn?'<span class="en">'+v+'</span>':v)+'</span>';
+    }).join("");
+    h+='</div>';
+    add(pEl(h));
+  });
+  var T=pages.length;
+  pages.forEach(function(pg,i){ pg.querySelector(".pnum").textContent="صفحة "+ar(i+1)+" من "+ar(T); });
+  return T;
+}
+function openKeyPreview(){
+  buildKeyDoc();
+  var d=document.getElementById("printDoc");
+  $("pScroll").appendChild(d);
+  $("pTitle").textContent="معاينة مفتاح الإجابة · A4";
+  $("pPrev").hidden=false;
+  $("pScroll").scrollTop=0;
+}
 function openPrintPreview(){
   buildPrintDoc();
   var d=document.getElementById("printDoc");
   $("pScroll").appendChild(d);
+  $("pTitle").textContent="معاينة الطباعة · A4";
   $("pPrev").hidden=false;
   $("pScroll").scrollTop=0;
 }
@@ -1045,6 +1119,7 @@ function doPrint(){
   setTimeout(clean,900);
 }
 $("printBtn").onclick=openPrintPreview;
+$("keyBtn").onclick=openKeyPreview;
 $("pDo").onclick=doPrint;
 $("pClose").onclick=closePrintPreview;
 
