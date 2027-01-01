@@ -132,9 +132,9 @@ kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:
     <span class="tag">Prep 3 · First Term</span>
     <h1>لعبة القواعد</h1>
     <p class="en">Complete the sentence · Qawaid Game</p>
-    <p><strong>السؤال الخامس في كل نموذج استرشادي</strong> · ٨ نماذج · ٢٤ سؤال، تكتب فيهم شكل الكلمة اللي بين الأقواس بنفسك. كل إجابة من نموذج الإجابة الرسمي.</p>
+    <p><strong>السؤال الخامس في كل نموذج استرشادي</strong> · ١٨ نموذج · ٥٤ سؤال، تكتب فيهم شكل الكلمة اللي بين الأقواس بنفسك. كل إجابة بتفسير عربي يوضّح القاعدة.</p>
     <div class="actions">
-      <button class="btn primary" id="all">العب الـ٢٤ سؤال</button>
+      <button class="btn primary" id="all">العب الـ٥٤ سؤال</button>
       <button class="btn" id="teams">تحدي فريقين</button>
     </div>
     <div class="namebox">
@@ -186,48 +186,7 @@ kbd{display:inline-block;font:inherit;font-size:.78em;font-weight:800;min-width:
 </footer>
 <script>
 'use strict';
-const S5=[
-{n:1,items:[
- {q:`You should .......... (obeyed) your teachers.`,a:['obey'],ar:`بعد [should] بنستخدم الفعل في المصدر من غير أي إضافة: [should obey]. الـ [-ed] اللي في (obeyed) بتتشال.`},
- {q:`Never .......... (comes) late for school.`,a:['come'],ar:`بعد [Never] في جملة الأمر بنستخدم المصدر: [Never come late for school]. مش [comes].`},
- {q:`Adham .......... (Say) it was an interesting story.`,a:['said'],ar:`الجملة كلها في الماضي ([it was])، فالفعل برضه ماضي: [said].`}
-]},
-{n:2,items:[
- {q:`.......... (Did) you tidied your room yet?`,a:['have'],ar:`مع [yet] بنستخدم المضارع التام: [Have you tidied your room yet?]. مش [Did]، لأن [Did] ماضي بسيط ومش بيتجمع مع [yet].`},
- {q:`You .......... (mustn't) follow safety rules.`,a:['must'],ar:`الجملة معناها إن اتباع قواعد الأمان مطلوب: [You must follow safety rules]. لو حطينا [mustn't] المعنى يقلب لتحذير من اتباع القواعد، وده غلط.`},
- {q:`Adham, .......... (listened) to me carefully.`,a:['listen'],ar:`بننادي على [Adham] وبعدين نطلب منه حاجة، فدي جملة أمر: [Adham, listen to me carefully]. مش [listened].`}
-]},
-{n:3,items:[
- {q:`I .......... (not see) the movie yet.`,a:["haven't seen","have not seen"],ar:`مع [yet] بنستخدم المضارع التام: [I haven't seen the movie yet]، يعني [have not seen].`},
- {q:`We should .......... (discussion) our ideas before choosing the best one.`,a:['discuss'],ar:`بعد [should] بنستخدم المصدر، والكلمة اللي بين الأقواس [discussion] اسم، فبنحوّلها لفعل: [discuss].`},
- {q:`.......... (Didn't) explore ideas from only one person or point of view.`,a:["don't","do not"],ar:`جملة أمر منفية بتبدأ بـ [Don't]: [Don't explore ideas from only one person or point of view]. مش [Didn't] لأنها ماضي.`}
-]},
-{n:4,items:[
- {q:`We .......... (live) in this city since 2017.`,a:['have lived'],ar:`مع [since] بنستخدم المضارع التام: [We have lived in this city since 2017].`},
- {q:`The exam papers will .......... (check) by the teacher.`,a:['be checked'],ar:`المبني للمجهول مع [will]: [will be + التصريف التالت] → [will be checked].`},
- {q:`Hana said that she .......... (be) studying science then.`,a:['was'],ar:`في الكلام المنقول بعد [said that] بنرجع الزمن خطوة: [is] بتبقى [was]، و[was] مع [studying] تعمل الماضي المستمر [was studying].`}
-]},
-{n:5,items:[
- {q:`Malak told me that she .......... (can) help me with my homework.`,a:['could'],ar:`في الكلام المنقول بعد [told me that] بنرجع [can] خطوة لورا: [could].`},
- {q:`He should .......... (done) his tasks.`,a:['do'],ar:`بعد [should] بنستخدم المصدر: [should do]. الـ [done] تصريف تالت ومش ينفع بعد should.`},
- {q:`The teacher has already .......... (notice) the improvement in your work.`,a:['noticed'],ar:`بعد [has already] بنستخدم التصريف التالت: [has noticed].`}
-]},
-{n:6,items:[
- {q:`Ayman .......... (said) Mona that she could go shopping.`,a:['told'],ar:`[say] مش بتاخد مفعول، لكن [tell] بتاخد: [told Mona that...]. فالصح [told] مش [said].`},
- {q:`Don't .......... (gave) up easily.`,a:['give'],ar:`بعد [Don't] بنستخدم المصدر: [Don't give up].`},
- {q:`If he had driven carefully, he would .......... (avoid) the accident.`,a:['have avoided'],ar:`التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت]. والفراغ بعد [would]، فبنكتب [have avoided].`}
-]},
-{n:7,items:[
- {q:`We .......... (go) to London next summer.`,a:['will go','are going'],ar:`مع [next summer] بنستخدم المستقبل: [will go]. ونموذج الإجابة بيقول إن [are going] صح برضه لأنها ترتيب مستقبلي، والاتنين مقبولين هنا.`},
- {q:`She has .......... (win) the prize for poetry.`,a:['won'],ar:`بعد [has] بنستخدم التصريف التالت من [win] = [won].`},
- {q:`He said his mother .......... (were) cooking then.`,a:['was'],ar:`في الكلام المنقول بعد [said] بنرجع الزمن خطوة: [are] بتبقى [was] → [his mother was cooking].`}
-]},
-{n:8,items:[
- {q:`Don't eat while the teacher is .......... (explain).`,a:['explaining'],ar:`بعد [is] بنستخدم الفعل + [-ing] للمضارع المستمر: [is explaining].`},
- {q:`Mazen .......... (say) it was an interesting story.`,a:['said'],ar:`الجملة في الماضي ([it was]) فالفعل [said]، زي نموذج ١.`},
- {q:`If she had studied harder, she .......... (pass) the exam.`,a:['would have passed'],ar:`التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت] → [would have passed].`}
-]}
-];
+const S5=[{"n":1,"items":[{"q":"You should .......... (obeyed) your teachers.","a":["obey"],"ar":"بعد [should] بنستخدم الفعل في المصدر من غير أي إضافة: [should obey]. الـ [-ed] اللي في (obeyed) بتتشال."},{"q":"Never .......... (comes) late for school.","a":["come"],"ar":"بعد [Never] في جملة الأمر بنستخدم المصدر: [Never come late for school]. مش [comes]."},{"q":"Adham .......... (Say) it was an interesting story.","a":["said"],"ar":"الجملة كلها في الماضي ([it was])، فالفعل برضه ماضي: [said]."}]},{"n":2,"items":[{"q":".......... (Did) you tidied your room yet?","a":["have"],"ar":"مع [yet] بنستخدم المضارع التام: [Have you tidied your room yet?]. مش [Did]، لأن [Did] ماضي بسيط ومش بيتجمع مع [yet]."},{"q":"You .......... (mustn't) follow safety rules.","a":["must"],"ar":"الجملة معناها إن اتباع قواعد الأمان مطلوب: [You must follow safety rules]. لو حطينا [mustn't] المعنى يقلب لتحذير من اتباع القواعد، وده غلط."},{"q":"Adham, .......... (listened) to me carefully.","a":["listen"],"ar":"بننادي على [Adham] وبعدين نطلب منه حاجة، فدي جملة أمر: [Adham, listen to me carefully]. مش [listened]."}]},{"n":3,"items":[{"q":"I .......... (not see) the movie yet.","a":["haven't seen","have not seen"],"ar":"مع [yet] بنستخدم المضارع التام: [I haven't seen the movie yet]، يعني [have not seen]."},{"q":"We should .......... (discussion) our ideas before choosing the best one.","a":["discuss"],"ar":"بعد [should] بنستخدم المصدر، والكلمة اللي بين الأقواس [discussion] اسم، فبنحوّلها لفعل: [discuss]."},{"q":".......... (Didn't) explore ideas from only one person or point of view.","a":["don't","do not"],"ar":"جملة أمر منفية بتبدأ بـ [Don't]: [Don't explore ideas from only one person or point of view]. مش [Didn't] لأنها ماضي."}]},{"n":4,"items":[{"q":"We .......... (live) in this city since 2017.","a":["have lived"],"ar":"مع [since] بنستخدم المضارع التام: [We have lived in this city since 2017]."},{"q":"The exam papers will .......... (check) by the teacher.","a":["be checked"],"ar":"المبني للمجهول مع [will]: [will be + التصريف التالت] → [will be checked]."},{"q":"Hana said that she .......... (be) studying science then.","a":["was"],"ar":"في الكلام المنقول بعد [said that] بنرجع الزمن خطوة: [is] بتبقى [was]، و[was] مع [studying] تعمل الماضي المستمر [was studying]."}]},{"n":5,"items":[{"q":"Malak told me that she .......... (can) help me with my homework.","a":["could"],"ar":"في الكلام المنقول بعد [told me that] بنرجع [can] خطوة لورا: [could]."},{"q":"He should .......... (done) his tasks.","a":["do"],"ar":"بعد [should] بنستخدم المصدر: [should do]. الـ [done] تصريف تالت ومش ينفع بعد should."},{"q":"The teacher has already .......... (notice) the improvement in your work.","a":["noticed"],"ar":"بعد [has already] بنستخدم التصريف التالت: [has noticed]."}]},{"n":6,"items":[{"q":"Ayman .......... (said) Mona that she could go shopping.","a":["told"],"ar":"[say] مش بتاخد مفعول، لكن [tell] بتاخد: [told Mona that...]. فالصح [told] مش [said]."},{"q":"Don't .......... (gave) up easily.","a":["give"],"ar":"بعد [Don't] بنستخدم المصدر: [Don't give up]."},{"q":"If he had driven carefully, he would .......... (avoid) the accident.","a":["have avoided"],"ar":"التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت]. والفراغ بعد [would]، فبنكتب [have avoided]."}]},{"n":7,"items":[{"q":"We .......... (go) to London next summer.","a":["will go","are going"],"ar":"مع [next summer] بنستخدم المستقبل: [will go]. ونموذج الإجابة بيقول إن [are going] صح برضه لأنها ترتيب مستقبلي، والاتنين مقبولين هنا."},{"q":"She has .......... (win) the prize for poetry.","a":["won"],"ar":"بعد [has] بنستخدم التصريف التالت من [win] = [won]."},{"q":"He said his mother .......... (were) cooking then.","a":["was"],"ar":"في الكلام المنقول بعد [said] بنرجع الزمن خطوة: [are] بتبقى [was] → [his mother was cooking]."}]},{"n":8,"items":[{"q":"Don't eat while the teacher is .......... (explain).","a":["explaining"],"ar":"بعد [is] بنستخدم الفعل + [-ing] للمضارع المستمر: [is explaining]."},{"q":"Mazen .......... (say) it was an interesting story.","a":["said"],"ar":"الجملة في الماضي ([it was]) فالفعل [said]، زي نموذج ١."},{"q":"If she had studied harder, she .......... (pass) the exam.","a":["would have passed"],"ar":"التالت الشرطي: [If + had + التصريف التالت , would have + التصريف التالت] → [would have passed]."}]},{"n":9,"items":[{"q":"If he .......... well, he would have got high marks. (revise)","a":["had revised"],"ar":"دي الحالة التالتة من [if]: الشرط [if + had + p.p.] والجواب [would have + p.p.]. فالفعل يبقى [had revised]. [revised] ماضي بسيط ومش بيكمّل الحالة التالتة."},{"q":".......... afraid of making mistakes. (not be)","a":["Don't be","Do not be"],"ar":"دي جملة أمر في النفي: [Don't + مصدر]. والفعل [be] مصدره [be]، فيبقى [Don't be afraid of making mistakes]."},{"q":"In the future, driverless cars will .......... . (use)","a":["be used"],"ar":"المبني للمجهول بعد [will]: [will + be + p.p.]. العربيات هي اللي هتتعمل عليها الحركة، فيبقى [will be used]."}]},{"n":10,"items":[{"q":"If he .......... ill, he would have gone to school. (be)","a":["had been"],"ar":"الحالة التالتة من [if]: [if + had + p.p.]. والفعل [be] تصريفه التالت [been]، فيبقى [had been]."},{"q":"He .......... her to turn off the light. (said)","a":["told"],"ar":"مع المفعول الشخص + [to + مصدر] بنستخدم [tell]: [He told her to turn off the light]. [said] مش بتاخد مفعول شخص مباشر كده."},{"q":"You .......... use a strong password to be safe online. (mustn't)","a":["must","should"],"ar":"المعنى المطلوب: لازم تستخدم باسورد قوي عشان تبقى آمن. [mustn't] معناها ممنوع، وده بيقلب المعنى خالص."}]},{"n":11,"items":[{"q":"We .......... three chapters already. (read)","a":["have read","have been reading"],"ar":"[already] من علامات المضارع التام: [have/has + p.p.]. فالإجابة [have read]."},{"q":"He should .......... his task. (done)","a":["do"],"ar":"بعد [should] بنستخدم المصدر من غير أي إضافة: [should do]. الـ[done] تصريف تالت ومينفعش بعد [should]."},{"q":"Omar said that she .......... basketball the day before. (played)","a":["had played"],"ar":"في الكلام المنقول بعد [said] الماضي بيرجع خطوة للماضي التام: [had played]. و[the day before] بتأكد إن الحدث أقدم من الكلام."}]},{"n":12,"items":[{"q":"Tourists .......... the museum since last week. (visit)","a":["have visited"],"ar":"[since + نقطة زمنية] من علامات المضارع التام: [have visited]. الفعل مستمر من الأسبوع اللي فات لحد دلوقتي."},{"q":"You mustn't .......... personal information to strangers online. (told)","a":["tell"],"ar":"بعد [mustn't] بنستخدم المصدر: [mustn't tell]. الـ[told] ماضي ومينفعش بعدها."},{"q":"If Amr had studied harder, he .......... in the test. (succeed)","a":["would have succeeded"],"ar":"جواب الحالة التالتة: [would have + p.p.] → [would have succeeded]."}]},{"n":13,"items":[{"q":"My mother .......... me to buy bread. (said)","a":["told"],"ar":"مع المفعول الشخص + [to + مصدر] بنقول [told]: [My mother told me to buy bread]. [said] و[spoke] و[talked] مش بتاخد الشكل ده."},{"q":"If she had finished her homework, she .......... the film. (watch)","a":["would have watched"],"ar":"جواب الحالة التالتة من [if]: [would have + p.p.] → [would have watched]."},{"q":"She has .......... visited Aswan. (ever)","a":["already"],"ar":"[ever] بتستخدم في السؤال والنفي، وفي الإثبات بنستخدم [already] بمعنى «بالفعل»: [She has already visited Aswan]."}]},{"n":14,"items":[{"q":"If he had trained well, he .......... the match. (play)","a":["would have played"],"ar":"الحالة التالتة: الجواب [would have + p.p.] → [would have played]."},{"q":"Students .......... come to school on time. (mustn't)","a":["must"],"ar":"المعنى المطلوب إن الطلبة لازم ييجوا في الوقت: [must come]. [mustn't] معناها ممنوع، وده عكس المقصود."},{"q":"Don't .......... while the teacher is explaining. (ate)","a":["eat"],"ar":"بعد [Don't] بنستخدم المصدر: [Don't eat]. الـ[ate] ماضي."}]},{"n":15,"items":[{"q":"I .......... that movie yet. (not see)","a":["haven't seen","have not seen"],"ar":"مع [yet] في النفي بنستخدم المضارع التام: [haven't seen]. [didn't see] ماضي بسيط ومش مع [yet] هنا."},{"q":"You .......... tell your personal information to everyone. (must)","a":["mustn't"],"ar":"مينفعش تقول معلوماتك الشخصية لأي حد، فالمعنى نفي الإلزام: [mustn't tell]. [needn't] معناها مش لازم (مسموح) وده غلط هنا."},{"q":"Adam, .......... to me carefully. (listened)","a":["listen"],"ar":"نداء + طلب = جملة أمر: [Adam, listen to me carefully]. الفعل في المصدر من غير إضافات."}]},{"n":16,"items":[{"q":"We .......... in this city since 2020. (live)","a":["have lived","have been living"],"ar":"[since + 2020] من علامات المضارع التام: [have lived]، ويصح كمان [have been living]."},{"q":"I expect that Walid .......... the match. (win)","a":["will win"],"ar":"[expect] معناها متوقع، فبنستخدم المستقبل البسيط: [will win]."},{"q":"Ahmed, .......... to me carefully. (listened)","a":["listen"],"ar":"نداء + طلب = جملة أمر: [Ahmed, listen to me carefully]."}]},{"n":17,"items":[{"q":"More driverless cars will .......... in the future. (use)","a":["be used"],"ar":"مبني للمجهول بعد [will]: [will be used]. العربيات هي اللي هتستخدم، فهي اللي بتتعمل عليها الحركة."},{"q":"Don't .......... while the teacher is explaining the lesson. (talking)","a":["talk"],"ar":"بعد [Don't] بنستخدم المصدر: [Don't talk]."},{"q":"She told me that she .......... buy fruit on her way back from school. (will)","a":["would"],"ar":"بعد [told ... that] الكلام اتحول للماضي، فـ[will] بترجع [would]: [she would buy]."}]},{"n":18,"items":[{"q":"If he .......... well, he would have got high marks. (revise)","a":["had revised"],"ar":"الحالة التالتة من [if]: [if + had + p.p.] → [had revised]. [revised] ماضي بسيط ومش بيكمّل الحالة التالتة."},{"q":"Please, .......... the window. (to close)","a":["close"],"ar":"بعد [Please] في الطلب بنستخدم المصدر من غير [to]: [Please, close the window]."},{"q":"Hassan .......... them that he'd buy a new mobile the following week. (tell)","a":["told"],"ar":"الجملة كلها في الماضي ([he'd buy]) فالفعل ماضي: [told]."}]}];
 const $=id=>document.getElementById(id);
 const ui=Object.fromEntries(['home','quiz','result','homeBtn','timerBtn','soundBtn','modules','all','teams','bestLine','playerName','round','score','clock','gameLabel','gameTitle','promptText','typed','ansInput','checkBtn','hintline','feedback','verdict','reaction','explain','next','resultTitle','whoLine','resultLine','stars','roundResults','replay','menuAgain'].map(id=>[id,$(id)]));
 const LS_KEY='mq_qawaid_v1', LS_NAME='mq_qawaid_name_v1';
@@ -266,7 +225,7 @@ function saveStars(scope,st){try{const all=loadBest();if(!(Number(all[scope])>=s
 function paintBest(){
   document.querySelectorAll('[data-best]').forEach(el=>{const n=bestStars(el.dataset.best);el.textContent=n?starText(n):'';});
   const a=bestStars('all');
-  ui.bestLine.textContent=a?'أحسن نتيجة عندك في الـ٢٤ سؤال: '+starText(a):'النجوم والتقدم بيتحفظوا على الجهاز ده.';
+  ui.bestLine.textContent=a?'أحسن نتيجة عندك في الـ٥٤ سؤال: '+starText(a):'النجوم والتقدم بيتحفظوا على الجهاز ده.';
 }
 function beep(up){
   if(!sound)return;
@@ -286,7 +245,7 @@ const playerName=()=>{try{return (ui.playerName.value||'').trim();}catch{return 
 
 S5.forEach(m=>{
   const card=btn('card',null,()=>start('m'+m.n,card));
-  card.append(elem('strong','','Guidance Model '+m.n),elem('small','','ثلاثة أسئلة · السؤال الخامس'));
+  card.append(elem('strong','','Guidance Model '+m.n),elem('small','',m.items.length===3?'ثلاثة أسئلة · السؤال الخامس':'٨ أسئلة · بين الأقواس'));
   const b=elem('small','best',''); b.dataset.best='m'+m.n; b.setAttribute('aria-hidden','true'); card.append(b);
   ui.modules.append(card);
 });
@@ -344,7 +303,7 @@ function draw(){
   ui.round.textContent=`سؤال ${pos+1} / ${order.length}`+(teams?` · دور ${pos%2?'الفريق الأحمر':'الفريق الأزرق'}`:'');
   renderScore(); progress();
   ui.gameLabel.textContent=`GUIDANCE MODEL ${m.n} · سؤال ${item.qi+1} من ${m.items.length}`;
-  ui.gameTitle.textContent=teams?'تحدي الفريقين':mode==='all'?'الـ٢٤ سؤال كلهم':'النموذج '+m.n;
+  ui.gameTitle.textContent=teams?'تحدي الفريقين':mode==='all'?'الـ٥٤ سؤال كلهم':'النموذج '+m.n;
   ui.promptText.replaceChildren(stem(q.q));
   ui.ansInput.value=''; ui.ansInput.disabled=false; ui.checkBtn.disabled=false;
   ui.hintline.textContent='اضغط Enter أو «تحقق» بعد ما تكتب.'; ui.hintline.classList.remove('warn');
